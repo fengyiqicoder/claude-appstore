@@ -1,2 +1,4 @@
 apps/_tmp/
+tests/.cache/
+tests/out/
 research/
