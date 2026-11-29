@@ -1,0 +1,26 @@
+{
+ "dict": {
+  "Things AI Alt": "Things AI 替代",
+  "New List": "新建列表",
+  "Settings": "设置",
+  "Show/Hide Sidebar (⌘/)": "显示/隐藏边栏 (⌘/)",
+  "Undo (⌘Z)": "撤销 (⌘Z)",
+  "Redo (⇧⌘Z)": "重做 (⇧⌘Z)",
+  "Ask Claude (⌘J)": "问 Claude (⌘J)",
+  "Menu": "菜单",
+  "New To-Do (⌘N) · drag into the list": "新建待办事项 (⌘N) · 可拖进列表",
+  "New Heading (⇧⌘N)": "新建标题 (⇧⌘N)",
+  "When (⌘S)": "时间 (⌘S)",
+  "Move (⇧⌘M)": "移动 (⇧⌘M)",
+  "Quick Find (⌘F)": "快速查找 (⌘F)",
+  "Ask Claude": "问 Claude",
+  "New conversation": "新对话",
+  "Close (⌘J)": "关闭 (⌘J)",
+  "Tell Claude what to do with your to-dos…": "告诉 Claude 要怎么处理你的待办…",
+  "Send": "发送",
+  "Stop": "停止",
+  "Lists": "列表"
+ },
+ "patterns": [],
+ "skip": ".uc, #askLog .msg.me"
+}

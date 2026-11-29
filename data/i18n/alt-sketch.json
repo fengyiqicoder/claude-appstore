@@ -1,0 +1,20 @@
+{
+ "dict": {
+  "Sketch AI Alt": "Sketch AI 替代",
+  "Storage is not available here, so documents are not kept between visits. Use File › Save to keep a .sketch file.": "这里用不了本地存储，所以文档不会保留到下次打开。请用“文件 › 保存”存一份 .sketch 文件。",
+  "Pages": "页面",
+  "Layers": "图层",
+  "Add Page": "添加页面",
+  "Filter": "筛选",
+  "Filter layers": "筛选图层",
+  "Pages and layers": "页面和图层",
+  "Layer list": "图层列表",
+  "Canvas": "画布",
+  "Inspector": "检查器",
+  "Ask Claude": "问 Claude",
+  "Menu": "菜单",
+  "Toolbar": "工具栏"
+ },
+ "patterns": [],
+ "skip": "#world, #ted, #layers .nm, #pages .nm, .msg, #docName"
+}

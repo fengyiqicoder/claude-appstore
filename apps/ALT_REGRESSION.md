@@ -1,0 +1,55 @@
+# Unified regression for the 23 AI Alt apps (2026-11-28)
+
+Goal: **zero open P0/P1 in every app**, verified by someone who did not build it. Read `apps/TEST_STANDARD.md` (all of it, including 2.6) and `apps/TEST_REPORT_2026-11-27-r3.md` first, then `apps/ALT_GUIDE.md` for what each app is supposed to be.
+
+## Scratch and shared scripts
+- Shared scripts (read-only, copy them into your own folder before changing anything): `/private/tmp/claude-501/-Users-fengyq-Desktop/530f795f-6ddd-440f-8936-3e641a0bf47f/scratchpad/qa-std/` — `smoke_all.mjs` (TEST_STANDARD §2.1) and `deadbuttons2.mjs` (every visible button must do something). They write into `scratchpad/t2/` and `scratchpad/qa-std/out/` with per-app file names; that is fine to share. Playwright lives in `scratchpad/pw/node_modules/playwright-core`.
+- Earlier malicious-import suites are in `scratchpad/qa3-*` folders (see TEST_REPORT r3 for the method); reuse their approach.
+- Your own private folder is given in your task. Never delete directories.
+
+## Where each app's source lives (fix there, then rebuild so the shipped file equals a fresh build)
+| App (name) | Shipped file | Build sources in scratchpad | Rebuild |
+|---|---|---|---|
+| Word AI Alt | apps/document-editor | alt-word2/ | `bash build.sh` |
+| Excel AI Alt | apps/spreadsheet | alt-excel2/build/ | `bash mk.sh` |
+| PowerPoint AI Alt | apps/slide-maker | alt-ppt2/ | `bash mk.sh` |
+| Acrobat AI Alt | apps/pdf-chat | alt-acrobat/ (index.orig.html + patch1-3.py, NOTES.md) | read NOTES.md; if the patches don't reproduce the shipped file, edit index.html directly |
+| Canva AI Alt | apps/design-studio | alt-canva/src/ | `python3 build.py` (see README) |
+| Miro AI Alt | apps/whiteboard | alt-miro/ | edit index.html directly unless a build script exists there |
+| Lucidchart AI Alt | apps/alt-lucidchart | alt-lucidchart/src/ | `python3 src/build.py` |
+| Grammarly AI Alt | apps/grammar-checker | alt-grammarly/ | `bash build.sh` |
+| DeepL AI Alt | apps/translator | alt-deepl/ | `bash build.sh` |
+| QuillBot AI Alt | apps/rewriter | alt-quillbot/ | `python3 src/build.py --install` |
+| Speechify AI Alt | apps/read-aloud | alt-speechify/src/ | `rebuild.sh` (README) |
+| Anki AI Alt | apps/flashcards | alt-anki/ | `bash build.sh` |
+| Photomath AI Alt | apps/homework-helper | alt-photomath/ | `python3 src/mk.py` |
+| Xmind AI Alt | apps/mind-map | alt-xmind/ | `python3 src/rebuild.py <app path>` |
+| MindNode AI Alt | apps/alt-mindnode | alt-mindnode/ | `bash build.sh` |
+| Notion AI Alt | apps/alt-notion | alt-notion/ | `python3 build.py` |
+| Evernote AI Alt | apps/alt-evernote | alt-evernote/ | `python3 src/build.py` |
+| Bear AI Alt | apps/alt-bear | alt-bear/ | `python3 zh.py && python3 build.py` |
+| Day One AI Alt | apps/alt-dayone | alt-dayone/ | `python3 mki18n.py && python3 build.py` |
+| Todoist AI Alt | apps/alt-todoist | alt-todoist/ | `python3 build.py` |
+| Things AI Alt | apps/alt-things | alt-things/src/ | `python3 build.py` (README) |
+| Fantastical AI Alt | apps/alt-fantastical | alt-fantastical/ | `python3 build.py` |
+| Sketch AI Alt | apps/alt-sketch | alt-sketch/src/ | `python3 build.py` (README) |
+(Paths above are relative to the scratchpad folder.) Before you change anything, rebuild once and `cmp` against the shipped file; if they already differ, report it and treat the shipped file as the truth (port its differences into the sources).
+After any change also re-run `python3 data/i18n/apply.py <id>` if the build doesn't, and copy the updated sources over the backup in the repo at `research/alt-src/<name>/` (create the folder if missing). Those two locations, plus the app folder and its `data/i18n/<id>.json`, are the only places you may write besides your scratch folder.
+
+## Checks for every app (independent of what the builder reported)
+1. `smoke_all.mjs <id>`: en/zh × browser/installed; then your own run of widths 1280/900/600/400 × light/dark. Zero page errors, zero covered controls, nothing under the drag strip, no horizontal scroll.
+2. `deadbuttons2.mjs <id>`: every flagged button investigated; a real dead button is P0/P1.
+3. Key user paths with real mouse and keyboard (3–5 per app), both Mac ⌘ and Windows Ctrl keys, including Chinese IME typing in the main editor and Enter during composition in every input.
+4. **Formula audit (the owner's explicit requirement):** open FEATURES.md, pick at least 6 rows marked AI, and write your own stubbed-`sample` test that returns the tool calls a real Claude would plausibly make for that request, then verify in the app's data that the change really happened, is one undo step, and that a failing or fake "done" answer is reported honestly. Also check 6 rows marked BUILT are really in the UI where the original puts them. A BUILT row that is missing or broken is P1; an AI row that cannot be achieved with the exposed tools is P1.
+5. Migration: import the app's sample (from the builder's scratch `sample/` or `samples/` folder, or build one) and at least one hostile file per import format (script tags, event handlers, javascript: links, absurd numbers, deep nesting, wrong types, huge sizes). Nothing executes, nothing hangs, data counts are right. Round-trip export → import.
+6. Two tabs, storage throwing, poisoned localStorage/IndexedDB, reload persistence, undo to the bottom and redo to the top.
+7. Claude failure modes: not_granted, rate_limited, offline, truncated, malformed JSON, Stop during a slow answer, double send, `claude.use` null.
+8. No leftover English in zh-CN, no Chinese in en-US (user content excepted).
+
+## Severity and fixing
+- P0/P1 per TEST_STANDARD: fix them, in the sources, then re-run the checks that cover them. Do not ship a fix you have not re-tested.
+- P2/P3: list them; fix the cheap ones.
+- Do not redesign. Keep layouts, names (`<Target> AI Alt`), shortcuts and the BUILT/AI split as the builders made them, except for the specific items listed for your apps in your task.
+
+## Report (short)
+Per app: checks run with counts, P0/P1 found and fixed (one line each), P2/P3 left, the formula-audit result (which AI and BUILT rows you checked and the outcome), and anything you could not test. End with a single line: `OPEN P0/P1: <n>` per app.

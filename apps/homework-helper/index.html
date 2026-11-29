@@ -1,9 +1,9 @@
-<title>Homework Helper</title>
+<title>Photomath AI Alt</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: history + mistake notebook in a sidebar on the left; the main pane shows the composer (type with a math
-   keyboard or drop a photo), a solved problem (answer + verification, expandable steps, graph, practice, follow-ups),
-   a hint-only tutoring thread, or the mistake notebook and its review mode. */
+/* Layout (follows Photomath's flow on a desktop): left sidebar = History / Bookmarks + mistake notebook; centre = the
+   capture screen (Scan an image · Calculator with a math keyboard · Text) or a solution (problem card, one card per solving
+   method with its result and "Show solving steps", graph, practice); right = the Ask Claude panel (Cmd/Ctrl+K). */
 :root{
   --bg:#f3f4f7; --panel:#ffffff; --fg:#16181d; --muted:#6a7080; --line:#e2e5eb; --chip:#eef0f4; --hover:#f0f2f6;
   --accent:#2f66db; --accent-fg:#ffffff; --accent-soft:rgba(47,102,219,.11);
@@ -296,16 +296,194 @@ select.sel{border:1px solid var(--line);background:var(--panel);border-radius:8p
 }
 @media (min-width:761px){ body.hideside #side{display:none} #sidescrim{display:none} }
 @media print{#side,.top{display:none}}
+/* ---- Photomath AI Alt additions ---- */
+:root{--red:#e23d4b;--red-fg:#fff}
+.btn.red{background:var(--red);color:var(--red-fg);border-color:transparent}
+.btn.red:hover{filter:brightness(1.06);background:var(--red)}
+.btn.wide{display:flex;width:100%;justify-content:center;margin-top:12px}
+.htabs{display:flex;margin:4px 10px 6px max(10px,env(safe-area-inset-left,0px))}
+.htabs button{flex:1}
+.hi .bmk{color:var(--accent);flex:none;width:12px;height:12px}
+.askbtn .ic{color:var(--accent)}
+.askbtn.on{border-color:var(--accent);background:var(--accent-soft)}
+/* capture */
+.capseg{display:flex;justify-content:center;padding:14px 0 12px}
+.capseg .seg button{padding:7px 20px;font-size:13.5px}
+.scan,.calc{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+body.dragging .scan,body.dragging .composer,body.dragging .calc{border-color:var(--accent);border-style:dashed;background:var(--accent-soft)}
+.finder{position:relative;margin:18px;min-height:250px;border-radius:14px;background:var(--canvas);display:grid;place-items:center;padding:28px 18px}
+.finder .c{position:absolute;width:30px;height:30px;border:3px solid var(--red)}
+.finder .c.nw{left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:14px}
+.finder .c.ne{right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:14px}
+.finder .c.sw{left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:14px}
+.finder .c.se{right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:14px}
+.fmsg{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--muted);max-width:440px}
+.fmsg b{color:var(--fg);font-size:15.5px;font-weight:650}
+.fmsg span{font-size:12.5px;line-height:1.7}
+.fmsg kbd,.capopts kbd{font:600 11px var(--font);background:var(--chip);border-radius:5px;padding:1px 5px}
+.cropwrap{position:relative;margin:14px auto 0;width:fit-content;max-width:calc(100% - 28px);touch-action:none;user-select:none;-webkit-user-select:none;line-height:0;cursor:crosshair}
+.cropwrap img{display:block;max-width:100%;max-height:46vh;border-radius:6px;pointer-events:none}
+.cropshade{position:absolute;inset:0;background:rgba(10,12,20,.52);pointer-events:none;border-radius:6px}
+.cropbox{position:absolute;border:2px solid var(--red);border-radius:4px;cursor:move;outline:0}
+.cropbox:focus-visible{box-shadow:0 0 0 3px var(--accent-soft)}
+.cropbox i{position:absolute;width:20px;height:20px;background:var(--red);border:3px solid #fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.cropbox i[data-h=nw]{left:-10px;top:-10px;cursor:nwse-resize}.cropbox i[data-h=ne]{right:-10px;top:-10px;cursor:nesw-resize}
+.cropbox i[data-h=sw]{left:-10px;bottom:-10px;cursor:nesw-resize}.cropbox i[data-h=se]{right:-10px;bottom:-10px;cursor:nwse-resize}
+.scanbar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:8px 12px 0}
+.scanbar .note,.cbar .note{font-size:12px;color:var(--muted)}
+.scanbar .sp{flex:1}
+.scan .thumbs{padding:8px 14px 0}
+.thumb.on{outline:2px solid var(--red);outline-offset:1px}
+.scannote{display:block;width:calc(100% - 28px);margin:10px 14px 0;border:1px solid var(--line);background:var(--canvas);border-radius:9px;padding:8px 11px;outline:none}
+.scannote:focus{border-color:var(--accent)}
+.shutrow{display:flex;align-items:center;justify-content:center;gap:22px;padding:14px 12px 16px;flex-wrap:wrap}
+.shutter{width:64px;height:64px;border-radius:50%;border:4px solid var(--red);background:transparent;padding:4px;cursor:pointer;flex:none}
+.shutter i{display:block;width:100%;height:100%;border-radius:50%;background:var(--red);transition:transform .12s}
+.shutter:hover i{transform:scale(.93)}.shutter:active i{transform:scale(.82)}
+.shutter:disabled{opacity:.35;cursor:default}.shutter:disabled i{transform:none}
+/* calculator */
+.mebox{position:relative;min-height:92px;padding:12px 44px 4px 18px;cursor:text;overflow:hidden;display:flex;align-items:center}
+.mefield{font:400 26px/1.5 var(--math);white-space:nowrap;min-width:20px;flex:1;overflow-x:auto;overflow-y:hidden;padding:6px 0;scrollbar-width:thin}
+.meta-ta{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;resize:none;outline:0;background:transparent;color:transparent;caret-color:transparent;pointer-events:none}
+.meclr{position:absolute;right:8px;top:8px}
+.meph{color:var(--muted);font:400 17px var(--font);margin-left:4px;pointer-events:none}
+.mcur{display:inline-block;width:0;height:1.05em;vertical-align:-.15em;border-left:2px solid transparent;margin:0 -1px}
+.mebox.foc .mcur{border-left-color:var(--red);animation:mblink 1.06s steps(1) infinite}
+@keyframes mblink{50%{border-left-color:transparent}}
+.mr.e{display:inline-block;min-width:.62em;min-height:.95em;vertical-align:-.12em;border:1.5px dashed var(--axis);border-radius:3px;text-align:center;line-height:.9}
+.mebox>.mefield>.mr.e{border:0;min-width:2px}
+.mn{display:inline-block}
+.mvr{font-style:italic;padding:0 .02em}.mo{padding:0 .22em}.mx{padding:0 .04em}
+.mf{font-style:normal;padding:0 .12em 0 .08em}
+.mnl{color:var(--muted);font-size:.6em;padding-left:.4em}
+.mfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;font-size:.82em;line-height:1.25}
+.mfr .num{border-bottom:1.5px solid currentColor;padding:0 .25em .06em;min-width:.8em;text-align:center}
+.mfr .den{padding:.06em .25em 0;min-width:.8em;text-align:center}
+.msup{font-size:.66em;vertical-align:.62em;line-height:1}.msub{font-size:.66em;vertical-align:-.3em;line-height:1}
+.msq{display:inline-flex;align-items:stretch;vertical-align:middle}
+.msq .rad{font-size:1.15em;line-height:1.1;align-self:center}
+.msq .rb{border-top:1.5px solid currentColor;padding:.06em .14em 0 .1em;margin-top:.12em}
+.msq .ri{font-size:.55em;align-self:flex-start;margin-right:-.5em;min-width:.9em;text-align:right}
+.mab{border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;padding:0 .16em;margin:0 .1em}
+.mbig{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .1em;line-height:1.05}
+.mbig .sym{font-size:1.35em;line-height:1}.mbig .sym.mf{font-size:1em}
+.mbig .bhi,.mbig .blo{font-size:.55em;line-height:1.2}
+.mmat{display:inline-grid;gap:.15em .5em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:.5em;padding:.1em .35em;margin:0 .15em;font-size:.82em;text-align:center}
+.mres{min-height:26px;padding:0 18px 8px;font:500 17px var(--font);color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mres .eq{opacity:.6}
+.ckb{border-top:1px solid var(--line);background:var(--canvas);padding:8px 10px 10px}
+.ckt{display:flex;align-items:center;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+.ckt .sp{flex:1}
+.cktabs{display:flex;gap:4px;flex-wrap:wrap}
+.cktabs button{border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:12px;font-weight:650;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.cktabs button.on{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+.ckt .key.fn{width:42px;height:32px}
+.ckgrid{display:grid;grid-template-columns:5fr 4fr;gap:10px}
+.ckl{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;align-content:start}
+.ckl.abc{grid-template-columns:repeat(9,1fr)}
+.ckn{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;align-content:start}
+.ckb .key{height:42px;font-size:15px}
+.ckn .key.num{font-size:18px;font-weight:550}
+.ckn .key.op{background:var(--chip);font-size:19px}
+.ckl.abc .key{height:34px;font-size:14px}
+/* solution */
+.pcard .phead,.mhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.phead .sp,.mhead .sp{flex:1}
+.phead .kind{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:650}
+.pbig{font-size:17px}
+.pbig .mdisp math{font-size:1.3em}
+.pnote{margin-top:8px;font-size:12px;color:var(--muted)}
+.mname{font-weight:680;font-size:15px}
+.mcard .big{font-size:19px;font-weight:600}
+.mcard .big math{font-size:1.2em}
+.slab{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:650;margin-top:6px}
+.mcard .steps{margin-top:14px}
+.mcard.alt{border-style:solid}
+.step .chev{margin:-3px -4px 0 0}
+.step .chev svg{transition:transform .15s}
+.step .chev.on svg{transform:rotate(180deg)}
+.step.in{animation:stepin .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes stepin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.in{animation:none}}
+.whyacts{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 0 -6px}
+.step .whyacts .whyb{margin:0}
+.stepnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.stepnav .sp{flex:1}
+.stepnav .cnt{font-size:12px;color:var(--muted);font-weight:600}
+.stepnav .done{color:var(--ok);font-weight:650;font-size:13px}
+.keyideas{margin-top:10px;font-size:13px;color:var(--muted)}
+.keyideas b{color:var(--fg)}
+.gkeys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gkey{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 9px;font-size:12.5px;cursor:pointer}
+.gkey:hover{background:var(--hover)}
+.gkey i{width:8px;height:8px;border-radius:50%}
+.gkey b{font-weight:600}
+.gnone{font-size:12.5px;color:var(--muted)}
+.capopts{margin:10px 2px 0}
+.capopts summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted);width:fit-content;padding:3px 4px;border-radius:6px}
+.capopts .opts{margin:8px 0 4px}
+/* Ask Claude */
+#ask{width:360px;flex:none;display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--panel);min-height:0}
+.ahead{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px max(10px,env(safe-area-inset-right,0px)) 6px 14px;border-bottom:1px solid var(--line)}
+.ahead>.ic{color:var(--accent)}
+body.app .ahead{app-region:drag;-webkit-app-region:drag}
+body.app .ahead button{app-region:no-drag;-webkit-app-region:no-drag}
+.ahead .sp{flex:1}
+.atitle{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.atitle b{font-size:13.5px}
+.atitle span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+#amsgs{flex:1;overflow:auto;min-height:0;padding:6px 12px 10px}
+#amsgs .msg .b{max-width:94%}
+#amsgs .msg.ai .b{background:var(--canvas)}
+#amsgs .md{font-size:13.5px}
+.aempty{color:var(--muted);font-size:13px;padding:10px 2px}
+.aempty .sugg{flex-direction:column;align-items:flex-start}
+.aempty .chip{text-align:left;border-radius:10px}
+.chg{margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel);font-size:12.5px}
+.chg .chgt{font-weight:650;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ok)}
+.chg.off .chgt{color:var(--muted)}.chg.off ul{text-decoration:line-through;color:var(--muted)}
+.chg ul{margin:4px 0 6px;padding-left:1.2em}
+.anote,.mimg{font-size:12px;color:var(--muted);margin-top:4px}
+.afoot{border-top:1px solid var(--line);padding:8px 10px max(10px,env(safe-area-inset-bottom,0px))}
+.afoot .ask{margin-top:0;align-items:flex-end;gap:6px}
+.afoot .thumbs{padding:0 0 8px}
+.afoot .thumb{width:64px;height:50px}
+#acmds{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;padding:4px;background:var(--canvas)}
+.acmd{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;padding:6px 8px;border-radius:7px;cursor:pointer;font-size:13px}
+.acmd span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acmd kbd{font:500 11px var(--font);color:var(--muted)}
+.acmd:hover,.acmd.on{background:var(--accent-soft)}
+.acmd.askit span{color:var(--accent);font-weight:600}
+/* medium windows: the Ask panel stays docked and the sidebar steps aside while it is open */
+@media (max-width:1180px) and (min-width:761px){
+  body.askopen #side{display:none}
+  body.app.askopen .top{padding-left:80px}
+  #ask{width:340px}
+}
+@media (max-width:760px){
+  #ask{position:fixed;right:0;top:0;bottom:0;z-index:45;box-shadow:var(--shadow);width:100vw;border-left:0}
+}
+@media (max-width:760px){
+  .ckgrid{grid-template-columns:1fr}
+  .ckl{grid-template-columns:repeat(5,1fr)}
+  .ckb .key{height:38px}
+  .mefield{font-size:22px}
+  .askbtn span,.askbtn kbd{display:none}
+  .finder{margin:12px;min-height:200px}
+  .shutrow{gap:10px}
+  .capseg .seg button{padding:7px 13px}
+}
+@media print{#ask{display:none}}
 </style>
 
 <div id="app">
   <aside id="side" aria-label="Sidebar">
-    <div class="sidehead"><h1>Homework Helper</h1>
+    <div class="sidehead"><h1>Photomath AI Alt</h1>
       <button class="ib" id="newBtn" title="New problem (⌘N)" aria-label="New problem"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></button></div>
-    <button class="navb" id="navNew"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><path d="M8 5.5v5M5.5 8h5"/></svg><span>New problem</span></button>
+    <button class="navb" id="navNew"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3.5" width="13" height="10" rx="2.5"/><circle cx="8" cy="8.5" r="2.6"/><path d="M5.5 3.5l1-1.5h3l1 1.5"/></svg><span>Solve</span></button>
     <button class="navb" id="navNb"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 2.5h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8z"/><path d="M3.5 2.5v11M6 6l3 3M9 6l-3 3"/></svg><span>Mistake notebook</span><span class="ct" id="nbCt">0</span></button>
     <div class="sidesearch"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><input id="hsearch" placeholder="Search problems" aria-label="Search problems"></div>
-    <div class="slabel">Recent</div>
+    <div class="htabs seg" role="tablist" aria-label="Notebook"><button role="tab" id="tabHist" data-ht="history">History</button><button role="tab" id="tabBm" data-ht="bookmarks">Bookmarks</button></div>
     <div id="hlist"></div>
     <div class="sidefoot"><span id="storeNote"></span><span class="sp" style="flex:1"></span><button class="btn ghost" id="helpBtn" title="Keyboard shortcuts (?)">Shortcuts</button></div>
   </aside>
@@ -313,14 +491,25 @@ select.sel{border:1px solid var(--line);background:var(--panel);border-radius:8p
   <section id="main">
     <div class="top">
       <button class="ib" id="sideBtn" title="Show or hide sidebar (⌘\)" aria-label="Show or hide sidebar"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/></svg></button>
-      <span class="crumb" id="crumb">New problem</span>
+      <span class="crumb" id="crumb">Solve</span>
       <span class="sp"></span>
       <span id="act"></span>
+      <button class="btn askbtn" id="askBtn" title="Ask Claude (⌘K)"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.6 4.2 4.4.3-3.4 2.8 1.1 4.2L8 10.7 4.3 13l1.1-4.2L2 6l4.4-.3z"/></svg><span>Ask Claude</span> <kbd>⌘K</kbd></button>
     </div>
     <div id="scroll"><div class="wrap" id="view"></div></div>
   </section>
+  <aside id="ask" aria-label="Ask Claude" hidden>
+    <div class="ahead"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.6 4.2 4.4.3-3.4 2.8 1.1 4.2L8 10.7 4.3 13l1.1-4.2L2 6l4.4-.3z"/></svg><div class="atitle"><b>Ask Claude</b><span class="uc" id="actx"></span></div><span class="sp"></span><button class="ib" id="aClear" title="Clear conversation" aria-label="Clear conversation"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5h10M6.5 4.5v-2h3v2M4.5 4.5l.5 9h6l.5-9"/></svg></button><button class="ib" id="aClose" title="Close (Esc)" aria-label="Close"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div>
+    <div id="amsgs"></div>
+    <div class="afoot">
+      <div id="acmds" hidden></div>
+      <div class="thumbs" id="aimgs" hidden></div>
+      <div class="ask"><button class="ib" id="aAttach" title="Attach a photo of your work" aria-label="Attach a photo of your work"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3.5" width="13" height="10" rx="2"/><circle cx="8" cy="8.5" r="2.5"/><path d="M5.5 3.5l1-1.5h3l1 1.5"/></svg></button><textarea id="aq" rows="1" placeholder="Ask, or say what to change…" aria-label="Ask Claude"></textarea><button class="btn pri" id="aSend">Send</button><button class="btn" id="aStop" hidden>Stop</button></div>
+    </div>
+  </aside>
 </div>
 <input type="file" id="filePick" accept="image/*" multiple hidden>
+<input type="file" id="askPick" accept="image/*" multiple hidden>
 <input type="file" id="jsonPick" accept=".json,application/json" hidden>
 <div id="toast" hidden><span id="toastMsg"></span><button id="toastBtn" hidden>Undo</button></div>
 
@@ -337,9 +526,9 @@ select.sel{border:1px solid var(--line);background:var(--panel);border-radius:8p
   try{const o=localStorage.getItem("appstore.lang");if(o==="en")ZH=false;else if(o==="zh")ZH=true}catch{}
   window.__ZH=ZH; window.__t=(en,zh)=>ZH?zh:en;
   if(!ZH)return;
-  const DICT={"Homework Helper": "作业助手", "Sidebar": "侧边栏", "New problem": "新题目", "New problem (⌘N)": "新题目 (⌘N)", "Mistake notebook": "错题本", "Search problems": "搜索题目", "Recent": "最近", "Shortcuts": "快捷键", "Keyboard shortcuts (?)": "键盘快捷键 (?)", "Show or hide sidebar (⌘\\)": "显示或隐藏侧边栏 (⌘\\)", "Show or hide sidebar": "显示或隐藏侧边栏", "Undo": "撤销", "Untitled": "未命名", "Delete problem": "删除题目", "Close": "关闭", "Install as app": "安装为应用", "Mode": "模式", "Solve": "解题", "Step-by-step solution (⌘1)": "分步解答 (⌘1)", "Hint only": "仅提示", "Hints only, no answer (⌘2)": "只给提示，不给答案 (⌘2)", "Auto": "自动", "Math": "数学", "Physics": "物理", "Chemistry": "化学", "Other": "其他", "Level": "年级", "Type a problem, e.g. 2x + 3 = 11, or paste a screenshot (⌘V)": "输入题目，比如 2x + 3 = 11，或粘贴截图 (⌘V)", "Problem": "题目", "Preview": "预览", "Basic": "基础", "Functions": "函数", "Calculus": "微积分", "Greek": "希腊字母", "Chem & units": "化学和单位", "Add a photo or screenshot": "添加照片或截图", "Photo": "照片", "Math keyboard (⌘E)": "数学键盘 (⌘E)", "Math keys": "数学键盘", "Use the strongest model for hard problems; slower": "难题用最强的模型，速度会慢一些", "Extra careful": "格外仔细", "Start hints": "开始提示", "Try one": "试一道", "Move left": "左移", "Move right": "右移", "Mark as math with $…$": "用 $…$ 标成数学式", "Mark as math": "标成数学式", "Delete": "删除", "Remove photo": "移除照片", "Edit & re-solve": "编辑并重解", "Edit the problem and solve again": "修改题目后重新解", "Correct the reading": "更正读题", "Try again": "重试", "Stop": "停止", "Answer": "答案", "Undo re-solve": "撤销重解", "Steps": "步骤", "Hide all whys": "收起全部原因", "Show all whys": "展开全部原因", "Why?": "为什么？", "Hide why": "收起原因", "Graph": "函数图像", "Zoom in": "放大", "Zoom out": "缩小", "Reset view": "重置视图", "Add a function, e.g. 2*x+1": "添加函数，比如 2*x+1", "Add a function": "添加函数", "Plot": "画图", "Remove function": "移除函数", "I got this wrong · Save": "我做错了 · 收录", "✓ In mistake notebook": "✓ 已在错题本", "Save to mistake notebook (⌘S)": "存入错题本 (⌘S)", "Practice similar": "练习同类题", "Practice similar problems (⌘J)": "练习同类题 (⌘J)", "Copy as Markdown": "复制为 Markdown", "More actions": "更多操作", "More…": "更多…", "Re-solve carefully": "仔细重解", "Ask which is right": "问问哪个对", "Check again": "再核对一次", "Practice": "练习", "More problems": "再来几道", "Your answer": "你的答案", "Check": "核对", "Show answer": "显示答案", "Hide answer": "隐藏答案", "Hide solution": "隐藏解答", "Show solution": "显示解答", "I got it right": "我做对了", "I got it wrong · Save": "我做错了 · 收录", "✓ Saved to notebook": "✓ 已存入错题本", "Ask a follow-up": "继续追问", "Ask about any step… (↩ to send, ⇧↩ for a new line)": "问问任何一步…（↩ 发送，⇧↩ 换行）", "Follow-up question": "追问", "Send": "发送", "Hints": "提示", "Write your next step or your answer… (↩ to send)": "写下你的下一步或答案…（↩ 发送）", "Your work": "你的过程", "Another hint": "再给个提示", "Another hint (⌘H)": "再给个提示 (⌘H)", "Am I on track?": "我做得对吗？", "Show full solution": "显示完整解答", "Save to mistake notebook": "存入错题本", "Your answer (optional)": "你的答案（可选）", "What you wrote": "你写的答案", "What went wrong?": "错在哪里？", "Calculation slip": "计算失误", "Sign error": "符号错误", "Didn't know the concept": "概念不会", "Misread the question": "审题不清", "Units": "单位问题", "Forgot a step": "漏了步骤", "Ran out of time": "时间不够", "Note to self (optional)": "给自己的提醒（可选）", "e.g. Remember to flip the inequality when dividing by a negative": "例如：除以负数时不等号要变向", "Cancel": "取消", "Save": "保存", "Nothing due": "没有待复习", "Add a mistake": "添加错题", "Export…": "导出…", "Saved": "已收录", "Due now": "待复习", "Mastered": "已掌握", "All": "全部", "Learning": "学习中", "Due": "到期", "Search notebook": "搜索错题本", "Review now": "现在复习", "Open solution": "打开解答", "Mark as learning": "标为学习中", "Mark mastered": "标为已掌握", "Import backup": "导入备份", "What to remember next time": "下次要记住什么", "Type the problem, or paste a photo of it": "输入题目，或粘贴题目照片", "Add photo": "添加照片", "Correct answer": "正确答案", "e.g. x = 3": "例如 x = 3", "Subject": "科目", "Add": "添加", "End review": "结束复习", "Still wrong": "还是错了", "Got it right": "做对了", "Reveal answer": "显示答案", "Work it out here (optional), then reveal the answer.": "可以先在这里算一算，再显示答案。", "Back to notebook": "回到错题本", "Keyboard shortcuts": "键盘快捷键", "Solve / send": "解题 / 发送", "Solve mode": "解题模式", "Hint-only mode": "仅提示模式", "Math keyboard": "数学键盘", "Save to mistake notebook ": "存入错题本", "Mistake notebook ": "错题本", "Show or hide sidebar ": "显示或隐藏侧边栏", "Reveal answer in review": "复习时显示答案", "Still wrong / Got it right": "还是错了 / 做对了", "Paste a screenshot": "粘贴截图", "Done": "完成", "Graph ": "函数图像", "Problem photo": "题目照片"};
+  const DICT={"Sidebar": "侧边栏", "New problem": "新题目", "New problem (⌘N)": "新题目 (⌘N)", "Mistake notebook": "错题本", "Search problems": "搜索题目", "Recent": "最近", "Shortcuts": "快捷键", "Keyboard shortcuts (?)": "键盘快捷键 (?)", "Show or hide sidebar (⌘\\)": "显示或隐藏侧边栏 (⌘\\)", "Show or hide sidebar": "显示或隐藏侧边栏", "Undo": "撤销", "Untitled": "未命名", "Delete problem": "删除题目", "Close": "关闭", "Install as app": "安装为应用", "Mode": "模式", "Solve": "解题", "Step-by-step solution (⌘1)": "分步解答 (⌘1)", "Hint only": "仅提示", "Hints only, no answer (⌘2)": "只给提示，不给答案 (⌘2)", "Auto": "自动", "Math": "数学", "Physics": "物理", "Chemistry": "化学", "Other": "其他", "Level": "年级", "Type a problem, e.g. 2x + 3 = 11, or paste a screenshot (⌘V)": "输入题目，比如 2x + 3 = 11，或粘贴截图 (⌘V)", "Problem": "题目", "Preview": "预览", "Basic": "基础", "Functions": "函数", "Calculus": "微积分", "Greek": "希腊字母", "Chem & units": "化学和单位", "Add a photo or screenshot": "添加照片或截图", "Photo": "照片", "Math keyboard (⌘E)": "数学键盘 (⌘E)", "Math keys": "数学键盘", "Use the strongest model for hard problems; slower": "难题用最强的模型，速度会慢一些", "Extra careful": "格外仔细", "Start hints": "开始提示", "Try one": "试一道", "Move left": "左移", "Move right": "右移", "Mark as math with $…$": "用 $…$ 标成数学式", "Mark as math": "标成数学式", "Delete": "删除", "Remove photo": "移除照片", "Edit & re-solve": "编辑并重解", "Edit the problem and solve again": "修改题目后重新解", "Correct the reading": "更正读题", "Try again": "重试", "Stop": "停止", "Answer": "答案", "Undo re-solve": "撤销重解", "Steps": "步骤", "Hide all whys": "收起全部原因", "Show all whys": "展开全部原因", "Why?": "为什么？", "Hide why": "收起原因", "Graph": "图像", "Zoom in": "放大", "Zoom out": "缩小", "Reset view": "重置视图", "Add a function, e.g. 2*x+1": "添加函数，比如 2*x+1", "Add a function": "添加函数", "Plot": "画图", "Remove function": "移除函数", "I got this wrong · Save": "我做错了 · 收藏", "✓ In mistake notebook": "✓ 已在错题本", "Save to mistake notebook (⌘S)": "存入错题本 (⌘S)", "Practice similar": "练习类似题", "Practice similar problems (⌘J)": "练习类似的题 (⌘J)", "Copy as Markdown": "复制为 Markdown", "More actions": "更多操作", "More…": "更多…", "Re-solve carefully": "仔细重解", "Ask which is right": "问问哪个对", "Check again": "再核对一次", "Practice": "练习", "More problems": "再来几道", "Your answer": "你的答案", "Check": "核对", "Show answer": "显示答案", "Hide answer": "隐藏答案", "Hide solution": "隐藏解答", "Show solution": "显示解答", "I got it right": "我做对了", "I got it wrong · Save": "我做错了 · 收录", "✓ Saved to notebook": "✓ 已存入错题本", "Ask a follow-up": "继续追问", "Ask about any step… (↩ to send, ⇧↩ for a new line)": "问问任何一步…（↩ 发送，⇧↩ 换行）", "Follow-up question": "追问", "Send": "发送", "Hints": "提示", "Write your next step or your answer… (↩ to send)": "写下你的下一步或答案…（↩ 发送）", "Your work": "你的过程", "Another hint": "再给个提示", "Another hint (⌘H)": "再给个提示 (⌘H)", "Am I on track?": "我做得对吗？", "Show full solution": "显示完整解答", "Save to mistake notebook": "存入错题本", "Your answer (optional)": "你的答案（可选）", "What you wrote": "你写的答案", "What went wrong?": "错在哪里？", "Calculation slip": "计算失误", "Sign error": "符号错误", "Didn't know the concept": "概念不会", "Misread the question": "审题不清", "Units": "单位问题", "Forgot a step": "漏了步骤", "Ran out of time": "时间不够", "Note to self (optional)": "给自己的提醒（可选）", "e.g. Remember to flip the inequality when dividing by a negative": "例如：除以负数时不等号要变向", "Cancel": "取消", "Save": "保存", "Nothing due": "没有待复习", "Add a mistake": "添加错题", "Export…": "导出…", "Saved": "已收录", "Due now": "待复习", "Mastered": "已掌握", "All": "全部", "Learning": "学习中", "Due": "到期", "Search notebook": "搜索错题本", "Review now": "现在复习", "Open solution": "打开解答", "Mark as learning": "标为学习中", "Mark mastered": "标为已掌握", "Import backup": "导入备份", "What to remember next time": "下次要记住什么", "Type the problem, or paste a photo of it": "输入题目，或粘贴题目照片", "Add photo": "添加照片", "Correct answer": "正确答案", "e.g. x = 3": "例如 x = 3", "Subject": "科目", "Add": "添加", "End review": "结束复习", "Still wrong": "还是错了", "Got it right": "做对了", "Reveal answer": "显示答案", "Work it out here (optional), then reveal the answer.": "可以先在这里算一算，再显示答案。", "Back to notebook": "回到错题本", "Keyboard shortcuts": "键盘快捷键", "Solve / send": "解题 / 发送", "Solve mode": "解题模式", "Hint-only mode": "仅提示模式", "Math keyboard": "数学键盘", "Save to mistake notebook ": "存入错题本", "Mistake notebook ": "错题本", "Show or hide sidebar ": "显示或隐藏侧边栏", "Reveal answer in review": "复习时显示答案", "Still wrong / Got it right": "还是错了 / 做对了", "Paste a screenshot": "粘贴截图", "Done": "完成", "Graph ": "函数图像", "Problem photo": "题目照片", "Photomath AI Alt": "Photomath AI 替代", "History": "历史记录", "Bookmarks": "书签", "Notebook": "笔记本", "Ask Claude": "问 Claude", "Ask Claude (⌘K)": "问 Claude (⌘K)", "Clear conversation": "清空对话", "Close (Esc)": "关闭 (Esc)", "Attach a photo of your work": "附上你的解答照片", "Ask, or say what to change…": "提问，或者说想改什么…", "Scan": "扫描", "Calculator": "计算器", "Text": "文字", "Input": "输入方式", "Scan (⌘1)": "扫描 (⌘1)", "Calculator (⌘2)": "计算器 (⌘2)", "Text (⌘3)": "文字 (⌘3)", "Scan frame": "取景框", "Whole image": "整张图", "Remove": "移除", "Add a note or correction (optional)": "补充说明或更正（可选）", "Note for this photo": "这张照片的说明", "Choose an image": "选择图片", "Hints only, no answer": "只给提示，不给答案", "Solve (⌘↩)": "解题 (⌘↩)", "Math problem": "数学题", "Clear": "清空", "Keyboard": "键盘", "Trigonometry": "三角函数", "Letters": "字母", "New line, for systems of equations (⇧↩)": "换行，用于方程组 (⇧↩)", "New line": "换行", "Symbol keys (⌘E)": "符号键盘 (⌘E)", "Symbols": "符号", "Options": "选项", "Parentheses": "括号", "Square": "平方", "Power": "乘方", "Square root": "平方根", "nth root": "n 次方根", "Fraction": "分数", "Absolute value": "绝对值", "Factorial": "阶乘", "Log with base": "带底数的对数", "Subscript": "下标", "2 × 2 matrix": "2 × 2 矩阵", "3 × 3 matrix": "3 × 3 矩阵", "Degrees": "度", "Limit": "极限", "Derivative": "导数", "Integral": "积分", "Definite integral": "定积分", "Sum": "求和", "Prime": "撇号", "Edit the problem (⌘E)": "编辑题目 (⌘E)", "Edit the problem": "编辑题目", "Remove bookmark (⌘D)": "取消书签 (⌘D)", "Bookmark (⌘D)": "加书签 (⌘D)", "Bookmark": "书签", "Share": "分享", "Solution": "解答", "Show solving steps": "显示解题步骤", "Explain this step": "解释这一步", "Explain more": "讲得更详细", "Explain it more simply": "讲得更简单", "Next step": "下一步", "Show all steps": "显示全部步骤", "Hide steps": "收起步骤", "Remove this method": "移除这种解法", "Add a graph": "添加图像", "Undo these changes": "撤销这些改动", "Scan / Calculator / Text": "扫描 / 计算器 / 文字", "↩ or ⌘↩": "↩ 或 ⌘↩", "New line in the calculator": "计算器里换行", "Next step / previous step": "下一步 / 上一步"};
   const PATTERNS=([["Review (\\d+) due", "复习 $1 道到期题"], ["Problem photo (\\d+)", "题目照片 $1"]]).map(([re,rep])=>[new RegExp("^"+re+"$"),rep]);
-  const SKIP='script,style,textarea,input,code,pre,[contenteditable]:not([contenteditable="false"]),[data-no-i18n]'+(",.uc,.md,.texraw,math,.mc,#prevBody");
+  const SKIP='script,style,textarea,input,code,pre,[contenteditable]:not([contenteditable="false"]),[data-no-i18n]'+(",.uc,.md,.texraw,math,.mc,#prevBody,.mefield,.mres,#amsgs .b.uc,.cnt");
   const ATTRS=["placeholder","title","aria-label","data-tip","data-ph","alt"];
   const norm=s=>s.replace(/\s+/g," ").trim();
   function tr(s){
@@ -392,7 +581,7 @@ const LS={get(k,d){try{const v=localStorage.getItem("hwh."+k);return v==null?d:J
 const S={
   history:LS.get("history",[]),
   notebook:LS.get("notebook",[]),
-  settings:Object.assign({subject:"auto",level:"auto",mode:"solve",thorough:false,kb:true,kbTab:"basic",side:true},LS.get("settings",{})),
+  settings:Object.assign({subject:"auto",level:"auto",thorough:false,kb:true,kbTab:"basic",side:true,input:"scan",ckTab:"basic",htab:"history",optsOpen:false},LS.get("settings",{})),
 };
 /* Stored data and imported backups may be old, hand-edited or damaged: coerce every field to the shape the views expect. */
 const _str=v=>typeof v==="string"?v:v==null?"":String(v);
@@ -405,10 +594,10 @@ function cleanResult(R){
   if(!_obj(R))return null;
   return {problem:_str(R.problem),unclear:_str(R.unclear),steps:_arr(R.steps).filter(_obj).map(x=>({title:_str(x.title),work:_str(x.work),why:_str(x.why)})),
     answer:_str(R.answer),values:_arr(R.values).map(Number).filter(isFinite),
-    self:_obj(R.self)?{method:_str(R.self.method),work:_str(R.self.work),passed:R.self.passed!==false}:null,
+    self:_obj(R.self)?{method:_str(R.self.method),work:_str(R.self.work),passed:R.self.passed===true?true:R.self.passed===false?false:null}:null,
     machine:_arr(R.machine).filter(_obj).map(c=>({expr:_str(c.expr),expect:Number(c.expect),tol:c.tol!=null&&isFinite(+c.tol)?+c.tol:null,note:_str(c.note)})),
     graph:_obj(R.graph)&&_arr(R.graph.functions).length?{functions:R.graph.functions.map(_str).slice(0,5),xmin:Number(R.graph.xmin),xmax:Number(R.graph.xmax),points:_arr(R.graph.points).filter(q=>Array.isArray(q)&&q.length===2&&q.every(v=>isFinite(+v))).map(q=>q.map(Number)).slice(0,12)}:null,
-    concepts:_arr(R.concepts).map(_str).slice(0,4)};
+    concepts:_arr(R.concepts).map(_str).slice(0,4),kind:_str(R.kind).slice(0,80),method:_str(R.method).slice(0,80),latex:_str(R.latex).slice(0,2000),others:_arr(R.others).map(_str).filter(Boolean).slice(0,3)};
 }
 function cleanVerify(V){
   if(!_obj(V))return null;
@@ -416,10 +605,13 @@ function cleanVerify(V){
   let st=["wait","na","done"].includes(ind.state)?ind.state:"na";
   const out={machine:_obj(V.machine)?{state:V.machine.state==="na"?"na":"done",items:_arr(V.machine.items).filter(_obj).map(c=>({expr:_str(c.expr),expect:Number(c.expect),tol:null,note:_str(c.note),value:typeof c.value==="number"&&isFinite(c.value)?c.value:null,ok:c.ok===true?true:c.ok===false?false:null}))}:null,
     indep:{state:st,answer:_str(ind.answer),values:_arr(ind.values).map(Number).filter(isFinite),method:_str(ind.method),why:_str(ind.why)},
-    compare:_obj(V.compare)?{equivalent:!!V.compare.equivalent,note:_str(V.compare.note)}:null};
+    compare:_obj(V.compare)?{equivalent:V.compare.equivalent===true,note:_str(V.compare.note)}:null};
   return out;
 }
-const cleanTurns=a=>_arr(a).filter(m=>_obj(m)&&(m.role==="user"||m.role==="assistant")).map(m=>({role:m.role,content:_str(m.content)}));
+const cleanTurns=a=>_arr(a).filter(m=>_obj(m)&&(m.role==="user"||m.role==="assistant")).map(m=>{const o={role:m.role,content:_str(m.content)};if(_arr(m.changes).length)o.changes=m.changes.map(_str).slice(0,20);if(m.undone)o.undone=true;if(m.note)o.note=_str(m.note);if(_num(m.imgs,0)>0)o.imgs=Math.min(9,_num(m.imgs,0)|0);return o});
+const cleanSteps=a=>_arr(a).filter(_obj).map(x=>({title:_str(x.title),work:_str(x.work),why:_str(x.why)}));
+function cleanAlts(a,fromLoad){return _arr(a).filter(x=>_obj(x)&&x.name!=null).slice(0,6).map(x=>{const steps=cleanSteps(x.steps);const done=x.state==="done"&&steps.length>0;return {name:_str(x.name).slice(0,80),state:done?"done":"idle",steps:done?steps:[],answer:done?_str(x.answer):"",values:_arr(x.values).map(Number).filter(isFinite),agree:x.agree===true?true:x.agree===false?false:null,numDiff:x.numDiff===true,added:!!x.added,note:_str(x.note),err:fromLoad||x.err==null?null:_str(x.err)}})}
+function cleanMv(v){const o={};if(_obj(v))for(const k of Object.keys(v).slice(0,10)){if(!/^(p|\d)$/.test(k)||!_obj(v[k]))continue;o[k]={open:!!v[k].open,n:Math.max(1,_num(v[k].n,1)|0),why:_arr(v[k].why).map(Number).filter(Number.isInteger).slice(0,60)}}return o}
 function cleanProblem(h,fromLoad){
   if(!_obj(h)||h.id==null)return null;
   const o=Object.assign({},h);
@@ -428,7 +620,8 @@ function cleanProblem(h,fromLoad){
   o.level=_str(h.level)||"auto";o.topic=_str(h.topic);o.created=_num(h.created,Date.now());o.updated=_num(h.updated,o.created);
   o.images=_arr(h.images).map(okImg).filter(Boolean);
   o.result=cleanResult(h.result);o.verify=o.result?cleanVerify(h.verify):null;
-  o.prevResult=_obj(h.prevResult)&&cleanResult(h.prevResult.result)?{result:cleanResult(h.prevResult.result),verify:cleanVerify(h.prevResult.verify)}:null;
+  o.prevResult=_obj(h.prevResult)&&cleanResult(h.prevResult.result)?{result:cleanResult(h.prevResult.result),verify:cleanVerify(h.prevResult.verify),alts:cleanAlts(h.prevResult.alts,true)}:null;
+  o.alts=o.result?cleanAlts(h.alts,fromLoad):[];o.mv=cleanMv(h.mv);o.mvActive=/^(p|\d)$/.test(_str(h.mvActive))?_str(h.mvActive):null;o.bookmark=!!h.bookmark;o.latex=_str(h.latex).slice(0,2000);o.src=_str(h.src).slice(0,10);o.showGraph=!!h.showGraph;o.checksOpen=false;delete o._anim;
   o.chat=cleanTurns(h.chat);o.hint=cleanTurns(h.hint);o.hproblem=_str(h.hproblem);
   o.practice=_arr(h.practice).filter(x=>_obj(x)&&x.problem!=null).map(x=>({problem:_str(x.problem),answer:_str(x.answer),values:_arr(x.values).map(Number).filter(isFinite),solution:_str(x.solution),mine:_str(x.mine),shown:!!x.shown,result:x.result==="right"||x.result==="wrong"?x.result:undefined,saved:x.saved?_str(x.saved):null,solOpen:!!x.solOpen}));
   o.userFns=_arr(h.userFns).map(_str).filter(Boolean);o.open=_arr(h.open).map(Number).filter(Number.isInteger);
@@ -453,8 +646,9 @@ function cleanMistake(m){
 S.history=_arr(S.history).map(h=>cleanProblem(h,true)).filter(Boolean);
 S.notebook=_arr(S.notebook).map(cleanMistake).filter(Boolean);
 function saveSettings(){LS.set("settings",S.settings)}
+const histJson=()=>S.history.slice(0,80).map(h=>{if(!h._g&&!h._anim)return h;const c={...h};delete c._g;delete c._anim;return c});
 function saveHistory(){
-  let r=LS.set("history",S.history.slice(0,80));
+  let r=LS.set("history",histJson());
   if(r==="quota"){ // free space: drop photos from the oldest problems first
     for(let i=S.history.length-1;i>=0&&r==="quota";i--){const h=S.history[i];if(h.images?.length){h.images=[];h.imagesDropped=true;r=LS.set("history",S.history.slice(0,80));}}
     if(r==="quota"){S.history=S.history.slice(0,20);r=LS.set("history",S.history);}
@@ -476,7 +670,7 @@ function md(src){
   s=s.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g,(m,a,b)=>{math.push([a??b,true]);return `@@M${math.length-1}@@`});
   s=s.replace(/\\\(([\s\S]+?)\\\)|(?<![\\$\w])\$(?![\s$])([^$\n]+?)(?<![\s\\])\$(?![\w$])/g,(m,a,b)=>{math.push([a??b,false]);return `@@M${math.length-1}@@`});
   let h;
-  if(window.marked&&window.DOMPurify){try{h=DOMPurify.sanitize(marked.parse(s,{breaks:true,gfm:true}),{FORBID_TAGS:["style","form","input","button","textarea","select"],FORBID_ATTR:["style"]})}catch{h=null}}
+  if(window.marked&&window.DOMPurify){try{h=DOMPurify.sanitize(marked.parse(s,{breaks:true,gfm:true}),{FORBID_TAGS:["style","form","input","button","textarea","select","img","svg","video","audio","iframe","object","embed","picture","source","link","meta","base"],FORBID_ATTR:["style"]})}catch{h=null}}
   if(h==null)h=esc(s).replace(/\n/g,"<br>");
   h=h.replace(/@@M(\d+)@@/g,(m,i)=>tex(math[+i][0],math[+i][1]));
   return h;
@@ -534,7 +728,7 @@ const subjName=k=>{const v=SUBJ[k]||SUBJ.other;return ZH?v[1]:v[0]};
 const subjLetter=k=>({math:"∑",physics:"F",chemistry:"⚗",other:"?"}[k]||"∑");
 
 /* ---------- Claude ---------- */
-let sample=null,downloads=null,desktop=null,canImages=false,maxImages=1;
+let sample=null,downloads=null,desktop=null,canImages=false,maxImages=1,canTools=false,capsReady=false;
 const ERR={rate_limited:["Claude is busy or you hit your usage limit. Try again later.","Claude 正忙，或你已达到用量上限，请稍后再试。"],
   not_granted:["Claude isn't allowed for this app. Allow it to solve problems.","此应用未获准使用 Claude。允许后才能解题。"],
   sampling_disabled:["Claude isn't available on this account.","此账号无法使用 Claude。"],
@@ -569,6 +763,10 @@ function fixTex(v){
 const JSONTEX=`JSON rule: inside JSON strings escape every backslash, so LaTeX is written \\\\frac{1}{2}, \\\\times, \\\\sqrt{2} in the raw JSON text.`;
 const SHAPE=`{
  "problem": "the full problem as you read it, Markdown with LaTeX ($...$ inline, $$...$$ display). Copy numbers exactly.",
+ "latex": "if the whole problem is ONE expression, equation, inequality or system with no words, that math alone as plain LaTeX (no $), e.g. x^{2}-5x+6=0; otherwise \"\"",
+ "kind": "what is being done, 2-5 words, e.g. Solve the quadratic equation / Simplify the expression / Find the derivative",
+ "method": "name of the method your steps use, 2-5 words, e.g. Factoring / Quadratic formula / Substitution",
+ "other_methods": ["0-3 OTHER standard methods that genuinely solve this same problem and that a student might be taught, e.g. Completing the square, Graphing; [] if there is no real alternative"],
  "subject": "math" | "physics" | "chemistry" | "other",
  "topic": "short topic name, e.g. Quadratic equations",
  "unclear": "" or one sentence on anything you could not read or that is ambiguous (and the reading you chose),
@@ -609,7 +807,7 @@ ${problem}`;
 
 /* ---------- state ---------- */
 let view={name:"compose",id:null};
-let draft={text:LS.get("draft",""),images:[]};
+let draft={text:_str(LS.get("draft","")),images:[],note:"",crop:null,sel:0};
 const running=new Map(); // id -> {ctl, kind}
 let reviewQ=null;
 const cur=()=>S.history.find(h=>h.id===view.id);
@@ -617,11 +815,13 @@ const cur=()=>S.history.find(h=>h.id===view.id);
 /* ---------- sidebar ---------- */
 function renderSide(){
   const q=$("hsearch").value.trim().toLowerCase();
-  const items=S.history.filter(h=>!q||(h.title+" "+(h.topic||"")+" "+(h.text||"")).toLowerCase().includes(q));
+  const bm=S.settings.htab==="bookmarks";$("tabHist").classList.toggle("on",!bm);$("tabBm").classList.toggle("on",bm);$("tabHist").setAttribute("aria-selected",!bm);$("tabBm").setAttribute("aria-selected",bm);
+  const pool=bm?S.history.filter(h=>h.bookmark):S.history;
+  const items=pool.filter(h=>!q||(h.title+" "+(h.topic||"")+" "+(h.text||"")+" "+(h.result?.problem||"")).toLowerCase().includes(q));
   const L=$("hlist");
-  if(!S.history.length)L.innerHTML=`<div class="emptyside">${esc(T("Problems you solve show up here.","解过的题会出现在这里。"))}</div>`;
+  if(!pool.length)L.innerHTML=`<div class="emptyside">${esc(bm?T("Bookmark a solution to keep it here.","给解答加上书签，它就会留在这里。"):T("Problems you solve show up here.","解过的题会出现在这里。"))}</div>`;
   else if(!items.length)L.innerHTML=`<div class="emptyside">${esc(T("No problems match.","没有匹配的题目。"))}</div>`;
-  else L.innerHTML=items.map(h=>`<div class="hi${view.id===h.id&&(view.name==="problem")?" on":""}" data-id="${h.id}" role="button" tabindex="0"><span class="sj">${subjLetter(h.subject)}</span><span class="tx"><span class="tt uc">${esc(h.title||T("Untitled","未命名"))}</span><span class="ts">${esc((h.mode==="hint"?T("Hints · ","提示 · "):"")+(h.topic?h.topic+" · ":"")+fmtDate(h.updated||h.created))}</span></span><button class="x" data-del="${h.id}" title="Delete problem" aria-label="Delete problem"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div>`).join("");
+  else L.innerHTML=items.map(h=>`<div class="hi${view.id===h.id&&(view.name==="problem")?" on":""}" data-id="${h.id}" role="button" tabindex="0"><span class="sj">${subjLetter(h.subject)}</span><span class="tx"><span class="tt uc">${esc(h.title||T("Untitled","未命名"))}</span><span class="ts">${esc((h.mode==="hint"?T("Hints · ","提示 · "):"")+(h.topic?h.topic+" · ":"")+fmtDate(h.updated||h.created))}</span></span>${h.bookmark?'<svg class="bmk" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5h8v11L8 10.5 4 13.5z"/></svg>':""}<button class="x" data-del="${h.id}" title="Delete problem" aria-label="Delete problem"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div>`).join("");
   $("navNew").classList.toggle("on",view.name==="compose");
   $("navNb").classList.toggle("on",view.name==="notebook"||view.name==="review");
   const due=S.notebook.filter(m=>!m.mastered&&m.due<=Date.now()).length;
@@ -634,6 +834,8 @@ $("hlist").addEventListener("click",e=>{
 });
 $("hlist").addEventListener("keydown",e=>{const it=e.target.closest(".hi");if(it&&e.target===it&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openProblem(it.dataset.id)}if(it&&e.target===it&&(e.key==="Backspace"||e.key==="Delete")){e.preventDefault();delProblem(it.dataset.id)}});
 $("hsearch").addEventListener("input",renderSide);
+function setHTab(k){S.settings.htab=k==="bookmarks"?"bookmarks":"history";saveSettings();renderSide();if(innerWidth<=760){document.body.classList.add("sideopen");$("sidescrim").hidden=false}else if(!S.settings.side){S.settings.side=true;saveSettings();applySide()}}
+$("tabHist").onclick=()=>setHTab("history");$("tabBm").onclick=()=>setHTab("bookmarks");
 function delProblem(id){
   const i=S.history.findIndex(h=>h.id===id);if(i<0)return;const [h]=S.history.splice(i,1);
   running.get(id)?.ctl.abort();saveHistory();
@@ -641,8 +843,8 @@ function delProblem(id){
   toast(T("Problem deleted","已删除题目"),()=>{S.history.splice(Math.min(i,S.history.length),0,h);saveHistory();renderSide()});
 }
 function closeSideIfNarrow(){if(innerWidth<=760)document.body.classList.remove("sideopen"),$("sidescrim").hidden=true}
-$("navNew").onclick=()=>{go({name:"compose"});closeSideIfNarrow()};
-$("newBtn").onclick=()=>{go({name:"compose"});closeSideIfNarrow()};
+$("navNew").onclick=()=>{go({name:"compose"});closeSideIfNarrow();focusInput()};
+$("newBtn").onclick=()=>{go({name:"compose"});closeSideIfNarrow();focusInput()};
 $("navNb").onclick=()=>{go({name:"notebook"});closeSideIfNarrow()};
 function toggleSide(){
   if(innerWidth<=760){const o=!document.body.classList.contains("sideopen");document.body.classList.toggle("sideopen",o);$("sidescrim").hidden=!o}
@@ -659,15 +861,239 @@ function go(v){view=Object.assign({name:"compose",id:null},v);render();$("scroll
 function render(){
   closeMenu();
   const V=$("view");
-  if(view.name==="compose"){$("crumb").textContent=T("New problem","新题目");renderCompose(V)}
+  if(view.name==="compose"){$("crumb").textContent=T("Solve","解题");renderCompose(V)}
   else if(view.name==="problem"){const h=cur();if(!h){view={name:"compose"};return render()}$("crumb").textContent=h.title||"";$("crumb").classList.add("uc");renderProblem(V,h)}
   else if(view.name==="notebook"){$("crumb").textContent=T("Mistake notebook","错题本");renderNotebook(V)}
   else if(view.name==="review"){$("crumb").textContent=T("Review","复习");renderReview(V)}
   if(view.name!=="problem")$("crumb").classList.remove("uc");
-  renderSide();
+  renderSide();if(ask.open)renderAsk(true);
 }
 
-/* ---------- composer ---------- */
+/* ---------- math editor: the Calculator's input field ----------
+   A small structured editor. The expression is a tree: a row is an array of nodes; a node is a character
+   {t:"c",v}, a function name {t:"f",v}, a line break {t:"nl"} (systems of equations) or a structure with
+   child rows in .r (fraction, power, root, |x|, log base, integral, sum, limit, matrix). The caret is
+   (row, index). Focus always stays on a transparent textarea so typing and input methods land somewhere real. */
+const ME=(()=>{
+  const KIDS={frac:2,sup:1,sub:1,sqrt:1,root:2,abs:1,logb:1,int:2,sum:2,lim:1};
+  const mk=t=>{const n={t,r:[]};for(let i=0;i<KIDS[t];i++)n.r.push([]);return n};
+  const mat=(rows,cols)=>{const n={t:"mat",rows,cols,r:[]};for(let i=0;i<rows*cols;i++)n.r.push([]);return n};
+  const C=v=>({t:"c",v});
+  const CH={"×":"\\times ","÷":"\\div ","·":"\\cdot ","π":"\\pi ","θ":"\\theta ","α":"\\alpha ","β":"\\beta ","γ":"\\gamma ","λ":"\\lambda ","μ":"\\mu ","ω":"\\omega ","φ":"\\varphi ","Δ":"\\Delta ","σ":"\\sigma ","ρ":"\\rho ","≤":"\\le ","≥":"\\ge ","≠":"\\ne ","∞":"\\infty ","°":"^{\\circ}","%":"\\%","→":"\\to ","±":"\\pm ","−":"-","∂":"\\partial ","′":"'","∫":"\\int ","≈":"\\approx "};
+  const REV={times:"×",div:"÷",cdot:"·",pi:"π",theta:"θ",alpha:"α",beta:"β",gamma:"γ",lambda:"λ",mu:"μ",omega:"ω",varphi:"φ",phi:"φ",Delta:"Δ",sigma:"σ",rho:"ρ",le:"≤",leq:"≤",ge:"≥",geq:"≥",ne:"≠",neq:"≠",infty:"∞",circ:"°",to:"→",rightarrow:"→",pm:"±",partial:"∂",prime:"′",approx:"≈",lt:"<",gt:">",ast:"×"};
+  const FN=["arcsin","arccos","arctan","sinh","cosh","tanh","sin","cos","tan","cot","sec","csc","log","ln","det"];
+  const OPS=/^[+−×÷·=<>≤≥≠→±≈,]$/;
+  let root=[],cur={row:root,i:0},host=null,ta=null,box=null,opts={},rows=[],undo=[],redo=[];
+
+  /* --- serialise --- */
+  function L(row){let s="";for(const n of row)s+=LN(n);return s}
+  function LN(n){switch(n.t){
+    case "c":return CH[n.v]??(/[#$&_{}~^\\]/.test(n.v)?"":/[^\x20-\x7e]/.test(n.v)?`\\text{${n.v}}`:n.v);
+    case "f":return n.v==="d/dx"?"\\frac{d}{dx}":n.v==="sign"?"\\operatorname{sgn}":"\\"+n.v+" ";
+    case "nl":return " \\\\ ";
+    case "frac":return `\\frac{${L(n.r[0])}}{${L(n.r[1])}}`;
+    case "sup":return `^{${L(n.r[0])}}`;case "sub":return `_{${L(n.r[0])}}`;
+    case "sqrt":return `\\sqrt{${L(n.r[0])}}`;case "root":return `\\sqrt[${L(n.r[0])}]{${L(n.r[1])}}`;
+    case "abs":return `\\left|${L(n.r[0])}\\right|`;
+    case "logb":return `\\log_{${L(n.r[0])}}`;
+    case "int":return `\\int_{${L(n.r[0])}}^{${L(n.r[1])}}`;
+    case "sum":return `\\sum_{${L(n.r[0])}}^{${L(n.r[1])}}`;
+    case "lim":return `\\lim_{${L(n.r[0])}}`;
+    case "mat":{const out=[];for(let r=0;r<n.rows;r++)out.push(n.r.slice(r*n.cols,(r+1)*n.cols).map(L).join(" & "));return `\\begin{pmatrix}${out.join(" \\\\ ")}\\end{pmatrix}`}
+  }return ""}
+  function latex(){if(root.some(n=>n.t==="nl")){const lines=[[]];for(const n of root){if(n.t==="nl")lines.push([]);else lines[lines.length-1].push(n)}
+      const ls=lines.map(L).filter(s=>s.trim());return ls.length>1?`\\begin{cases}${ls.join(" \\\\ ")}\\end{cases}`:(ls[0]||"")}
+    return L(root).trim()}
+  /* plain calculator text for the live result; null when the expression is not plain arithmetic */
+  function P(row){let s="";for(let k=0;k<row.length;k++){const n=row[k];let p;
+      if(n.t==="c"){p={"×":"*","÷":"/","·":"*","π":" pi ","−":"-","°":" deg ","%":"/100"}[n.v]??n.v;if(/[=<>≤≥≠→±≈,∫∂′!|∞]/.test(n.v)||/[^\x00-\x7e]/.test(p))return null}
+      else if(n.t==="f"){p={ln:"log",log:"log10",arcsin:"asin",arccos:"acos",arctan:"atan"}[n.v]||n.v;if(["det","d/dx","sign"].includes(n.v))return null;const nx=row[k+1];if(!(nx&&nx.t==="c"&&nx.v==="("))return null}
+      else if(n.t==="frac"){const a=P(n.r[0]),b=P(n.r[1]);if(a==null||b==null||!a.trim()||!b.trim())return null;p=`((${a})/(${b}))`}
+      else if(n.t==="sup"){const a=P(n.r[0]);if(a==null||!a.trim())return null;p=`^(${a})`}
+      else if(n.t==="sqrt"){const a=P(n.r[0]);if(a==null||!a.trim())return null;p=`sqrt(${a})`}
+      else if(n.t==="root"){const a=P(n.r[0]),b=P(n.r[1]);if(a==null||b==null||!a.trim()||!b.trim())return null;p=`nthRoot(${b},${a})`}
+      else if(n.t==="abs"){const a=P(n.r[0]);if(a==null||!a.trim())return null;p=`abs(${a})`}
+      else return null;
+      s+=p}
+    return s}
+  function plain(){const s=P(root);if(s==null||!s.trim())return null;
+    if(/[A-Za-z]/.test(s.replace(/\b(sqrt|nthRoot|abs|sin|cos|tan|cot|sec|csc|asin|acos|atan|sinh|cosh|tanh|log10|log|pi|deg|e)\b/g,"")))return null;return s}
+
+  /* --- parse LaTeX (the common school subset); throws on anything it does not know --- */
+  function parse(src){
+    let s=String(src||"").trim().replace(/^\$+|\$+$/g,"").replace(/\\(left|right|displaystyle|limits|,|;|!|:|quad|qquad)(?![a-zA-Z])/g," ").replace(/(?<!\\)\\ /g," ").replace(/\\dfrac|\\tfrac/g,"\\frac");
+    let i=0;const sp=()=>{while(s[i]===" "||s[i]==="\n")i++};
+    const group=()=>{const r=rowUntil("}");if(s[i]!=="}")throw 0;i++;return r};
+    const arg=()=>{sp();if(s[i]==="{"){i++;return group()}const r=[];if(i>=s.length)throw 0;atom(r);return r};
+    function rowUntil(stop){const r=[];while(i<s.length){if(stop&&s.startsWith(stop,i))break;atom(r)}return r}
+    function atom(r){const ch=s[i];
+      if(ch===" "||ch==="\n"){i++;return}
+      if(ch==="{"){i++;r.push(...group());return}
+      if(ch==="}")throw 0;
+      if(ch==="&"){i++;r.push({t:"amp"});return}
+      if(ch==="^"){i++;const a=arg();if(a.length===1&&a[0].v==="°"){r.push(C("°"));return}if(a.length&&a.every(x=>x.v==="′")){r.push(...a);return}const n=mk("sup");n.r[0]=a;r.push(n);return}
+      if(ch==="_"){i++;const a=arg();const p=r[r.length-1];if(p&&p.t==="f"&&p.v==="log"){r.pop();const n=mk("logb");n.r[0]=a;r.push(n)}else{const n=mk("sub");n.r[0]=a;r.push(n)}return}
+      if(ch==="\\"){const m=/^\\([a-zA-Z]+|[\s\S])/.exec(s.slice(i));i+=m[0].length;const c=m[1];
+        if(c==="frac"){const n=mk("frac");n.r[0]=arg();n.r[1]=arg();
+          if(n.r[0].length===1&&n.r[0][0].v==="d"&&n.r[1].length===2&&n.r[1][0].v==="d"&&n.r[1][1].v==="x"){r.push({t:"f",v:"d/dx"});return}r.push(n);return}
+        if(c==="sqrt"){sp();if(s[i]==="["){i++;const ix=rowUntil("]");i++;const n=mk("root");n.r[0]=ix;n.r[1]=arg();r.push(n)}else{const n=mk("sqrt");n.r[0]=arg();r.push(n)}return}
+        if(c==="int"||c==="sum"||c==="lim"){let lo=null,hi=null;for(;;){sp();if(s[i]==="_"){i++;lo=arg()}else if(s[i]==="^"){i++;hi=arg()}else break}
+          if(c==="int"&&!lo&&!hi){r.push(C("∫"));return}const n=mk(c);n.r[0]=lo||[];if(c!=="lim")n.r[1]=hi||[];r.push(n);return}
+        if(c==="begin"){const nm=/^\{([a-z*]+)\}/.exec(s.slice(i));if(!nm)throw 0;i+=nm[0].length;const end="\\end{"+nm[1]+"}";const body=rowUntil(end);if(!s.startsWith(end,i))throw 0;i+=end.length;
+          const lines=[[]];for(const n of body){if(n.t==="nl")lines.push([]);else lines[lines.length-1].push(n)}
+          if(/matrix$/.test(nm[1])){const cells=lines.filter(l=>l.length).map(l=>{const cs=[[]];for(const n of l){if(n.t==="amp")cs.push([]);else cs[cs.length-1].push(n)}return cs});
+            const cols=Math.max(...cells.map(c=>c.length));if(!cells.length||cols>6||cells.length>6)throw 0;const n=mat(cells.length,cols);cells.forEach((row,a)=>row.forEach((c,b)=>n.r[a*cols+b]=c));r.push(n);return}
+          if(/^(cases|aligned|align\*?|gathered|array)$/.test(nm[1])){lines.forEach((l,k)=>{if(k)r.push({t:"nl"});r.push(...l.filter(n=>n.t!=="amp"))});return}
+          throw 0}
+        if(c==="text"||c==="mathrm"||c==="mathbf"||c==="mathit"||c==="operatorname"){sp();if(s[i]!=="{")throw 0;const e=s.indexOf("}",i);if(e<0)throw 0;const t=s.slice(i+1,e);i=e+1;if(/[\\{]/.test(t))throw 0;
+          if(c==="operatorname"&&/^sgn|sign$/.test(t)){r.push({t:"f",v:"sign"});return}for(const x of t)if(x!==" ")r.push(C(x));return}
+        if(c==="\\"){r.push({t:"nl"});return}
+        if(c==="%"){r.push(C("%"));return}
+        if(c==="{"||c==="}"){r.push(C(c==="{"?"(":")"));return}
+        if(c==="lvert"||c==="rvert"||c==="vert"){r.push(C("|"));return}
+        if(FN.includes(c)){r.push({t:"f",v:c});return}
+        if(REV[c]){r.push(C(REV[c]));return}
+        throw 0}
+      i++;r.push(C(ch==="-"?"−":ch==="*"?"×":ch==="'"?"′":ch));
+    }
+    const out=rowUntil(null);
+    const strip=row=>{for(let k=row.length-1;k>=0;k--){const n=row[k];if(n.t==="amp"||(n.t==="nl"&&row!==out))row.splice(k,1);else if(n.r)n.r.forEach(strip)}};strip(out);
+    return out;
+  }
+
+  /* --- render --- */
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function H(row){const id=rows.push(row)-1;let s=`<span class="mr${row.length?"":" e"}" data-r="${id}">`;
+    for(let k=0;k<=row.length;k++){if(row===cur.row&&k===cur.i)s+='<span class="mcur"></span>';if(k<row.length){const n=row[k];s+=n.t==="nl"?`<span class="mn mnl" data-k="${k}">↵</span><br>`:`<span class="mn" data-k="${k}">${HN(n)}</span>`}}
+    return s+"</span>"}
+  function HN(n){switch(n.t){
+    case "c":return `<span class="${OPS.test(n.v)?"mo":/[0-9.]/.test(n.v)?"md0":/[a-zA-Zα-ωΔ]/.test(n.v)?"mvr":"mx"}">${esc(n.v)}</span>`;
+    case "f":return n.v==="d/dx"?`<span class="mfr"><span class="num"><span class="mvr">d</span></span><span class="den"><span class="mvr">dx</span></span></span>`:`<span class="mf">${esc(n.v==="sign"?"sgn":n.v)}</span>`;
+    case "frac":return `<span class="mfr"><span class="num">${H(n.r[0])}</span><span class="den">${H(n.r[1])}</span></span>`;
+    case "sup":return `<sup class="msup">${H(n.r[0])}</sup>`;case "sub":return `<sub class="msub">${H(n.r[0])}</sub>`;
+    case "sqrt":return `<span class="msq"><span class="rad">√</span><span class="rb">${H(n.r[0])}</span></span>`;
+    case "root":return `<span class="msq"><sup class="ri">${H(n.r[0])}</sup><span class="rad">√</span><span class="rb">${H(n.r[1])}</span></span>`;
+    case "abs":return `<span class="mab">${H(n.r[0])}</span>`;
+    case "logb":return `<span class="mf">log</span><sub class="msub">${H(n.r[0])}</sub>`;
+    case "int":return `<span class="mbig"><span class="bhi">${H(n.r[1])}</span><span class="sym">∫</span><span class="blo">${H(n.r[0])}</span></span>`;
+    case "sum":return `<span class="mbig"><span class="bhi">${H(n.r[1])}</span><span class="sym">Σ</span><span class="blo">${H(n.r[0])}</span></span>`;
+    case "lim":return `<span class="mbig"><span class="sym mf">lim</span><span class="blo">${H(n.r[0])}</span></span>`;
+    case "mat":return `<span class="mmat" style="grid-template-columns:repeat(${n.cols},auto)">${n.r.map(H).join("")}</span>`;
+  }return ""}
+  function render(){if(!host)return;rows=[];host.innerHTML=H(root)+(root.length?"":`<span class="meph">${esc(opts.placeholder||"")}</span>`);
+    const c=host.querySelector(".mcur");if(c&&box){const r=c.getBoundingClientRect(),b=host.getBoundingClientRect();if(r.right>b.right-8||r.left<b.left+8)c.scrollIntoView({block:"nearest",inline:"center"})}}
+  function changed(noUndo){render();opts.onChange&&opts.onChange()}
+
+  /* --- caret movement --- */
+  function positions(row,out){for(let k=0;k<=row.length;k++){out.push([row,k]);if(k<row.length&&row[k].r)for(const c of row[k].r)positions(c,out)}return out}
+  function parentOf(row,inRow=root){for(let k=0;k<inRow.length;k++){const n=inRow[k];if(!n.r)continue;const idx=n.r.indexOf(row);if(idx>=0)return {node:n,idx,prow:inRow,k};for(const c of n.r){const f=parentOf(row,c);if(f)return f}}return null}
+  function move(d){const ps=positions(root,[]);const at=ps.findIndex(p=>p[0]===cur.row&&p[1]===cur.i);const nx=ps[at+d];if(nx)cur={row:nx[0],i:nx[1]}}
+  function vert(d){let row=cur.row;for(;;){const pa=parentOf(row);if(!pa)return;const n=pa.node;let to=-1;
+      if(n.t==="frac"||n.t==="int"||n.t==="sum"){const up=n.t==="frac"?0:1,dn=n.t==="frac"?1:0;if(d<0&&pa.idx===dn)to=up;if(d>0&&pa.idx===up)to=dn}
+      else if(n.t==="mat"){const t=pa.idx+d*n.cols;if(t>=0&&t<n.r.length)to=t}
+      if(to>=0){const r=n.r[to];cur={row:r,i:Math.min(cur.i,r.length)};return}row=pa.prow}}
+  function out(){const pa=parentOf(cur.row);if(!pa){move(1);return}const nx=pa.node.r[pa.idx+1];if(nx)cur={row:nx,i:0};else cur={row:pa.prow,i:pa.k+1}}
+
+  /* --- editing --- */
+  function snap(){const m={t:"CUR"};cur.row.splice(cur.i,0,m);const j=JSON.stringify(root);cur.row.splice(cur.i,1);return j}
+  function restore(j){let r;try{r=JSON.parse(j)}catch{return false}if(!Array.isArray(r))return false;root=clean(r);let found=null;
+    (function f(row){for(let k=0;k<row.length;k++){if(row[k].t==="CUR"){row.splice(k,1);found={row,i:k};k--;continue}if(row[k].r)row[k].r.forEach(f)}})(root);cur=found||{row:root,i:root.length};return true}
+  /* stored state may be damaged: keep only well-formed nodes */
+  function clean(row,depth=0){if(!Array.isArray(row)||depth>12)return [];const out=[];for(const n of row.slice(0,400)){if(!n||typeof n!=="object")continue;
+      if(n.t==="CUR"){out.push({t:"CUR"})}
+      else if(n.t==="c"&&typeof n.v==="string"&&n.v.length&&n.v.length<=2)out.push(C(n.v));
+      else if(n.t==="f"&&(FN.includes(n.v)||n.v==="d/dx"||n.v==="sign"))out.push({t:"f",v:n.v});
+      else if(n.t==="nl"&&depth===0)out.push({t:"nl"});
+      else if(KIDS[n.t]&&Array.isArray(n.r)){const m=mk(n.t);for(let i=0;i<KIDS[n.t];i++)m.r[i]=clean(n.r[i],depth+1);out.push(m)}
+      else if(n.t==="mat"&&Array.isArray(n.r)){const rs=Math.max(1,Math.min(6,n.rows|0)),cs=Math.max(1,Math.min(6,n.cols|0));const m=mat(rs,cs);for(let i=0;i<rs*cs;i++)m.r[i]=clean(n.r[i],depth+1);out.push(m)}}
+    return out}
+  function push(){undo.push(snap());if(undo.length>200)undo.shift();redo=[]}
+  const ins=n=>{cur.row.splice(cur.i,0,n);cur.i++};
+  const into=(n,k=0)=>{ins(n);cur={row:n.r[k],i:n.r[k].length}};
+  function autoFn(){let j=cur.i;while(j>0&&cur.row[j-1].t==="c"&&/^[a-z]$/.test(cur.row[j-1].v))j--;const run=cur.row.slice(j,cur.i).map(n=>n.v).join("");
+    for(const w of [...FN,"sqrt","pi","theta","lim"]){if(run.endsWith(w)){const at=cur.i-w.length;cur.row.splice(at,w.length);cur.i=at;
+        if(w==="sqrt")into(mk("sqrt"));else if(w==="lim")cmd0("lim");else if(w==="pi")ins(C("π"));else if(w==="theta")ins(C("θ"));else ins({t:"f",v:w});return}}
+    const p=cur.row[cur.i-2],c=cur.row[cur.i-1];if(c&&c.v==="h"&&p&&p.t==="f"&&["sin","cos","tan"].includes(p.v)){cur.row.splice(cur.i-2,2,{t:"f",v:p.v+"h"});cur.i--}}
+  function typeChar(ch){
+    if(ch==="/")return cmd0("frac");if(ch==="^")return cmd0("sup");if(ch==="_")return cmd0("sub");
+    if(ch===" ")return out();if(ch==="\n"||ch==="\r"||ch==="\t")return;
+    if(ch==="=" ){const p=cur.row[cur.i-1];const up=p&&p.t==="c"&&{"<":"≤",">":"≥","!":"≠"}[p.v];if(up){p.v=up;return}}
+    ch={"*":"×","-":"−","'":"′","（":"(","）":")","＝":"=","＋":"+","。":".","，":",","×":"×","÷":"÷"}[ch]||ch;
+    ins(C(ch));if(/[a-z]/.test(ch))autoFn()}
+  function cmd0(name,arg){
+    switch(name){
+      case "c":ins(C(arg));break;
+      case "seq":for(const x of arg)ins(C(x));break;
+      case "f":ins({t:"f",v:arg});if(arg!=="d/dx"){ins(C("("));ins(C(")"));cur.i--}break;
+      case "pair":ins(C("("));ins(C(")"));cur.i--;break;
+      case "frac":{const row=cur.row;let j=cur.i,d=0;while(j>0){const n=row[j-1];if(n.t==="nl")break;if(n.t==="c"){if(n.v===")")d++;else if(n.v==="("){if(!d)break;d--}else if(!d&&OPS.test(n.v))break}j--}
+        const num=row.splice(j,cur.i-j);const n=mk("frac");n.r[0]=num;row.splice(j,0,n);cur=num.length?{row:n.r[1],i:0}:{row:n.r[0],i:0};break}
+      case "sup":into(mk("sup"));break;
+      case "sq":{const n=mk("sup");n.r[0]=[C("2")];ins(n);break}
+      case "epow":ins(C("e"));into(mk("sup"));break;
+      case "tpow":ins(C("1"));ins(C("0"));into(mk("sup"));break;
+      case "sub":into(mk("sub"));break;case "sqrt":into(mk("sqrt"));break;case "abs":into(mk("abs"));break;case "logb":into(mk("logb"));break;
+      case "root":into(mk("root"),0);break;
+      case "lim":{const n=mk("lim");n.r[0]=[C("x"),C("→")];into(n)}break;
+      case "int":ins(C("∫"));cur.row.splice(cur.i,0,C("d"),C("x"));break;
+      case "dint":{const n=mk("int");ins(n);cur.row.splice(cur.i,0,C("d"),C("x"));cur={row:n.r[0],i:0}}break;
+      case "sum":{const n=mk("sum");n.r[0]=[C("n"),C("=")];into(n,0)}break;
+      case "mat2":into(mat(2,2));break;case "mat3":into(mat(3,3));break;
+      case "nl":if(cur.row===root)ins({t:"nl"});break;
+      case "left":move(-1);break;case "right":move(1);break;case "up":vert(-1);break;case "down":vert(1);break;case "out":out();break;
+      case "home":cur={row:root,i:0};break;case "end":cur={row:root,i:root.length};break;
+      case "del":{const ps=positions(root,[]);const at=ps.findIndex(p=>p[0]===cur.row&&p[1]===cur.i);if(at<ps.length-1){if(cur.i<cur.row.length&&!cur.row[cur.i].r)cur.row.splice(cur.i,1);else{move(1)}}}break;
+      case "back":
+        if(cur.i>0){const p=cur.row[cur.i-1];
+          if(p.r&&p.r.length){if(p.r.every(r=>!r.length)){cur.row.splice(cur.i-1,1);cur.i--}else{const lr=p.r[p.r.length-1];cur={row:lr,i:lr.length}}}
+          else{cur.row.splice(cur.i-1,1);cur.i--}}
+        else{const pa=parentOf(cur.row);if(pa){if(pa.node.r.every(r=>!r.length)){pa.prow.splice(pa.k,1);cur={row:pa.prow,i:pa.k}}
+            else{const a=[].concat(...pa.node.r.slice(0,pa.idx)),b=[].concat(...pa.node.r.slice(pa.idx));pa.prow.splice(pa.k,1,...a,...b);cur={row:pa.prow,i:pa.k+a.length}}}}
+        break;
+      case "clear":root=[];cur={row:root,i:0};break;
+    }}
+  const MOVES=["left","right","up","down","out","home","end"];
+  function cmd(name,arg){if(!MOVES.includes(name))push();cmd0(name,arg);changed()}
+  function type(text){push();for(const ch of text)typeChar(ch);changed()}
+  function paste(text){text=String(text||"").trim();if(!text)return;push();
+    if(/[\\{}]/.test(text)||/^\$/.test(text)){try{const r=parse(text);if(cur.row!==root)for(let k=r.length-1;k>=0;k--)if(r[k].t==="nl")r.splice(k,1);cur.row.splice(cur.i,0,...r);cur.i+=r.length;changed();return}catch{}}
+    for(const ch of text.slice(0,400))typeChar(ch);changed()}
+  function doUndo(){if(!undo.length)return;redo.push(snap());restore(undo.pop());changed()}
+  function doRedo(){if(!redo.length)return;undo.push(snap());restore(redo.pop());changed()}
+
+  function mount(el,o){opts=o||{};box=el;host=el.querySelector(".mefield");ta=el.querySelector("textarea");
+    el.addEventListener("mousedown",e=>{e.preventDefault();ta.focus();
+      const rowEl=e.target.closest("[data-r]");if(!rowEl||!host.contains(rowEl)){cur={row:root,i:root.length};render();return}
+      const row=rows[+rowEl.dataset.r];if(!row)return;let idx=0;
+      for(const ch of rowEl.children){if(!ch.classList.contains("mn"))continue;const r=ch.getBoundingClientRect();if(r.bottom<e.clientY){idx=+ch.dataset.k+1;continue}if(r.top>e.clientY)break;if(e.clientX>r.left+r.width/2)idx=+ch.dataset.k+1}
+      cur={row,i:Math.min(idx,row.length)};render()});
+    let composing=false;
+    ta.addEventListener("compositionstart",()=>{composing=true});
+    ta.addEventListener("compositionend",()=>{composing=false;const v=ta.value;ta.value="";if(v)type(v)});
+    ta.addEventListener("input",e=>{if(composing||e.isComposing)return;const v=ta.value;ta.value="";if(v)type(v)});
+    ta.addEventListener("paste",e=>{const t=e.clipboardData?.getData("text/plain");if(t){e.preventDefault();e.stopPropagation();paste(t)}});
+    ta.addEventListener("keydown",e=>{
+      if(e.isComposing||e.keyCode===229||composing)return;
+      const mod=e.metaKey||e.ctrlKey;
+      if(mod&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?doRedo():doUndo();return}
+      if(mod&&e.key.toLowerCase()==="y"){e.preventDefault();doRedo();return}
+      if(mod||e.altKey)return;
+      const k={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",Backspace:"back",Delete:"del",Home:"home",End:"end",Tab:"out"}[e.key];
+      if(e.key==="Tab"&&(e.shiftKey||(cur.row===root&&cur.i===root.length)))return;
+      if(k){e.preventDefault();cmd(k);return}
+      if(e.key==="Enter"){e.preventDefault();if(e.shiftKey)cmd("nl");else opts.onSubmit&&opts.onSubmit()}
+    });
+    ta.addEventListener("focus",()=>el.classList.add("foc"));ta.addEventListener("blur",()=>el.classList.remove("foc"));
+    render()}
+  return {mount,cmd,type,paste,latex,plain,undo:doUndo,redo:doRedo,
+    isEmpty:()=>!root.length,focus:()=>ta&&ta.focus({preventScroll:true}),
+    clear(){push();root=[];cur={row:root,i:0};changed()},
+    load(tex){let r;try{r=parse(tex)}catch{return false}push();root=r;cur={row:root,i:root.length};changed();return true},
+    canParse(tex){try{parse(tex);return true}catch{return false}},
+    state:()=>snap(),restore(j){const ok=restore(j);if(!ok){root=[];cur={row:root,i:0}}render();return ok}};
+})();
+
+/* ---------- capture screen: Scan (image in) · Calculator (math keyboard) · Text (word problems) ---------- */
 const KB={
   basic:[["x","x"],["y","y"],["x^{\\square}","^{|}"],["x^2","^2"],["\\sqrt{\\square}","\\sqrt{|}"],["\\sqrt[n]{\\square}","\\sqrt[|]{}"],["\\frac{\\square}{\\square}","\\frac{|}{}"],["(\\,)","(|)"],["|x|","\\left|{|}\\right|"],["\\pm","\\pm "],["\\times","\\times "],["\\div","\\div "],["\\cdot","\\cdot "],["=","="],["\\neq","\\neq "],["<","<"],[">",">"],["\\le","\\le "],["\\ge","\\ge "],["\\approx","\\approx "],["\\pi","\\pi "],["\\infty","\\infty "],["^\\circ","^\\circ "],["\\%","\\%"]],
   func:[["\\sin","\\sin "],["\\cos","\\cos "],["\\tan","\\tan "],["\\sin^{-1}","\\arcsin "],["\\cos^{-1}","\\arccos "],["\\tan^{-1}","\\arctan "],["\\log","\\log "],["\\ln","\\ln "],["\\log_{\\square}","\\log_{|}"],["e^{\\square}","e^{|}"],["x_{\\square}","_{|}"],["f(x)","f(x)"],["\\begin{cases}..\\end{cases}","\\begin{cases} | \\\\  \\end{cases}"],["\\{\\,\\}","\\{|\\}"],["[\\,]","[|]"],["\\overline{AB}","\\overline{|}"],["\\angle","\\angle "],["\\triangle","\\triangle "],["\\parallel","\\parallel "],["\\perp","\\perp "]],
@@ -676,55 +1102,117 @@ const KB={
   chem:[["\\mathrm{H_2O}","\\mathrm{|}"],["X_{2}","_{|}"],["X^{+}","^{+}"],["X^{-}","^{-}"],["X^{2+}","^{|+}"],["\\rightarrow","\\rightarrow "],["\\rightleftharpoons","\\rightleftharpoons "],["\\xrightarrow{\\Delta}","\\xrightarrow{|} "],["\\uparrow","\\uparrow "],["\\downarrow","\\downarrow "],["[\\,]","[|]"],["\\cdot","\\cdot "],["\\mathrm{mol}","\\,\\mathrm{mol}"],["\\mathrm{g}","\\,\\mathrm{g}"],["\\mathrm{L}","\\,\\mathrm{L}"],["\\mathrm{^\\circ C}","\\,^\\circ\\mathrm{C}"],["\\mathrm{kJ}","\\,\\mathrm{kJ}"],["\\mathrm{m/s}","\\,\\mathrm{m/s}"],["\\mathrm{N}","\\,\\mathrm{N}"],["\\mathrm{J}","\\,\\mathrm{J}"]],
 };
 const KBT=[["basic","Basic"],["func","Functions"],["calc","Calculus"],["greek","Greek"],["chem","Chem & units"]];
+/* Calculator keyboard: [label (LaTeX), command, argument, tooltip] */
+const CK={
+  basic:[["x","c","x"],["y","c","y"],["(\\,)","pair",null,"Parentheses"],[")","c",")"],["\\square^2","sq",null,"Square"],["\\square^{\\square}","sup",null,"Power"],["\\sqrt{\\square}","sqrt",null,"Square root"],["\\sqrt[\\square]{\\square}","root",null,"nth root"],["\\frac{\\square}{\\square}","frac",null,"Fraction"],["|\\square|","abs",null,"Absolute value"],["\\pi","c","π"],["\\%","c","%"],["<","c","<"],[">","c",">"],["\\le","c","≤"],["\\ge","c","≥"],["\\ne","c","≠"],["\\pm","c","±"],["!","c","!","Factorial"],[",","c",","]],
+  func:[["f(x)","seq","f(x)"],["e","c","e"],["e^{\\square}","epow"],["10^{\\square}","tpow"],["\\log","f","log"],["\\log_{\\square}","logb",null,"Log with base"],["\\ln","f","ln"],["x_{\\square}","sub",null,"Subscript"],["a","c","a"],["b","c","b"],["c","c","c"],["n","c","n"],["z","c","z"],["t","c","t"],["i","c","i"],["\\infty","c","∞"],["\\begin{pmatrix}\\cdot&\\cdot\\\\\\cdot&\\cdot\\end{pmatrix}","mat2",null,"2 × 2 matrix"],["3{\\times}3","mat3",null,"3 × 3 matrix"],["\\det","f","det"],["\\cdot","c","·"]],
+  trig:[["\\sin","f","sin"],["\\cos","f","cos"],["\\tan","f","tan"],["\\cot","f","cot"],["\\sin^{-1}","f","arcsin"],["\\cos^{-1}","f","arccos"],["\\tan^{-1}","f","arctan"],["\\sec","f","sec"],["\\sinh","f","sinh"],["\\cosh","f","cosh"],["\\tanh","f","tanh"],["\\csc","f","csc"],["^\\circ","c","°","Degrees"],["\\pi","c","π"],["\\theta","c","θ"],["\\alpha","c","α"],["\\beta","c","β"],["x","c","x"],["(\\,)","pair",null,"Parentheses"],["\\square^2","sq",null,"Square"]],
+  calc:[["\\lim","lim",null,"Limit"],["\\frac{d}{dx}","f","d/dx","Derivative"],["\\int","int",null,"Integral"],["\\int_{\\square}^{\\square}","dint",null,"Definite integral"],["\\sum","sum",null,"Sum"],["\\infty","c","∞"],["dx","seq","dx"],["\\to","c","→"],["f'","c","′","Prime"],["\\partial","c","∂"],["x","c","x"],["n","c","n"],["e","c","e"],["\\ln","f","ln"],["\\square^{\\square}","sup",null,"Power"],["\\frac{\\square}{\\square}","frac",null,"Fraction"],["\\sqrt{\\square}","sqrt",null,"Square root"],["(\\,)","pair",null,"Parentheses"],["\\sin","f","sin"],["\\cos","f","cos"]],
+  abc:[..."abcdefghijklmnopqrstuvwxyz"].map(c=>[c,"c",c]).concat([["\\theta","c","θ"],["\\alpha","c","α"],["\\beta","c","β"],["\\gamma","c","γ"],["\\lambda","c","λ"],["\\mu","c","μ"],["\\omega","c","ω"],["\\varphi","c","φ"],["\\Delta","c","Δ"],["\\sigma","c","σ"]]),
+};
+const CKT=[["basic","+ − × ÷","Basic"],["func","f(x) log","Functions"],["trig","sin cos","Trigonometry"],["calc","∫ dx lim","Calculus"],["abc","abc","Letters"]];
+const NUMPAD=[["7"],["8"],["9"],["÷"],["4"],["5"],["6"],["×"],["1"],["2"],["3"],["−"],["0"],["."],["="],["+"]];
 const EXAMPLES=[
-  ["math","Solve x^2-5x+6=0","x^2-5x+6=0"],
-  ["math","Find the derivative of f(x)=x^3\\ln x","Find the derivative of $f(x)=x^3\\ln x$"],
-  ["physics","A ball is thrown straight up at 12 m/s. How high does it go?","A ball is thrown straight up at 12 m/s. How high does it go? (g = 9.8 m/s²)"],
-  ["chemistry","Balance: Fe + O₂ → Fe₂O₃","Balance: $\\mathrm{Fe + O_2 \\rightarrow Fe_2O_3}$"],
+  ["math",T("Solve a quadratic","解一元二次方程"),"x^2-5x+6=0","x^{2}-5x+6=0"],
+  ["math",T("Add fractions","分数加法"),"\\frac{3}{4}+\\frac{5}{6}","\\frac{3}{4}+\\frac{5}{6}"],
+  ["math",T("Find a derivative","求导数"),T("Find the derivative of $f(x)=x^3\\ln x$","求 $f(x)=x^3\\ln x$ 的导数"),"\\frac{d}{dx}x^{3}\\ln (x)"],
+  ["physics",T("A ball is thrown straight up at 12 m/s. How high does it go?","一个球以 12 m/s 竖直向上抛出，能升多高？"),T("A ball is thrown straight up at 12 m/s. How high does it go? (g = 9.8 m/s²)","一个球以 12 m/s 竖直向上抛出，能升多高？(g = 9.8 m/s²)"),""],
+  ["chemistry",T("Balance: Fe + O₂ → Fe₂O₃","配平：Fe + O₂ → Fe₂O₃"),T("Balance: $\\mathrm{Fe + O_2 \\rightarrow Fe_2O_3}$","配平：$\\mathrm{Fe + O_2 \\rightarrow Fe_2O_3}$"),""],
 ];
+const INPUTS=["scan","calc","text"];
+function setInput(k,focus=true){if(!INPUTS.includes(k))return;S.settings.input=k;saveSettings();if(view.name!=="compose")go({name:"compose"});else render();if(focus)focusInput()}
+function focusInput(){if(view.name!=="compose"||openDlg)return;const k=S.settings.input;if(k==="calc"&&$("meTa"))ME.focus();else if(k==="text")$("q")?.focus();else $("scanNote")?.focus({preventScroll:true})}
 function renderCompose(V){
-  const st=S.settings;
-  V.innerHTML=`
-  <div class="hero"><h2>${esc(T("What are we solving?","要解哪道题？"))}</h2><p>${esc(T("Type it, paste a screenshot, or drop a photo. Every answer is checked twice before you see it.","打字、粘贴截图或拖入照片都行。每个答案给你看之前都会核对两遍。"))}</p></div>
-  <div id="cerr"></div>
-  <div class="opts">
-    <div class="seg" role="tablist" aria-label="Mode"><button data-mode="solve" class="${st.mode==="solve"?"on":""}" title="Step-by-step solution (⌘1)">Solve</button><button data-mode="hint" class="${st.mode==="hint"?"on":""}" title="Hints only, no answer (⌘2)">Hint only</button></div>
-    <span class="chips" id="subjChips">${["auto","math","physics","chemistry","other"].map(k=>`<button class="chip${st.subject===k?" on":""}" data-subj="${k}">${esc(SUBJ[k][0])}</button>`).join("")}</span>
-    <select class="sel" id="level" aria-label="Level">${[["auto","Any level"],["middle school","Middle school"],["high school","High school"],["college","College"]].map(([v,l])=>`<option value="${v}"${st.level===v?" selected":""}>${T(l,{"Any level":"任意年级","Middle school":"初中","High school":"高中","College":"大学"}[l])}</option>`).join("")}</select>
-  </div>
-  <div class="composer" id="composer">
+  const st=S.settings;const inp=INPUTS.includes(st.input)?st.input:"scan";
+  const seg=`<div class="capseg"><div class="seg" role="tablist" aria-label="Input">${[["scan","Scan","⌘1"],["calc","Calculator","⌘2"],["text","Text","⌘3"]].map(([k,l,sc])=>`<button role="tab" aria-selected="${inp===k}" data-in="${k}" class="${inp===k?"on":""}" title="${l} (${sc})">${l}</button>`).join("")}</div></div>`;
+  let body="";
+  if(inp==="scan"){
+    const im=draft.images[draft.sel]||draft.images[0];
+    body=`<div class="scan" id="composer">${im?`<div class="cropwrap" id="cropwrap"><img id="cropimg" src="${im}" alt="Problem photo" draggable="false"><div class="cropshade" id="cropshade"></div><div class="cropbox" id="cropbox" tabindex="0" aria-label="Scan frame"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
+      <div class="scanbar"><span class="note">${esc(T("Drag the corners so the frame holds one problem.","拖动四角，让取景框只框住一道题。"))}</span><span class="sp"></span><button class="btn ghost" id="cropReset">Whole image</button><button class="btn ghost" id="addPhoto">Add photo</button><button class="btn ghost" id="rmPhoto">Remove</button></div>
+      <div class="thumbs" id="thumbs" hidden></div>
+      <input id="scanNote" class="scannote" placeholder="Add a note or correction (optional)" aria-label="Note for this photo" value="${esc(draft.note||"")}">`
+     :`<div class="finder" id="finder"><i class="c nw"></i><i class="c ne"></i><i class="c sw"></i><i class="c se"></i><div class="fmsg"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="12" width="38" height="27" rx="6"/><circle cx="24" cy="25.5" r="7.5"/><path d="M17 12l2.5-4h9l2.5 4"/></svg><b>${esc(T("Paste a screenshot, or drop a photo of the problem here","粘贴截图，或把题目照片拖到这里"))}</b><span>${T("<kbd>⌘V</kbd> to paste · <kbd data-mac>⇧⌘4</kbd> takes a screenshot on a Mac · <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> on Windows","<kbd>⌘V</kbd> 粘贴 · Mac 上按 <kbd data-mac>⇧⌘4</kbd> 截图 · Windows 上按 <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>")}</span><button class="btn" id="pickBtn">Choose an image</button></div></div>`}
+      <div class="shutrow"><button class="btn ghost" id="hintGo" title="Hints only, no answer">Hint only</button><button class="shutter" id="goBtn" title="Solve (⌘↩)" aria-label="Solve"${im?"":" disabled"}><i></i></button><button class="btn ghost" id="toCalc" title="Calculator (⌘2)"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="1.5" width="10" height="13" rx="2"/><path d="M5.5 4.5h5M5.5 8h.01M8 8h.01M10.5 8h.01M5.5 11h.01M8 11h.01M10.5 11h.01"/></svg>Calculator</button></div></div>`;
+  }else if(inp==="calc"){
+    body=`<div class="calc" id="composer">
+      <div class="mebox" id="mebox"><div class="mefield" id="mefield" data-no-i18n></div><textarea id="meTa" class="meta-ta" aria-label="Math problem" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea><button class="ib meclr" id="meClr" title="Clear" aria-label="Clear" hidden><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div>
+      <div class="mres" id="mres" data-no-i18n></div>
+      <div class="ckb" id="ckb"><div class="ckt"><div class="cktabs" role="tablist" aria-label="Keyboard">${CKT.map(([k,l,t])=>`<button role="tab" data-ck="${k}" class="${st.ckTab===k?"on":""}" title="${t}" aria-label="${t}" data-no-i18n-text>${esc(l)}</button>`).join("")}</div><span class="sp"></span>
+        <button class="key fn" data-cmd="left" title="Move left" aria-label="Move left">←</button><button class="key fn" data-cmd="right" title="Move right" aria-label="Move right">→</button><button class="key fn" data-cmd="nl" title="New line, for systems of equations (⇧↩)" aria-label="New line">↵</button><button class="key fn" data-cmd="back" title="Delete" aria-label="Delete">⌫</button></div>
+        <div class="ckgrid"><div class="ckl" id="ckl"></div><div class="ckn" id="ckn">${NUMPAD.map(([c])=>`<button class="key${/[0-9.]/.test(c)?" num":" op"}" data-ch="${c}" aria-label="${c}">${c}</button>`).join("")}</div></div></div>
+      <div class="cbar"><span class="note" id="calcNote"></span><span class="sp"></span><button class="btn ghost" id="hintGo" title="Hints only, no answer">Hint only</button><button class="btn red big" id="goBtn">Show solution <kbd>↩</kbd></button></div></div>`;
+  }else{
+    body=`<div class="composer" id="composer">
     <textarea id="q" placeholder="Type a problem, e.g. 2x + 3 = 11, or paste a screenshot (⌘V)" aria-label="Problem"></textarea>
     <div class="thumbs" id="thumbs" hidden></div>
     <div class="preview" id="preview" hidden><div class="pl">Preview</div><div class="md" id="prevBody"></div></div>
     <div class="mkb" id="mkb" ${st.kb?"":"hidden"}><div class="tabs">${KBT.map(([k,l])=>`<button data-kt="${k}" class="${st.kbTab===k?"on":""}">${l}</button>`).join("")}</div><div class="keys" id="keys"></div></div>
     <div class="cbar">
       <button class="btn ghost" id="photoBtn" title="Add a photo or screenshot"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3.5" width="13" height="10" rx="2"/><circle cx="8" cy="8.5" r="2.5"/><path d="M5.5 3.5l1-1.5h3l1 1.5"/></svg>Photo</button>
-      <button class="btn ghost${st.kb?" on":""}" id="kbBtn" title="Math keyboard (⌘E)"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M4 6.5h1M7.5 6.5h1M11 6.5h1M4 9.5h8"/></svg><span>Math keys</span></button>
-      <label class="btn ghost" title="Use the strongest model for hard problems; slower"><input type="checkbox" id="thorough" ${st.thorough?"checked":""} style="margin:0"> <span>Extra careful</span></label>
-      <span class="sp"></span>
-      <button class="btn pri big" id="goBtn">${st.mode==="hint"?"Start hints":"Solve"} <kbd>⌘↩</kbd></button>
-    </div>
-  </div>
+      <button class="btn ghost${st.kb?" on":""}" id="kbBtn" title="Symbol keys (⌘E)"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M4 6.5h1M7.5 6.5h1M11 6.5h1M4 9.5h8"/></svg><span>Symbols</span></button>
+      <span class="sp"></span><button class="btn ghost" id="hintGo" title="Hints only, no answer">Hint only</button>
+      <button class="btn red big" id="goBtn">Show solution <kbd>⌘↩</kbd></button>
+    </div></div>`;
+  }
+  V.innerHTML=`${seg}<div id="cerr"></div>${body}
+  <details class="capopts" id="capopts"${st.optsOpen?" open":""}><summary>Options</summary><div class="opts">
+    <span class="chips" id="subjChips">${["auto","math","physics","chemistry","other"].map(k=>`<button class="chip${st.subject===k?" on":""}" data-subj="${k}">${esc(SUBJ[k][0])}</button>`).join("")}</span>
+    <select class="sel" id="level" aria-label="Level">${[["auto","Any level"],["middle school","Middle school"],["high school","High school"],["college","College"]].map(([v,l])=>`<option value="${v}"${st.level===v?" selected":""}>${T(l,{"Any level":"任意年级","Middle school":"初中","High school":"高中","College":"大学"}[l])}</option>`).join("")}</select>
+    <label class="btn ghost" title="Use the strongest model for hard problems; slower"><input type="checkbox" id="thorough" ${st.thorough?"checked":""} style="margin:0"> <span>Extra careful</span></label></div></details>
   <div id="nohint" hidden></div>
   <div class="examples" id="examples"><div class="lbl">Try one</div>${EXAMPLES.map((e,i)=>`<button class="ex" data-ex="${i}"><span class="s">${esc(subjName(e[0]))}</span><span class="md">${inputHtml(e[2])}</span></button>`).join("")}</div>
-  <div class="tip">${T("Drop or paste a photo anywhere on this page. Write math as you would on a calculator (<b>x^2</b>, <b>sqrt(2)</b>, <b>1/3</b>) or in LaTeX; the preview shows how it reads.","可以把照片拖到或粘贴到页面任意位置。数学式像计算器那样写（<b>x^2</b>、<b>sqrt(2)</b>、<b>1/3</b>）或用 LaTeX；预览会显示读出来的样子。")}</div>`;
-  const q=$("q");q.value=draft.text;
-  V.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  <div class="tip">${T("Every answer is checked three ways before you rely on it: substituted back, solved a second time independently, and recomputed with a calculator.","每个答案都会用三种办法核对：代回原题、独立再解一遍、用计算器重算。")}</div>`;
+  V.querySelectorAll("[data-in]").forEach(b=>b.onclick=()=>setInput(b.dataset.in));
   V.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{st.subject=b.dataset.subj;saveSettings();V.querySelectorAll("[data-subj]").forEach(x=>x.classList.toggle("on",x===b))});
+  $("capopts").ontoggle=e=>{st.optsOpen=e.target.open;saveSettings()};
   $("level").onchange=e=>{st.level=e.target.value;saveSettings()};
   $("thorough").onchange=e=>{st.thorough=e.target.checked;saveSettings()};
-  $("photoBtn").onclick=()=>$("filePick").click();
-  $("kbBtn").onclick=toggleKb;
-  V.querySelectorAll("[data-kt]").forEach(b=>b.onclick=()=>{st.kbTab=b.dataset.kt;saveSettings();V.querySelectorAll("[data-kt]").forEach(x=>x.classList.toggle("on",x===b));renderKeys();q.focus()});
-  $("goBtn").onclick=submit;
-  V.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{const e=EXAMPLES[+b.dataset.ex];q.focus();q.select();document.execCommand("insertText",false,e[2])||(q.value=e[2]);st.subject=e[0];saveSettings();V.querySelectorAll("[data-subj]").forEach(x=>x.classList.toggle("on",x.dataset.subj===e[0]));onInput()});
-  q.addEventListener("input",onInput);
-  q.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();submit()}});
-  renderKeys();renderThumbs();onInput();
-  if(!sample){$("nohint").hidden=false;$("nohint").textContent=T("Solving needs Claude: open Homework Helper in the Claude app. Your mistake notebook works without it.","解题需要 Claude：请在 Claude 应用中打开作业助手。错题本不需要 Claude 也能用。")}
-  setTimeout(()=>q.focus(),0);
+  $("goBtn").onclick=()=>submit("solve");$("hintGo").onclick=()=>submit("hint");
+  V.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{const e=EXAMPLES[+b.dataset.ex];st.subject=e[0];
+    if(e[3]){st.input="calc";saveSettings();render();ME.load(e[3]);ME.focus()}
+    else{draft.text=e[2];LS.set("draft",draft.text);st.input="text";saveSettings();render();$("q")?.focus()}});
+  if(inp==="scan"){
+    const pb=$("pickBtn");if(pb)pb.onclick=()=>$("filePick").click();
+    const f=$("finder");if(f)f.ondblclick=()=>$("filePick").click();
+    $("toCalc").onclick=()=>setInput("calc");
+    if($("cropwrap")){initCrop();$("cropReset").onclick=()=>{draft.crop=null;layoutCrop()};$("addPhoto").onclick=()=>$("filePick").click();
+      $("rmPhoto").onclick=()=>{draft.images.splice(draft.sel||0,1);draft.sel=0;draft.crop=null;render()};
+      const sn=$("scanNote");sn.oninput=()=>{draft.note=sn.value};sn.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit("solve")}};
+      renderThumbs()}
+  }else if(inp==="calc"){
+    ME.mount($("mebox"),{placeholder:T("Type a math problem","输入数学题"),onChange:onCalcChange,onSubmit:()=>submit("solve")});
+    renderCalcKeys();
+    V.querySelectorAll("[data-ck]").forEach(b=>b.onclick=()=>{st.ckTab=b.dataset.ck;saveSettings();V.querySelectorAll("[data-ck]").forEach(x=>x.classList.toggle("on",x===b));renderCalcKeys();ME.focus()});
+    const kb=$("ckb");kb.onmousedown=e=>{if(e.target.closest(".key"))e.preventDefault()};
+    kb.onclick=e=>{const b=e.target.closest(".key");if(!b)return;ME.focus();
+      if(b.dataset.cmd)ME.cmd(b.dataset.cmd);else if(b.dataset.ch)ME.cmd("c",b.dataset.ch);
+      else if(b.dataset.k!=null){const k=(Object.hasOwn(CK,st.ckTab)?CK[st.ckTab]:CK.basic)[+b.dataset.k];if(k)ME.cmd(k[1],k[2])}};
+    $("meClr").onclick=()=>{ME.clear();ME.focus()};
+    onCalcChange(true);
+  }else{
+    const q=$("q");q.value=draft.text;
+    $("photoBtn").onclick=()=>$("filePick").click();
+    $("kbBtn").onclick=toggleKb;
+    V.querySelectorAll("[data-kt]").forEach(b=>b.onclick=()=>{st.kbTab=b.dataset.kt;saveSettings();V.querySelectorAll("[data-kt]").forEach(x=>x.classList.toggle("on",x===b));renderKeys();q.focus()});
+    q.addEventListener("input",onInput);
+    q.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit("solve")}});
+    renderKeys();renderThumbs();onInput();
+  }
+  updExamples();
+  if(!sample&&capsReady){$("nohint").hidden=false;$("nohint").textContent=T("Solving needs Claude: open Photomath AI Alt in the Claude app. Your history and mistake notebook work without it.","解题需要 Claude：请在 Claude 应用中打开本应用。历史记录和错题本不需要 Claude 也能用。")}
 }
-function setMode(m){S.settings.mode=m;saveSettings();if(view.name==="compose"){document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("on",x.dataset.mode===m));$("goBtn").firstChild.textContent=m==="hint"?T("Start hints","开始提示")+" ":T("Solve","解题")+" "}}
+function updExamples(){const ex=$("examples");if(!ex)return;const k=S.settings.input;ex.hidden=k==="calc"?!ME.isEmpty():k==="text"?!!(draft.text.trim()||draft.images.length):!!draft.images.length}
+let calcT=null;
+function onCalcChange(first){
+  if(!first)LS.set("calc",ME.state());
+  const clr=$("meClr");if(clr)clr.hidden=ME.isEmpty();updExamples();
+  clearTimeout(calcT);calcT=setTimeout(async()=>{const out=$("mres");if(!out)return;const p=ME.plain();if(!p){out.textContent="";return}
+    const m=await ensureMath();if(!m||!out.isConnected||ME.plain()!==p)return;
+    try{const v=evalNum(p);const r=+v.toPrecision(10);out.innerHTML=`<span class="eq">=</span> ${esc(Math.abs(r)<1e-12?"0":String(r))}`}catch{out.textContent=""}},140);
+}
+function renderCalcKeys(){const K=$("ckl");if(!K)return;const tab=Object.hasOwn(CK,S.settings.ckTab)?S.settings.ckTab:"basic";K.className="ckl"+(tab==="abc"?" abc":"");
+  K.innerHTML=CK[tab].map(([l,,arg,tip],i)=>`<button class="key" data-k="${i}" title="${esc(tip||arg||"")}" aria-label="${esc(tip||arg||l)}">${tex(l,false)}</button>`).join("")}
 function toggleKb(){S.settings.kb=!S.settings.kb;saveSettings();if($("mkb")){$("mkb").hidden=!S.settings.kb;$("kbBtn").classList.toggle("on",S.settings.kb);$("q").focus()}}
 function renderKeys(){
   const K=$("keys");if(!K)return;
@@ -750,53 +1238,88 @@ let prevT=null;
 function onInput(){
   const q=$("q");if(!q)return;draft.text=q.value;LS.set("draft",draft.text);
   clearTimeout(prevT);prevT=setTimeout(()=>{if(!$("preview")||!q.isConnected)return;const t=q.value;$("preview").hidden=!t.trim();$("prevBody").innerHTML=inputHtml(t)},120);
-  if($("examples"))$("examples").hidden=!!(q.value.trim()||draft.images.length);
+  updExamples();
 }
 function renderThumbs(){
-  const th=$("thumbs");if(!th)return;th.hidden=!draft.images.length;
-  th.innerHTML=draft.images.map((u,i)=>`<div class="thumb"><img src="${u}" alt="Problem photo ${i+1}"><button data-rm="${i}" title="Remove photo" aria-label="Remove photo">×</button></div>`).join("");
-  th.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{draft.images.splice(+b.dataset.rm,1);renderThumbs();onInput()});
+  const th=$("thumbs");if(!th)return;const scan=S.settings.input==="scan";th.hidden=scan?draft.images.length<2:!draft.images.length;
+  th.innerHTML=draft.images.map((u,i)=>`<div class="thumb${scan&&i===(draft.sel||0)?" on":""}" data-pick="${i}"><img src="${u}" alt="Problem photo ${i+1}"><button data-rm="${i}" title="Remove photo" aria-label="Remove photo">×</button></div>`).join("");
+  th.querySelectorAll("[data-rm]").forEach(b=>b.onclick=e=>{e.stopPropagation();draft.images.splice(+b.dataset.rm,1);draft.sel=0;draft.crop=null;if(scan)render();else{renderThumbs();onInput()}});
+  if(scan)th.querySelectorAll("[data-pick]").forEach(d=>d.onclick=()=>{draft.sel=+d.dataset.pick;draft.crop=null;render()});
 }
-async function fileToDataURL(f,max=1280,q=.8){
+/* the scan frame: a resizable rectangle over the image, like a viewfinder; only what is inside is sent */
+function layoutCrop(){const w=$("cropwrap"),b=$("cropbox"),sh=$("cropshade");if(!w||!b)return;const c=draft.crop||{x:0,y:0,w:1,h:1};
+  b.style.left=c.x*100+"%";b.style.top=c.y*100+"%";b.style.width=c.w*100+"%";b.style.height=c.h*100+"%";
+  const full=c.w>.995&&c.h>.995;sh.style.clipPath=full?"inset(50%)":`polygon(0 0,100% 0,100% 100%,0 100%,0 0,${c.x*100}% ${c.y*100}%,${c.x*100}% ${(c.y+c.h)*100}%,${(c.x+c.w)*100}% ${(c.y+c.h)*100}%,${(c.x+c.w)*100}% ${c.y*100}%,${c.x*100}% ${c.y*100}%)`}
+function initCrop(){const w=$("cropwrap"),b=$("cropbox");layoutCrop();let d=null;
+  const clamp=c=>{c.w=Math.max(.06,Math.min(1,c.w));c.h=Math.max(.06,Math.min(1,c.h));c.x=Math.max(0,Math.min(1-c.w,c.x));c.y=Math.max(0,Math.min(1-c.h,c.y));return c};
+  w.onpointerdown=e=>{const r=w.getBoundingClientRect();const el=document.elementFromPoint(e.clientX,e.clientY);const h=el?.dataset?.h;const c=draft.crop||{x:0,y:0,w:1,h:1};
+    const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    if(h)d={mode:h,c:{...c},px,py};else if(el===b||b.contains(el))d={mode:"move",c:{...c},px,py};else{d={mode:"new",c:{x:px,y:py,w:0,h:0},px,py}}
+    try{w.setPointerCapture(e.pointerId)}catch{}e.preventDefault()};
+  w.onpointermove=e=>{if(!d)return;const r=w.getBoundingClientRect();const px=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),py=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));const dx=px-d.px,dy=py-d.py;let c={...d.c};
+    if(d.mode==="move"){c.x+=dx;c.y+=dy}
+    else if(d.mode==="new"){c={x:Math.min(d.px,px),y:Math.min(d.py,py),w:Math.abs(dx),h:Math.abs(dy)};if(c.w<.02&&c.h<.02)return}
+    else{let x0=c.x,y0=c.y,x1=c.x+c.w,y1=c.y+c.h;if(d.mode.includes("w"))x0=Math.min(x1-.06,x0+dx);if(d.mode.includes("e"))x1=Math.max(x0+.06,x1+dx);if(d.mode.includes("n"))y0=Math.min(y1-.06,y0+dy);if(d.mode.includes("s"))y1=Math.max(y0+.06,y1+dy);c={x:x0,y:y0,w:x1-x0,h:y1-y0}}
+    draft.crop=clamp(c);layoutCrop()};
+  w.onpointerup=w.onpointercancel=()=>{d=null};
+  b.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!k)return;e.preventDefault();const c=draft.crop||{x:0,y:0,w:1,h:1};
+    if(e.shiftKey){c.w+=k[0]*.03;c.h+=k[1]*.03}else{c.x+=k[0]*.02;c.y+=k[1]*.02}draft.crop=clamp(c);layoutCrop()};
+}
+async function cropImage(url,c){
+  if(!c||(c.w>.995&&c.h>.995))return url;
+  try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    const sx=Math.round(c.x*img.naturalWidth),sy=Math.round(c.y*img.naturalHeight),sw=Math.max(8,Math.round(c.w*img.naturalWidth)),sh=Math.max(8,Math.round(c.h*img.naturalHeight));
+    const cv=document.createElement("canvas");cv.width=sw;cv.height=sh;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,sw,sh);x.drawImage(img,sx,sy,sw,sh,0,0,sw,sh);return cv.toDataURL("image/jpeg",.86)}catch{return url}
+}
+async function fileToDataURL(f,max=1600,q=.85){
   const url=URL.createObjectURL(f);
   try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
     const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.naturalWidth*s));c.height=Math.max(1,Math.round(img.naturalHeight*s));
     const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c.toDataURL("image/jpeg",q)}
   finally{URL.revokeObjectURL(url)}
 }
-let imgTarget=null; // a function that receives data URLs (composer by default; dialogs override)
+let imgTarget=null; // a function that receives data URLs (dialogs override; Ask Claude takes them while it has focus)
 async function addImages(files){
-  const list=[...files].filter(f=>/^image\//.test(f.type));if(!list.length)return false;
+  const list=[...files].filter(f=>/^image\//.test(f.type));if(!list.length){if([...files].length)toast(T("That isn't an image. Use a PNG, JPEG, GIF or WebP.","这不是图片，请用 PNG、JPEG、GIF 或 WebP。"));return false}
+  const toAsk=!imgTarget&&ask.open&&(document.activeElement?.closest?.("#ask")||dropInAsk);dropInAsk=false;
   const urls=[];for(const f of list){try{urls.push(await fileToDataURL(f))}catch{toast(T("That image couldn't be opened.","这张图片打不开。"))}}
+  if(!urls.length)return false;
   if(imgTarget){imgTarget(urls);return true}
-  if(view.name!=="compose")go({name:"compose"});
   const cap=Math.max(1,Math.min(maxImages,4));
-  draft.images=draft.images.concat(urls).slice(-cap);
-  if(urls.length&&draft.images.length===cap&&urls.length+0>cap)toast(T(`Up to ${cap} photos per problem.`,`每道题最多 ${cap} 张照片。`));
-  renderThumbs();onInput();$("q")?.focus();return true;
+  if(toAsk){ask.imgs=ask.imgs.concat(urls).slice(-cap);renderAskImgs();$("aq")?.focus();return true}
+  if(view.name!=="compose"||S.settings.input==="calc"){S.settings.input="scan";saveSettings();view={name:"compose",id:null}}
+  if(urls.length+draft.images.length>cap)toast(T(`Up to ${cap} photos per problem.`,`每道题最多 ${cap} 张照片。`));
+  draft.images=draft.images.concat(urls).slice(-cap);draft.sel=draft.images.length-1;draft.crop=null;
+  render();focusInput();return true;
 }
 $("filePick").onchange=async e=>{await addImages(e.target.files);e.target.value=""};
 document.addEventListener("paste",e=>{const fs=[...(e.clipboardData?.files||[])];if(fs.some(f=>/^image\//.test(f.type))){e.preventDefault();addImages(fs)}});
-let dragN=0;
-document.addEventListener("dragenter",e=>{if([...(e.dataTransfer?.types||[])].includes("Files")){dragN++;$("composer")?.classList.add("drag")}});
-document.addEventListener("dragleave",()=>{dragN=Math.max(0,dragN-1);if(!dragN)$("composer")?.classList.remove("drag")});
+let dragN=0,dropInAsk=false;
+document.addEventListener("dragenter",e=>{if([...(e.dataTransfer?.types||[])].includes("Files")){dragN++;document.body.classList.add("dragging")}});
+document.addEventListener("dragleave",()=>{dragN=Math.max(0,dragN-1);if(!dragN)document.body.classList.remove("dragging")});
 document.addEventListener("dragover",e=>{if([...(e.dataTransfer?.types||[])].includes("Files"))e.preventDefault()});
-document.addEventListener("drop",e=>{dragN=0;$("composer")?.classList.remove("drag");const fs=e.dataTransfer?.files;if(fs&&fs.length){e.preventDefault();addImages(fs)}});
+document.addEventListener("drop",e=>{dragN=0;document.body.classList.remove("dragging");const fs=e.dataTransfer?.files;if(fs&&fs.length){e.preventDefault();dropInAsk=!!e.target.closest?.("#ask");addImages(fs)}});
 
-function titleFrom(text){const t=String(text||"").replace(/\$+/g,"").replace(/\\(mathrm|text)\{([^}]*)\}/g,"$2").replace(/\\[a-zA-Z]+/g,m=>({"\\frac":"","\\sqrt":"√","\\pi":"π","\\rightarrow":"→","\\times":"×","\\cdot":"·","\\le":"≤","\\ge":"≥","\\pm":"±","\\int":"∫","\\sum":"Σ","\\infty":"∞","\\theta":"θ"}[m]??"")).replace(/[{}]/g,"").replace(/\s+/g," ").trim();return t.length>70?t.slice(0,68)+"…":t}
-function submit(){
-  const text=($("q")?.value||"").trim();
-  if(!text&&!draft.images.length){$("q")?.focus();showComposeErr(T("Type a problem or add a photo first.","先输入题目或添加照片。"));return}
-  if(!sample){showComposeErr(T("Solving needs Claude: open Homework Helper in the Claude app.","解题需要 Claude：请在 Claude 应用中打开作业助手。"));return}
-  if(draft.images.length&&!canImages){showComposeErr(T("Photos can't be sent to Claude here. Type the problem instead, or remove the photo.","这里无法把照片发给 Claude。请把题目打出来，或移除照片。"));return}
-  const st=S.settings;
-  const h={id:uid(),created:Date.now(),updated:Date.now(),mode:st.mode,subject:st.subject==="auto"?"math":st.subject,subjectSet:st.subject,level:st.level,thorough:st.thorough,
-    text,images:draft.images.slice(),title:titleFrom(text)||T("Problem from photo","照片里的题"),result:null,verify:null,chat:[],hint:[],practice:[]};
-  S.history.unshift(h);saveHistory();
-  draft={text:"",images:[]};LS.set("draft","");
+function titleFrom(text){const t=String(text||"").replace(/\$+/g,"").replace(/\\begin\{[a-z*]+\}|\\end\{[a-z*]+\}/g," ").replace(/\\\\/g,"; ").replace(/\\(mathrm|text)\{([^}]*)\}/g,"$2").replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,"$1/$2").replace(/\^\{?2\}?/g,"²").replace(/\^\{?3\}?/g,"³").replace(/\^\{([^{}]*)\}/g,"^$1").replace(/\\[a-zA-Z]+/g,m=>({"\\frac":"","\\sqrt":"√","\\pi":"π","\\rightarrow":"→","\\to":"→","\\times":"×","\\div":"÷","\\cdot":"·","\\le":"≤","\\ge":"≥","\\ne":"≠","\\pm":"±","\\int":"∫","\\sum":"Σ","\\infty":"∞","\\theta":"θ","\\sin":"sin","\\cos":"cos","\\tan":"tan","\\log":"log","\\ln":"ln","\\lim":"lim"}[m]??"")).replace(/[{}]/g,"").replace(/\s+/g," ").trim();return t.length>70?t.slice(0,68)+"…":t}
+let submitting=false;
+async function submit(mode){
+  if(submitting)return;
+  const st=S.settings;const inp=st.input;let text="",latex="",images=[];
+  if(inp==="calc"){latex=ME.latex();if(!latex.trim()){ME.focus();showComposeErr(T("Enter a problem with the keyboard first.","先用键盘输入题目。"));return}text="$$"+latex+"$$"}
+  else if(inp==="scan"){if(!draft.images.length){showComposeErr(T("Paste, drop or choose an image of the problem first.","先粘贴、拖入或选择一张题目图片。"));return}text=(draft.note||"").trim();images=draft.images.slice()}
+  else{text=($("q")?.value||"").trim();images=draft.images.slice();if(!text&&!images.length){$("q")?.focus();showComposeErr(T("Type a problem or add a photo first.","先输入题目或添加照片。"));return}}
+  if(!sample){showComposeErr(T("Solving needs Claude: open Photomath AI Alt in the Claude app.","解题需要 Claude：请在 Claude 应用中打开本应用。"));return}
+  if(images.length&&!canImages){showComposeErr(T("Photos can't be sent to Claude here. Type the problem instead, or remove the photo.","这里无法把照片发给 Claude。请把题目打出来，或移除照片。"));return}
+  if(inp==="scan"&&draft.crop){submitting=true;try{const k=Math.min(draft.sel||0,images.length-1);images[k]=await cropImage(images[k],draft.crop)}finally{submitting=false}}
+  const h=newProblem({mode:mode==="hint"?"hint":"solve",text,latex,images,src:inp});
+  draft={text:"",images:[],note:"",crop:null,sel:0};LS.set("draft","");if(inp==="calc"){ME.clear();LS.set("calc","")}
   go({name:"problem",id:h.id});
   if(h.mode==="hint")startHints(h);else solve(h);
 }
+function newProblem(o){const st=S.settings;
+  const h={id:uid(),created:Date.now(),updated:Date.now(),mode:o.mode||"solve",subject:st.subject==="auto"?"math":st.subject,subjectSet:st.subject,level:st.level,thorough:st.thorough,
+    text:o.text||"",latex:o.latex||"",src:o.src||"text",images:o.images||[],title:titleFrom(o.latex||o.text)||T("Problem from photo","照片里的题"),result:null,verify:null,chat:[],hint:[],practice:[],alts:[],mv:{},bookmark:false};
+  S.history.unshift(h);saveHistory();return h}
 function showComposeErr(m){const c=$("cerr");if(c){c.innerHTML=`<div class="err">${esc(m)}</div>`}}
 
 /* ---------- solving + verification ---------- */
@@ -804,18 +1327,19 @@ function pinfo(h){return {subject:h.subjectSet||h.subject,level:h.level,text:h.t
 function imgs(h){return h.images?.length?h.images.map(dataURLtoBlob):undefined}
 async function solve(h,extra){
   if(!sample)return;
-  running.get(h.id)?.ctl.abort();running.get(h.id+":v")?.ctl.abort();running.delete(h.id+":v");
+  running.get(h.id)?.ctl.abort();for(const k of [...running.keys()])if(k.startsWith(h.id+":v")||k.startsWith(h.id+":m")||k===h.id+":x"){running.get(k)?.ctl.abort();running.delete(k)}
   const ctl=new AbortController();running.set(h.id,{ctl,kind:"solve"});
   h.error=null;h.progress=T("Reading the problem…","正在读题…");
-  if(!extra){h.result=null;h.verify=null}
+  if(!extra){h.result=null;h.verify=null;h.alts=[];h.mv={}}
   rerender(h);
   const p=pinfo(h);if(extra)p.extra=extra;
   try{
     const r=await sample.json(solvePrompt(p),{signal:ctl.signal,images:imgs(h),cache:false,modelTier:h.thorough||extra?"complex":"default",
       onText:({text})=>{const n=(text.match(/"title"\s*:/g)||[]).length;const np=n?T(`Writing step ${n}…`,`正在写第 ${n} 步…`):T("Solving…","正在解题…");if(np!==h.progress){h.progress=np;updProgress(h)}}});
     if(!r||typeof r!=="object"||!Array.isArray(r.steps))throw {code:"invalid_json"};
-    if(h.result&&extra)h.prevResult={result:h.result,verify:h.verify};
+    if(h.result&&extra)h.prevResult={result:h.result,verify:h.verify,alts:h.alts||[]};
     h.result=normResult(fixTex(r));h.progress=null;
+    h.alts=h.result.others.filter(n=>n.toLowerCase()!==h.result.method.toLowerCase()).map(name=>({name,state:"idle",steps:[],answer:"",values:[],agree:null,added:false,note:"",err:null}));h.mv={};h.mvActive=null;if(h.result.latex)h.latex=h.result.latex;
     if(["math","physics","chemistry","other"].includes(r.subject))h.subject=r.subject;
     h.topic=String(r.topic||"").slice(0,60);
     if(!h.text||h.title===T("Problem from photo","照片里的题"))h.title=titleFrom(r.problem)||h.title;
@@ -832,10 +1356,10 @@ function normResult(r){
   const arr=x=>Array.isArray(x)?x:[];
   return {problem:String(r.problem||""),unclear:String(r.unclear||""),steps:arr(r.steps).map(s=>({title:String(s?.title||""),work:String(s?.work||""),why:String(s?.why||"")})),
     answer:String(r.answer||""),values:arr(r.answer_values).map(Number).filter(isFinite),
-    self:r.self_check&&typeof r.self_check==="object"?{method:String(r.self_check.method||""),work:String(r.self_check.work||""),passed:r.self_check.passed!==false}:null,
+    self:r.self_check&&typeof r.self_check==="object"?{method:String(r.self_check.method||""),work:String(r.self_check.work||""),passed:r.self_check.passed===true?true:r.self_check.passed===false||r.self_check.passed==="false"?false:null}:null,
     machine:arr(r.machine_checks).filter(c=>c&&c.expr!=null).slice(0,8).map(c=>({expr:String(c.expr),expect:Number(c.expect),tol:c.tol!=null?Number(c.tol):null,note:String(c.note||"")})),
     graph:r.graph&&Array.isArray(r.graph.functions)&&r.graph.functions.length?{functions:r.graph.functions.map(String).slice(0,5),xmin:Number(r.graph.xmin),xmax:Number(r.graph.xmax),points:arr(r.graph.points).filter(p=>Array.isArray(p)&&p.length===2&&p.every(v=>isFinite(+v))).map(p=>p.map(Number)).slice(0,12)}:null,
-    concepts:arr(r.concepts).map(String).slice(0,4)};
+    concepts:arr(r.concepts).map(String).slice(0,4),kind:String(r.kind||"").trim().slice(0,80),method:String(r.method||"").trim().slice(0,80),latex:typeof r.latex==="string"?r.latex.trim().replace(/^\$+|\$+$/g,"").slice(0,2000):"",others:arr(r.other_methods).map(x=>String(x||"").trim().slice(0,80)).filter(Boolean).slice(0,3)};
 }
 async function verify(h){
   const R=h.result;if(!R)return;
@@ -854,22 +1378,21 @@ async function verify(h){
   try{
     let r=await sample.json(verifyPrompt(pinfo(h)),{signal:ctl.signal,images:imgs(h),cache:false,modelTier:"default"});
     if(h.verify!==V)return;
+    if(!r||typeof r!=="object"||Array.isArray(r)||(!String(r.answer||"").trim()&&!(Array.isArray(r.answer_values)&&r.answer_values.length)))throw {code:"no_answer",message:T("The second solve came back without an answer.","第二次解题没有给出答案。")};
     r=fixTex(r);const ind={state:"done",answer:String(r?.answer||""),values:(Array.isArray(r?.answer_values)?r.answer_values:[]).map(Number).filter(isFinite),method:String(r?.method||"")};
     h.verify.indep=ind;rerender(h);
-    let agree=null;
-    if(R.values.length&&ind.values.length){
-      const a=[...R.values].sort((x,y)=>x-y),b=[...ind.values].sort((x,y)=>x-y);
-      agree=a.length===b.length&&a.every((v,i)=>close(v,b[i],.006));
-      if(!agree&&a.length!==b.length&&new Set(a.map(v=>v.toPrecision(6))).size===new Set(b.map(v=>v.toPrecision(6))).size)agree=[...new Set(a.map(v=>+v.toPrecision(6)))].every((v,i)=>close(v,[...new Set(b.map(v=>+v.toPrecision(6)))][i],.006));
-    }
+    let agree=numAgree(R.values,ind.values);
     if(agree===null||agree===false){
-      const j=await sample.json(`Two tutors solved the same problem. Are their final answers mathematically equivalent (same value(s), allowing different but equivalent forms, rounding to the stated precision, and order)? If the problem has several parts, every part must match.\nProblem:\n${R.problem.slice(0,4000)}\nAnswer A:\n${R.answer}\nAnswer B:\n${ind.answer}\nReply with only JSON: {"equivalent": true|false, "note": "one short sentence${ZH?" in Simplified Chinese":""}"}`,{signal:ctl.signal,modelTier:"quick",cache:false});
+      const j=await sample.json(eqPrompt(R.problem,R.answer,ind.answer),{signal:ctl.signal,modelTier:"quick",cache:false});
       if(h.verify!==V)return;
-      h.verify.compare={equivalent:!!j?.equivalent,note:String(j?.note||"")};
+      if(agree===false&&j?.equivalent===true)throw {code:"no_compare",message:T("The two answers have different numbers, though they may say the same thing. Check by hand.","两个答案的数值不同，可能只是写法不同，请自己核对一下。")};
+      if(typeof j?.equivalent!=="boolean")throw {code:"no_compare",message:T("The two answers couldn't be compared.","两个答案没法比对。")};
+      h.verify.compare={equivalent:j.equivalent,note:String(j?.note||"")};
     }else h.verify.compare={equivalent:agree,note:""};
   }catch(e){
     if(h.verify!==V)return;
     if(e?.code==="cancelled"){h.verify.indep={state:"na",why:T("Stopped","已停止")}}
+    else if(e?.code==="no_answer"||e?.code==="no_compare"){h.verify.indep={state:"na",why:e.message};h.verify.compare=null}
     else h.verify.indep={state:"na",why:errText(e)};
   }
   if(running.get(h.id+":v")?.ctl===ctl)running.delete(h.id+":v");h.updated=Date.now();saveHistory();rerender(h);
@@ -880,54 +1403,81 @@ function verdict(h){
   const mi=V?.machine?.items||[];const mFail=mi.filter(x=>x.ok===false).length,mPass=mi.filter(x=>x.ok===true).length;
   const ind=V?.indep;const agree=V?.compare?V.compare.equivalent:null;
   if(!V||ind?.state==="wait"&&!V.compare)return {cls:"wait",label:T("Checking…","核对中…"),state:"wait"};
-  if(self===false||mFail||agree===false)return {cls:"bad",label:T("Checks disagree","核对结果不一致"),state:"bad",mFail,agree,self};
-  if(self&&agree&&(mPass||!mi.length))return {cls:"ok",label:T("Checked","已核对"),state:"ok"};
+  const altBad=(h.alts||[]).filter(a=>a.state==="done"&&a.agree===false).length;
+  if(self===false||mFail||agree===false||altBad)return {cls:"bad",label:T("Checks disagree","核对结果不一致"),state:"bad",mFail,agree,self,altBad};
+  if(self===true&&agree===true&&V.machine?.state==="done"&&mi.every(x=>x.ok===true)&&!(h.alts||[]).some(a=>a.state==="done"&&a.numDiff&&a.agree!==true))return {cls:"ok",label:T("Checked","已核对"),state:"ok"};
   return {cls:"warn",label:T("Partly checked","部分核对"),state:"warn",agree,self};
 }
 function badgeHtml(v){if(!v)return "";const ic={ok:"✓",bad:"!",warn:"~",wait:""}[v.cls];return `<span class="badge ${v.cls}">${v.cls==="wait"?'<span class="spin" style="width:11px;height:11px;border-width:2px"></span>':ic} ${esc(v.label)}</span>`}
 
-/* ---------- problem view ---------- */
-function rerender(h){if(view.name==="problem"&&view.id===h.id){const y=$("scroll").scrollTop;renderProblem($("view"),h);$("scroll").scrollTop=y}renderSide()}
+/* ---------- solution view: problem card → method cards (result + "Show solving steps") → graph → extras ---------- */
+function rerender(h){if(view.name==="problem"&&view.id===h.id){const y=$("scroll").scrollTop;renderProblem($("view"),h);$("scroll").scrollTop=y}renderSide();if(ask.open)renderAsk(true)}
 function updProgress(h){const el=document.querySelector("#prog .t");if(el&&view.id===h.id)el.textContent=h.progress}
+function mvOf(h,k){h.mv=h.mv||{};const m=h.mv[k]||(h.mv[k]={open:false,n:1,why:[]});if(!Array.isArray(m.why))m.why=[];return m}
+function stepsOf(h,k){return k==="p"?h.result?.steps||[]:h.alts?.[+k]?.steps||[]}
+const ICON={
+  pen:'<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.5 2.5l3 3L6 13l-3.5.5L3 10z"/><path d="M9 4l3 3"/></svg>',
+  bm:'<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2.5h8v11L8 10.5 4 13.5z"/></svg>',
+  bmOn:'<svg class="ic" viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="M4 2.5h8v11L8 10.5 4 13.5z"/></svg>',
+  share:'<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 10V2.5M5 5l3-3 3 3M3.5 8.5v4a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-4"/></svg>',
+  more:'<svg class="ic" viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg>',
+  chev:'<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6l4 4 4-4"/></svg>',
+  spark:'<svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.6 4.2 4.4.3-3.4 2.8 1.1 4.2L8 10.7 4.3 13l1.1-4.2L2 6l4.4-.3z"/></svg>'};
+function stepsHtml(h,k){
+  const steps=stepsOf(h,k),m=mvOf(h,k);const n=Math.max(1,Math.min(m.n|0||1,steps.length));
+  return `<div class="steps" data-mk="${k}">`+steps.slice(0,n).map((s,i)=>{const open=m.why.includes(i);return `<div class="step${i===n-1&&h._anim===k?" in":""}" data-step="${k}:${i}"><div class="sh"><span class="n">${i+1}</span><div class="t md">${md(s.title)}</div>${s.why?`<button class="ib chev${open?" on":""}" data-why="${k}:${i}" title="Explain this step" aria-label="Explain this step" aria-expanded="${open}">${ICON.chev}</button>`:""}</div>
+      ${s.work?`<div class="work md">${md(s.work)}</div>`:""}${s.why&&open?`<div class="why md">${md(s.why)}<div class="whyacts"><button class="whyb" data-more="${k}:${i}">Explain more</button><button class="whyb" data-simple="${k}:${i}">Explain it more simply</button></div></div>`:""}</div>`}).join("")+
+    `<div class="stepnav">${n<steps.length?`<button class="btn pri" data-next="${k}">Next step <kbd>→</kbd></button><button class="btn ghost" data-all="${k}">Show all steps</button>`:`<span class="done">✓ ${esc(T("That's every step","所有步骤都在这里了"))}</span>`}<span class="sp"></span><span class="cnt" data-no-i18n>${n} / ${steps.length}</span><button class="btn ghost" data-hide="${k}">Hide steps</button></div></div>`;
+}
 function renderProblem(V,h){
   if(h.mode==="hint")return renderHint(V,h);
   const R=h.result;const busy=running.get(h.id);
   const imgsHtml=h.images?.length?`<div class="qimgs">${h.images.map((u,i)=>`<img src="${u}" data-zoom="${i}" alt="Problem photo">`).join("")}</div>`:"";
-  let html=`<div class="card"><h3>Problem<span class="sp"></span><span class="tag">${esc(subjName(h.subject))}</span>${h.topic?`<span class="tag uc">${esc(h.topic)}</span>`:""}<button class="btn ghost" id="editBtn" title="Edit the problem and solve again">Edit &amp; re-solve</button></h3>
-    ${R?.problem?mdEl(R.problem):`<div class="md uc">${inputHtml(h.text||"")}</div>`}${imgsHtml}
+  let html=`<div class="card pcard"><div class="phead"><span class="kind uc">${esc(R?.kind||T("Problem","题目"))}</span><span class="sp"></span><span class="tag">${esc(subjName(h.subject))}</span>${h.topic?`<span class="tag uc">${esc(h.topic)}</span>`:""}
+      <button class="ib" id="editBtn" title="Edit the problem (⌘E)" aria-label="Edit the problem">${ICON.pen}</button><button class="ib${h.bookmark?" on":""}" id="bmBtn" title="${h.bookmark?"Remove bookmark (⌘D)":"Bookmark (⌘D)"}" aria-label="Bookmark" aria-pressed="${!!h.bookmark}">${h.bookmark?ICON.bmOn:ICON.bm}</button><button class="ib" id="shareBtn" title="Share" aria-label="Share">${ICON.share}</button><button class="ib" id="moreBtn" aria-label="More actions" title="More actions">${ICON.more}</button></div>
+    ${R?.problem?`<div class="md pbig">${md(R.problem)}</div>`:`<div class="md pbig uc">${inputHtml(h.text||"")}</div>`}${imgsHtml}
     ${R?.unclear?`<div class="alert warn"><b>${esc(T("Read with a guess:","读题时做了推测："))}</b> <span class="md" style="display:inline">${md(R.unclear)}</span><div class="row"><button class="btn" id="fixRead">Correct the reading</button></div></div>`:""}
-    ${h.images?.length&&R?.problem?`<div style="margin-top:8px;font-size:12px;color:var(--muted)">${esc(T("Above is how Claude read your photo. If anything is off, use Edit & re-solve.","上面是 Claude 从照片里读到的题目。如有不对，点“编辑并重解”。"))}</div>`:""}
+    ${h.images?.length&&R?.problem?`<div class="pnote">${esc(T("This is how your image was read. If anything is off, press the pen to fix it and solve again.","这是从图片里读到的题目。如有不对，点铅笔改正后重新解。"))}</div>`:""}
   </div>`;
   if(h.error&&!busy)html+=`<div class="err"><span>${esc(h.error)}</span><span class="sp"></span><button class="btn" id="retryBtn">Try again</button></div>`;
   if(busy&&busy.kind==="solve")html+=`<div class="card" id="prog"><div class="skel"><span class="spin"></span><span class="t">${esc(h.progress||T("Solving…","正在解题…"))}</span><span style="flex:1"></span><button class="btn" id="stopBtn">Stop</button></div><div class="shimmer" style="width:70%"></div><div class="shimmer" style="width:90%"></div><div class="shimmer" style="width:55%"></div></div>`;
   if(R){
-    const v=verdict(h);
-    html+=`<div class="card ans ${v.cls}"><h3>Answer<span class="sp"></span>${badgeHtml(v)}</h3><div class="md big">${md(R.answer)}</div>${verdictAlert(h,v)}${checksHtml(h)}</div>`;
-    if(h.prevResult)html+=`<div class="alert warn" style="margin:-4px 0 12px">${esc(T("This is a careful re-solve. ","这是仔细重解后的结果。"))}<button class="btn ghost" id="undoResolve">Undo re-solve</button></div>`;
-    html+=`<div class="card"><h3>Steps<span class="sp"></span><button class="btn ghost" id="allWhy">${h.allWhy?"Hide all whys":"Show all whys"}</button></h3><div class="steps">${R.steps.map((s,i)=>`<div class="step"><div class="sh"><span class="n">${i+1}</span><div class="t md">${md(s.title)}</div></div>${s.work?`<div class="work md">${md(s.work)}</div>`:""}${s.why?((h.open||[]).includes(i)||h.allWhy?`<div class="why md">${md(s.why)}</div><button class="whyb" data-why="${i}">Hide why</button>`:`<button class="whyb" data-why="${i}">Why?</button>`):""}</div>`).join("")}</div>
-      ${R.concepts.length?`<div style="margin-top:6px;font-size:13px;color:var(--muted)"><b style="color:var(--fg)">${esc(T("Key ideas: ","要点："))}</b><span class="md" style="display:inline">${R.concepts.map(c=>md(c).replace(/^<p>|<\/p>\s*$/g,"")).join(" · ")}</span></div>`:""}</div>`;
-    if(R.graph||h.userFns?.length)html+=`<div class="card"><h3>Graph<span class="sp"></span></h3><div class="gwrap"><canvas id="gcv" aria-label="Graph"></canvas><div class="gtools"><button class="ib" id="gIn" title="Zoom in" aria-label="Zoom in">+</button><button class="ib" id="gOut" title="Zoom out" aria-label="Zoom out">−</button><button class="ib" id="gReset" title="Reset view" aria-label="Reset view">⟲</button></div><div class="ginfo" id="ginfo"></div></div><div class="gfns" id="gfns"></div><div class="gadd"><input id="gnew" placeholder="Add a function, e.g. 2*x+1" aria-label="Add a function"><button class="btn" id="gAddBtn">Plot</button></div></div>`;
-    html+=`<div class="acts"><button class="btn" id="saveMis" title="Save to mistake notebook (⌘S)">${h.savedMistake?"✓ In mistake notebook":"I got this wrong · Save"} <kbd>⌘S</kbd></button><button class="btn" id="pracBtn" title="Practice similar problems (⌘J)">Practice similar <kbd>⌘J</kbd></button><button class="btn" id="copyMd">Copy as Markdown</button><button class="btn ghost" id="moreBtn" aria-label="More actions" title="More actions">More…</button></div>`;
+    const v=verdict(h);const mp=mvOf(h,"p");
+    html+=`<div class="card mcard ans ${v.cls}" data-card="p"><div class="mhead"><span class="mname uc">${esc(R.method||T("Step by step","分步解答"))}</span><span class="sp"></span>${badgeHtml(v)}</div>
+      <div class="slab">Solution</div><div class="md big">${md(R.answer)}</div>${verdictAlert(h,v)}
+      ${h.prevResult?`<div class="alert warn">${esc(T("This is a careful re-solve. ","这是仔细重解后的结果。"))}<button class="btn ghost" id="undoResolve">Undo re-solve</button></div>`:""}
+      ${mp.open?stepsHtml(h,"p"):`<button class="btn red big wide" data-show="p">Show solving steps</button>`}
+      ${R.concepts.length&&mp.open?`<div class="keyideas"><b>${esc(T("Key ideas: ","要点："))}</b><span class="md" style="display:inline">${R.concepts.map(c=>md(c).replace(/^<p>|<\/p>\s*$/g,"")).join(" · ")}</span></div>`:""}
+      ${checksHtml(h)}</div>`;
+    (h.alts||[]).forEach((a,i)=>{const rb=running.get(h.id+":m"+i);const m=mvOf(h,String(i));
+      html+=`<div class="card mcard alt${a.agree===false?" ans bad":""}" data-card="${i}"><div class="mhead"><span class="mname uc">${esc(a.name)}</span>${a.added?`<span class="tag">${esc(T("Added by Claude","由 Claude 添加"))}</span>`:""}<span class="sp"></span>${a.state==="done"?(a.agree===true?`<span class="badge ok">✓ ${esc(T("Same answer","答案一致"))}</span>`:a.agree===false?`<span class="badge bad">! ${esc(T("Different answer","答案不同"))}</span>`:rb?`<span class="badge wait"><span class="spin" style="width:11px;height:11px;border-width:2px"></span> ${esc(T("Comparing…","比对中…"))}</span>`:`<span class="badge warn">~ ${esc(T("Not compared","未比对"))}</span>`):""}${a.added?`<button class="ib" data-rmalt="${i}" title="Remove this method" aria-label="Remove this method"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button>`:""}</div>`;
+      if(a.state==="done"){html+=`<div class="slab">Solution</div><div class="md big">${md(a.answer)}</div>${a.agree===false?`<div class="alert bad"><b>${esc(T("This method got a different answer than the one above.","这种方法得到的答案和上面的不一样。"))}</b> ${esc(T("One of them is wrong. Don't rely on either until it is settled.","其中一个是错的，弄清楚之前两个都先别用。"))}${a.note?`<div class="md" style="margin-top:4px;color:var(--muted)">${md(a.note)}</div>`:""}<div class="row"><button class="btn pri" data-resolve>Re-solve carefully</button></div></div>`:""}${m.open?stepsHtml(h,String(i)):`<button class="btn red big wide" data-show="${i}">Show solving steps</button>`}`}
+      else if(rb)html+=`<div class="skel"><span class="spin"></span>${esc(T("Solving with this method…","正在用这种方法解…"))}<span style="flex:1"></span><button class="btn" data-stopalt="${i}">Stop</button></div>`;
+      else html+=`${a.err?`<div class="err">${esc(a.err)}</div>`:""}<button class="btn red big wide" data-show="${i}">Show solving steps</button>`;
+      html+=`</div>`});
+    if(R.graph||h.userFns?.length||h.showGraph)html+=`<div class="card" id="gcard"><div class="mhead"><span class="mname">Graph</span></div><div class="gwrap"><canvas id="gcv" aria-label="Graph"></canvas><div class="gtools"><button class="ib" id="gIn" title="Zoom in" aria-label="Zoom in">+</button><button class="ib" id="gOut" title="Zoom out" aria-label="Zoom out">−</button><button class="ib" id="gReset" title="Reset view" aria-label="Reset view">⟲</button></div><div class="ginfo" id="ginfo" data-no-i18n></div></div><div class="gkeys" id="gkeys"></div><div class="gfns" id="gfns"></div><div class="gadd"><input id="gnew" placeholder="Add a function, e.g. 2*x+1" aria-label="Add a function"><button class="btn" id="gAddBtn">Plot</button></div></div>`;
+    html+=`<div class="acts"><button class="btn" id="askBtn2" title="Ask Claude (⌘K)">${ICON.spark}Ask Claude <kbd>⌘K</kbd></button><button class="btn" id="pracBtn" title="Practice similar problems (⌘J)">Practice similar <kbd>⌘J</kbd></button><button class="btn" id="saveMis" title="Save to mistake notebook (⌘S)">${h.savedMistake?"✓ In mistake notebook":"I got this wrong · Save"} <kbd>⌘S</kbd></button>${R.graph||h.userFns?.length||h.showGraph?"":`<button class="btn" id="addGraph">Add a graph</button>`}</div>`;
     html+=practiceHtml(h);
-    html+=chatHtml(h);
   }
   V.innerHTML=html;
   wireProblem(V,h);
+  if(h._anim){const el=V.querySelector(".step.in");h._anim=null;if(el)requestAnimationFrame(()=>el.scrollIntoView({block:"nearest",behavior:"smooth"}))}
 }
 function verdictAlert(h,v){
   if(v.state==="bad"){
     const ind=h.verify?.indep;
-    return `<div class="alert bad"><b>${esc(T("Don't trust this answer yet.","先别相信这个答案。"))}</b> ${esc(v.self===false?T("The solver's own check failed. ","解题时的自检没有通过。"):"")}${esc(v.mFail?T(`${v.mFail} computed check(s) failed. `,`${v.mFail} 项计算核对没有通过。`):"")}${esc(v.agree===false?T("An independent solve got a different answer: ","独立重解得到了不同的答案："):"")}${v.agree===false&&ind?.answer?`<span class="md" style="display:inline">${md(ind.answer).replace(/^<p>|<\/p>\s*$/g,"")}</span>`:""}${h.verify?.compare?.note?`<div class="md" style="margin-top:4px;color:var(--muted)">${md(h.verify.compare.note)}</div>`:""}
+    return `<div class="alert bad"><b>${esc(T("Don't trust this answer yet.","先别相信这个答案。"))}</b> ${esc(v.self===false?T("The solver's own check failed. ","解题时的自检没有通过。"):"")}${esc(v.mFail?T(`${v.mFail} computed check(s) failed. `,`${v.mFail} 项计算核对没有通过。`):"")}${esc(v.altBad?T("Another solving method got a different answer. ","另一种解法得到了不同的答案。"):"")}${esc(v.agree===false?T("An independent solve got a different answer: ","独立重解得到了不同的答案："):"")}${v.agree===false&&ind?.answer?`<span class="md" style="display:inline">${md(ind.answer).replace(/^<p>|<\/p>\s*$/g,"")}</span>`:""}${h.verify?.compare?.note?`<div class="md" style="margin-top:4px;color:var(--muted)">${md(h.verify.compare.note)}</div>`:""}
       <div class="row"><button class="btn pri" id="resolveBtn">Re-solve carefully</button><button class="btn" id="askDiff">Ask which is right</button></div></div>`;
   }
   if(v.state==="warn"&&h.verify?.indep?.state==="na")return `<div class="alert warn">${esc(T("The independent check didn't run: ","独立核对没有运行："))}${esc(h.verify.indep.why||"")} <div class="row"><button class="btn" id="recheckBtn">Check again</button></div></div>`;
+  if(v.state==="warn"&&h.verify?.machine?.state==="na")return `<div class="alert warn">${esc(T("The calculator didn't load, so the arithmetic wasn't recomputed. ","计算器没有加载，所以没有重算一遍。"))}<div class="row"><button class="btn" id="recheckBtn">Check again</button></div></div>`;
   return "";
 }
 function checksHtml(h){
   const R=h.result,V=h.verify||{};
   const row=(st,nm,dt)=>`<div class="chk"><span class="st ${st}">${{ok:"✓",bad:"✗",wait:"…",warn:"–"}[st]}</span><span class="nm">${nm}</span><div class="dt">${dt}</div></div>`;
   let s="";
-  if(R.self)s+=row(R.self.passed?"ok":"bad",esc(T("Self-check","自检"))+(R.self.method?` · <span class="uc">${esc(R.self.method)}</span>`:""),mdEl(R.self.work));
+  if(R.self)s+=row(R.self.passed===true?"ok":R.self.passed===false?"bad":"warn",esc(T("Self-check","自检"))+(R.self.method?` · <span class="uc">${esc(R.self.method)}</span>`:""),mdEl(R.self.work)+(R.self.passed==null?esc(T("Not confirmed: the solver didn't say whether it passed.","未确认：解题时没有说明自检是否通过。")):""));
   else s+=row("warn",esc(T("Self-check","自检")),esc(T("Not provided.","没有提供。")));
   const ind=V.indep;
   if(!ind||ind.state==="wait")s+=row("wait",esc(T("Independent solve","独立重解")),esc(T("Solving again from scratch with a different method…","正在用另一种方法从头再解一遍…")));
@@ -938,44 +1488,116 @@ function checksHtml(h){
   else if(mc.state==="na")s+=row("warn",esc(T("Computed checks","计算核对")),esc(T("The calculator didn't load, so these were skipped.","计算器没有加载，已跳过。")));
   else if(!mc.items.length)s+=row("warn",esc(T("Computed checks","计算核对")),esc(T("None for this kind of problem.","这类题没有计算核对。")));
   else{const p=mc.items.filter(x=>x.ok).length,f=mc.items.filter(x=>x.ok===false).length;
-    s+=row(f?"bad":p?"ok":"warn",esc(T(`Computed checks · ${p} of ${mc.items.length} passed`,`计算核对 · 通过 ${p}/${mc.items.length} 项`)),mc.items.map(c=>`<div><span class="mc uc">${esc(c.expr)}</span> → <b class="mc">${c.value==null?"?":esc(+c.value.toPrecision(10))}</b> ${c.ok===true?`<span style="color:var(--ok)">✓</span>`:c.ok===false?`<span style="color:var(--bad)">✗ ${esc(T("expected","应为"))} ${esc(c.expect)}</span>`:`<span>${esc(T("couldn't run","无法运行"))}</span>`}${c.note?` <span class="uc">· ${esc(c.note)}</span>`:""}</div>`).join(""))}
+    s+=row(f?"bad":p===mc.items.length?"ok":"warn",esc(T(`Computed checks · ${p} of ${mc.items.length} passed`,`计算核对 · 通过 ${p}/${mc.items.length} 项`)),mc.items.map(c=>`<div><span class="mc uc">${esc(c.expr)}</span> → <b class="mc">${c.value==null?"?":esc(+c.value.toPrecision(10))}</b> ${c.ok===true?`<span style="color:var(--ok)">✓</span>`:c.ok===false?`<span style="color:var(--bad)">✗ ${esc(T("expected","应为"))} ${esc(c.expect)}</span>`:`<span>${esc(T("couldn't run","无法运行"))}</span>`}${c.note?` <span class="uc">· ${esc(c.note)}</span>`:""}</div>`).join(""))}
+  for(const a of (h.alts||[]).filter(a=>a.state==="done"))s+=row(a.agree===true?"ok":a.agree===false?"bad":"warn",esc(T("Other method","其他解法"))+` · <span class="uc">${esc(a.name)}</span>`,`${mdEl(a.answer)}${a.agree===true?esc(T("Same answer.","答案一致。")):a.agree===false?esc(T("Different answer.","答案不同。")):esc(T("Not compared.","未比对。"))}`);
   const v=verdict(h);
-  return `<details class="checks"${v.state==="bad"?" open":""}><summary>${esc(T("How this was checked","核对方式"))}</summary>${s}</details>`;
+  return `<details class="checks"${v.state==="bad"||h.checksOpen?" open":""}><summary>${esc(T("How this was checked","核对方式"))}</summary>${s}</details>`;
 }
+function showSteps(h,k,upto){const steps=stepsOf(h,k);
+  if(k!=="p"){const a=h.alts?.[+k];if(!a)return;if(a.state!=="done"){solveAlt(h,+k);return}}
+  if(!steps.length)return;const m=mvOf(h,k);m.open=true;m.n=Math.max(1,Math.min(upto||m.n||1,steps.length));h.mvActive=k;h._anim=k;saveHistory();rerender(h)}
+function stepMove(h,d){const k=h.mvActive&&mvOf(h,h.mvActive).open?h.mvActive:mvOf(h,"p").open?"p":null;if(k==null)return false;const steps=stepsOf(h,k),m=mvOf(h,k);
+  const n=Math.max(1,Math.min(steps.length,(m.n||1)+d));if(n===m.n)return true;m.n=n;if(d>0)h._anim=k;saveHistory();rerender(h);return true}
+function toggleBookmark(h){h.bookmark=!h.bookmark;h.updated=Date.now();saveHistory();rerender(h);toast(h.bookmark?T("Bookmarked","已加书签"):T("Bookmark removed","已取消书签"))}
 function wireProblem(V,h){
   const on=(id,f)=>{const el=$(id);if(el)el.onclick=f};
-  on("editBtn",()=>editProblem(h));on("fixRead",()=>editProblem(h));
+  on("editBtn",()=>editProblem(h));on("fixRead",()=>editProblem(h));on("bmBtn",()=>toggleBookmark(h));
   on("retryBtn",()=>solve(h));on("stopBtn",()=>{running.get(h.id)?.ctl.abort()});
   on("resolveBtn",()=>resolveCarefully(h));on("recheckBtn",()=>verify(h));
-  on("askDiff",()=>{const t=$("fq");if(t){t.value=T("The independent check got a different answer. Re-examine your solution step by step and tell me which answer is right and why.","独立核对得到的答案不同。请逐步检查你的解法，告诉我哪个答案是对的，为什么。");t.focus();sendFollow(h)}});
-  on("undoResolve",()=>{if(!h.prevResult)return;const p=h.prevResult;h.prevResult=null;h.result=p.result;h.verify=p.verify;saveHistory();rerender(h);toast(T("Went back to the earlier solution","已恢复之前的解法"))});
-  on("allWhy",()=>{h.allWhy=!h.allWhy;if(!h.allWhy)h.open=[];rerender(h)});
-  V.querySelectorAll("[data-why]").forEach(b=>b.onclick=()=>{const i=+b.dataset.why;h.open=h.open||[];if(h.allWhy){h.allWhy=false;h.open=h.result.steps.map((_,k)=>k)}const k=h.open.indexOf(i);k<0?h.open.push(i):h.open.splice(k,1);rerender(h)});
+  V.querySelectorAll("[data-resolve]").forEach(b=>b.onclick=()=>resolveCarefully(h));
+  on("askDiff",()=>openAsk(T("The checks got a different answer. Re-examine the solution step by step and tell me which answer is right and why.","核对得到的答案不同。请逐步检查解法，告诉我哪个答案是对的，为什么。"),true));
+  on("undoResolve",()=>{if(!h.prevResult)return;const p=h.prevResult;h.prevResult=null;h.result=p.result;h.verify=p.verify;h.alts=p.alts||[];h.mv={};saveHistory();rerender(h);toast(T("Went back to the earlier solution","已恢复之前的解法"))});
+  V.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>showSteps(h,b.dataset.show));
+  V.querySelectorAll("[data-next]").forEach(b=>b.onclick=()=>{h.mvActive=b.dataset.next;stepMove(h,1)});
+  V.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{const k=b.dataset.all;mvOf(h,k).n=stepsOf(h,k).length;h.mvActive=k;saveHistory();rerender(h)});
+  V.querySelectorAll("[data-hide]").forEach(b=>b.onclick=()=>{mvOf(h,b.dataset.hide).open=false;saveHistory();rerender(h)});
+  V.querySelectorAll("[data-why]").forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.why.split(":");const m=mvOf(h,k);const at=m.why.indexOf(+i);at<0?m.why.push(+i):m.why.splice(at,1);h.mvActive=k;saveHistory();rerender(h)});
+  const label=(k,i)=>k==="p"?T(`step ${+i+1}`,`第 ${+i+1} 步`):T(`step ${+i+1} of the “${h.alts[+k]?.name}” method`,`“${h.alts[+k]?.name}”解法的第 ${+i+1} 步`);
+  V.querySelectorAll("[data-more]").forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.more.split(":");openAsk(T(`Explain ${label(k,i)} in more detail.`,`把${label(k,i)}讲得更详细一些。`),true)});
+  V.querySelectorAll("[data-simple]").forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.simple.split(":");openAsk(T(`Explain ${label(k,i)} like I'm 12.`,`用 12 岁孩子能听懂的话解释${label(k,i)}。`),true)});
+  V.querySelectorAll("[data-stopalt]").forEach(b=>b.onclick=()=>running.get(h.id+":m"+b.dataset.stopalt)?.ctl.abort());
+  V.querySelectorAll("[data-rmalt]").forEach(b=>b.onclick=()=>{const i=+b.dataset.rmalt;const snap=contentSnap(h);running.get(h.id+":m"+i)?.ctl.abort();h.alts.splice(i,1);h.mv={p:h.mv?.p};saveHistory();rerender(h);toast(T("Method removed","已移除这种解法"),()=>{contentRestore(h,snap);saveHistory();rerender(h)})});
   V.querySelectorAll("[data-zoom]").forEach(im=>im.onclick=()=>dialog(`<img class="zoomimg" src="${im.src}" alt="Problem photo"><div class="row"><button class="btn" data-close>Close</button></div>`,d=>{d.style.width="auto";d.style.maxWidth="96vw";d.querySelector("[data-close]").onclick=closeDlg}));
-  on("saveMis",()=>saveMistakeDlg(h));on("pracBtn",()=>practice(h));
-  on("copyMd",()=>copyText(problemMd(h)));
-  on("moreBtn",()=>menu($("moreBtn"),[{label:T("Save solution as Markdown","将解答存为 Markdown"),run:()=>saveFile(fileName(h.title)+".md",problemMd(h),"text/markdown")},{label:T("Solve again from scratch","从头重新解"),run:()=>solve(h)},{label:T("Re-solve carefully (strongest model)","仔细重解（最强模型）"),run:()=>resolveCarefully(h)},"-",{label:T("Delete problem","删除题目"),run:()=>delProblem(h.id)}]));
+  on("saveMis",()=>saveMistakeDlg(h));on("pracBtn",()=>practice(h));on("askBtn2",()=>openAsk());
+  on("addGraph",()=>{h.showGraph=true;saveHistory();rerender(h);$("gnew")?.focus()});
+  on("shareBtn",()=>menu($("shareBtn"),[{label:T("Copy as Markdown","复制为 Markdown"),run:()=>copyText(problemMd(h))},{label:T("Copy the answer","复制答案"),run:()=>copyText(h.result?.answer||"")},{label:T("Save solution as Markdown","将解答存为 Markdown"),run:()=>saveFile(fileName(h.title)+".md",problemMd(h),"text/markdown")}]));
+  on("moreBtn",()=>menu($("moreBtn"),[{label:T("Solve again from scratch","从头重新解"),run:()=>solve(h)},{label:T("Re-solve carefully (strongest model)","仔细重解（最强模型）"),run:()=>resolveCarefully(h)},{label:T("Switch to hints only","改为只给提示"),run:()=>{h.mode="hint";saveHistory();if(!(h.hint||[]).length)startHints(h);else rerender(h)}},"-",{label:T("Delete problem","删除题目"),run:()=>delProblem(h.id)}]));
   if($("gcv"))initGraph(h);
-  wirePractice(V,h);wireChat(V,h);
+  wirePractice(V,h);
 }
+/* The pen: put the problem back in the calculator when it is pure math, otherwise in the text box. */
 function editProblem(h){
-  draft={text:h.result?.problem||h.text||"",images:(h.images||[]).slice()};LS.set("draft",draft.text);
-  S.settings.mode=h.mode;S.settings.subject=h.subjectSet||h.subject;saveSettings();go({name:"compose"});
+  const tex=(h.result?.latex||h.latex||"").trim();
+  S.settings.subject=h.subjectSet||h.subject;
+  if(tex&&ME.canParse(tex)){S.settings.input="calc";saveSettings();go({name:"compose"});ME.load(tex);ME.focus();return}
+  draft={text:h.result?.problem||h.text||"",images:(h.images||[]).slice(),note:"",crop:null,sel:0};LS.set("draft",draft.text);
+  S.settings.input="text";saveSettings();go({name:"compose"});$("q")?.focus();
 }
 function resolveCarefully(h){
   const R=h.result;if(!R||!sample)return;
   const ind=h.verify?.indep;
-  const extra=`A first attempt gave this answer: ${R.answer}\n${ind?.answer?`An independent check got: ${ind.answer}\n`:""}${(h.verify?.machine?.items||[]).filter(x=>x.ok===false).map(x=>`Computed check failed: ${x.expr} gave ${x.value} but ${x.expect} was expected (${x.note}).\n`).join("")}At least one of these is wrong. Do not trust either; solve from scratch with extra care, double-check each arithmetic step, and decide which answer (if any) is right.`;
+  const extra=`A first attempt gave this answer: ${R.answer}\n${ind?.answer?`An independent check got: ${ind.answer}\n`:""}${(h.alts||[]).filter(a=>a.state==="done"&&a.agree===false).map(a=>`Solving by "${a.name}" got: ${a.answer}\n`).join("")}${(h.verify?.machine?.items||[]).filter(x=>x.ok===false).map(x=>`Computed check failed: ${x.expr} gave ${x.value} but ${x.expect} was expected (${x.note}).\n`).join("")}At least one of these is wrong. Do not trust either; solve from scratch with extra care, double-check each arithmetic step, and decide which answer (if any) is right.`;
   solve(h,extra);
 }
+/* another solving method, on demand; its answer is compared with the main one, which is one more check */
+function numAgree(A,B){if(!A?.length||!B?.length)return null;const a=[...A].sort((x,y)=>x-y),b=[...B].sort((x,y)=>x-y);
+  if(a.length===b.length)return a.every((v,i)=>close(v,b[i],.006));
+  const ua=[...new Set(a.map(v=>+v.toPrecision(6)))],ub=[...new Set(b.map(v=>+v.toPrecision(6)))];return ua.length===ub.length&&ua.every((v,i)=>close(v,ub[i],.006))}
+const eqPrompt=(problem,A,B)=>`Two tutors solved the same problem. Are their final answers mathematically equivalent (same value(s), allowing different but equivalent forms, rounding to the stated precision, and order)? If the problem has several parts, every part must match.\nProblem:\n${String(problem).slice(0,4000)}\nAnswer A:\n${A}\nAnswer B:\n${B}\nReply with only JSON: {"equivalent": true|false, "note": "one short sentence${ZH?" in Simplified Chinese":""}"}`;
+async function crossCheck(h,a,signal){
+  const R=h.result;if(!R)return;let agree=numAgree(R.values,a.values);
+  if(agree!==true&&sample){try{const j=await sample.json(eqPrompt(R.problem,R.answer,a.answer),{signal,modelTier:"quick",cache:false});if(typeof j?.equivalent==="boolean"){const num=agree;agree=j.equivalent;a.note=agree?"":String(j.note||"");if(num===false&&agree===true){agree=null;a.numDiff=true;a.note=T("The numbers differ, though the answers may say the same thing. Check by hand.","两个答案的数值不同，可能只是写法不同，请自己核对一下。")}}}catch{}}
+  if(h.result!==R)return;a.agree=agree;
+}
+async function solveAlt(h,i){
+  const a=h.alts?.[i],R=h.result;if(!a||!R)return;if(!sample){toast(T("This needs Claude.","这需要 Claude。"));return}
+  const key=h.id+":m"+i;if(running.get(key))return;
+  const ctl=new AbortController();running.set(key,{ctl,kind:"alt"});a.err=null;rerender(h);
+  try{
+    let r=await sample.json(`You are a meticulous tutor. Solve the problem below using specifically this method: ${a.name}.
+Do not switch to another method. If this method truly cannot be applied to this problem, say so in the first step and then use the closest method that can.
+${h.images?.length?"The original photo(s) are attached; the text below is how the problem was read.":""}
+Problem:
+${R.problem.slice(0,6000)}
+Show every line of arithmetic and algebra, in steps small enough for a student to follow. Check the final answer by substitution before you write it. ${LANG()}
+${JSONTEX} Reply with only JSON: {"steps":[{"title":"short action","work":"Markdown+LaTeX","why":"1-3 sentences: the rule or reason"}],"answer":"final answer, Markdown+LaTeX, every part","answer_values":[final numeric value(s), or [] if not numeric]}`,{signal:ctl.signal,images:imgs(h),cache:false,modelTier:"default"});
+    r=fixTex(r);if(!r||!Array.isArray(r.steps)||!r.steps.length||!r.answer)throw {code:"invalid_json"};
+    if(h.result!==R||h.alts[i]!==a)return;
+    a.steps=r.steps.filter(_obj).map(s=>({title:_str(s.title),work:_str(s.work),why:_str(s.why)}));a.answer=_str(r.answer);a.values=_arr(r.answer_values).map(Number).filter(isFinite);a.state="done";a.agree=null;
+    const m=mvOf(h,String(i));m.open=true;m.n=1;h.mvActive=String(i);h._anim=String(i);rerender(h);
+    await crossCheck(h,a,ctl.signal);
+  }catch(e){if(e?.code!=="cancelled")a.err=errText(e)}
+  if(running.get(key)?.ctl===ctl)running.delete(key);h.updated=Date.now();saveHistory();rerender(h);
+}
+/* everything about a problem that Ask Claude or the person can change, for one-step undo */
+function contentSnap(h){return JSON.stringify({result:h.result,verify:h.verify,alts:h.alts||[],practice:h.practice||[],userFns:h.userFns||[],bookmark:!!h.bookmark,title:h.title,mv:h.mv||{},savedMistake:h.savedMistake||null})}
+function contentRestore(h,s){let o;try{o=JSON.parse(s)}catch{return}h.result=o.result;h.verify=o.verify;h.alts=o.alts;h.practice=o.practice;h.userFns=o.userFns;h.bookmark=o.bookmark;h.title=o.title;h.mv=o.mv;h.savedMistake=o.savedMistake;h._g=null}
 
-/* ---------- graph ---------- */
+/* ---------- graph: pan, zoom, trace, and the key points (roots, intercepts, turning points, intersections) ---------- */
 const GCOL=["#2f66db","#d9480f","#2b8a3e","#ae3ec9","#e8590c"];
+function graphKeyPoints(fs,a,b){
+  const N=1200,out=[];const add=(type,x,y,fi)=>{if(!isFinite(x)||!isFinite(y))return;const tol=(b-a)/300;if(out.some(p=>p.type===type&&Math.abs(p.x-x)<tol&&Math.abs(p.y-y)<Math.max(1e-6,Math.abs(y)*1e-3+tol)))return;out.push({type,x,y,fi})};
+  const bis=(g,lo,hi)=>{let fl=g(lo);for(let i=0;i<60;i++){const m=(lo+hi)/2,fm=g(m);if(!isFinite(fm))return NaN;if((fl<0)===(fm<0)){lo=m;fl=fm}else hi=m}return (lo+hi)/2};
+  const scan=(g,type,fi,yOf)=>{let px=a,py=g(a);const sc=[];for(let i=1;i<=N;i++){const x=a+(b-a)*i/N,y=g(x);sc.push(Math.abs(y));
+      if(isFinite(py)&&isFinite(y)){if(py===0)add(type,px,yOf(px),fi);else if((py<0)!==(y<0)){const r=bis(g,px,x);const v=g(r);if(isFinite(v)&&Math.abs(v)<1e-6*Math.max(1,Math.abs(py),Math.abs(y)))add(type,r,yOf(r),fi)}}
+      px=x;py=y}};
+  const tern=(g,lo,hi,sign)=>{for(let i=0;i<70;i++){const m1=lo+(hi-lo)/3,m2=hi-(hi-lo)/3;if(sign*g(m1)<sign*g(m2))lo=m1;else hi=m2}return (lo+hi)/2};
+  fs.forEach((f,fi)=>{if(!f)return;const g=x=>{try{const v=f(x);return typeof v==="number"?v:NaN}catch{return NaN}};
+    scan(g,"root",fi,()=>0);
+    const y0=g(0);if(a<=0&&b>=0&&isFinite(y0))add("yint",0,y0,fi);
+    const h=(b-a)/N;let y1=g(a),y2=g(a+h);for(let i=2;i<=N;i++){const x=a+h*i,y3=g(x);
+      if(isFinite(y1)&&isFinite(y2)&&isFinite(y3)){const d1=y2-y1,d2=y3-y2;const big=Math.max(Math.abs(y1),Math.abs(y2),Math.abs(y3),1);
+        if(Math.abs(d1)<big*50&&Math.abs(d2)<big*50&&((d1>0&&d2<0)||(d1<0&&d2>0))){const mx=d1>0;const xr=tern(g,x-2*h,x,mx?1:-1);const yr=g(xr);if(isFinite(yr)&&Math.abs(yr)<=big*3+1){add(mx?"max":"min",xr,yr,fi);if(Math.abs(yr)<1e-7*big)add("root",xr,0,fi)}}}
+      y1=y2;y2=y3}});
+  for(let i=0;i<fs.length;i++)for(let j=i+1;j<fs.length;j++){const f=fs[i],g2=fs[j];if(!f||!g2)continue;const d=x=>{try{return f(x)-g2(x)}catch{return NaN}};scan(d,"cross",i,x=>{try{return f(x)}catch{return NaN}})}
+  const order={root:0,yint:1,min:2,max:3,cross:4};return out.sort((p,q)=>order[p.type]-order[q.type]||p.x-q.x).slice(0,16);
+}
+const gnum=n=>{let r=+(+n).toFixed(4);if(Math.abs(r)<5e-5)r=0;return String(r).replace("-","−")};
 function initGraph(h){
   const cv=$("gcv");const R=h.result;
-  const fns=[...(R.graph?.functions||[]),...(h.userFns||[])];
+  const base=R.graph?.functions||[];const fns=[...base,...(h.userFns||[])];
   const pts=R.graph?.points||[];
-  let compiled=[];let ready=false;
+  let compiled=[];let ready=false;let keys=[];
   const g=h._g||(h._g={});
   const defaults=()=>{let a=R.graph&&isFinite(R.graph.xmin)?R.graph.xmin:-10,b=R.graph&&isFinite(R.graph.xmax)?R.graph.xmax:10;if(!(b>a)){a=-10;b=10}
     let ys=[];for(const f of compiled){if(!f)continue;for(let i=0;i<=200;i++){const x=a+(b-a)*i/200;try{const y=f(x);if(isFinite(y))ys.push(y)}catch{}}}
@@ -983,20 +1605,26 @@ function initGraph(h){
     let lo=ys.length?ys[Math.floor(ys.length*.03)]:-10,hi=ys.length?ys[Math.ceil(ys.length*.97)-1]:10;if(!(hi>lo)){lo-=5;hi+=5}const pad=(hi-lo)*.12;
     lo=Math.min(lo-pad,0-pad*.3);hi=Math.max(hi+pad,0+pad*.3);
     return {x0:a,x1:b,y0:lo,y1:hi}};
+  const KN={root:["Root","零点"],yint:["y-intercept","y 轴截距"],min:["Minimum","极小值"],max:["Maximum","极大值"],cross:["Intersection","交点"]};
+  let keyT=null;
+  const refreshKeys=()=>{clearTimeout(keyT);keyT=setTimeout(()=>{if(!cv.isConnected||!g.vp)return;keys=graphKeyPoints(compiled,g.vp.x0,g.vp.x1);const K=$("gkeys");if(!K)return;
+      K.innerHTML=keys.length?keys.map((p,i)=>`<button class="gkey" data-gk="${i}"><i style="background:${GCOL[p.fi%GCOL.length]}"></i><b>${esc(T(KN[p.type][0],KN[p.type][1]))}</b> <span data-no-i18n>${p.type==="root"?`x = ${gnum(p.x)}`:`(${gnum(p.x)}, ${gnum(p.y)})`}</span></button>`).join(""):(fns.length?`<span class="gnone">${esc(T("No roots, intercepts or turning points in this window. Zoom out to look further.","这个范围内没有零点、截距或拐点。缩小看看更大的范围。"))}</span>`:`<span class="gnone">${esc(T("Add a function below to plot it.","在下面添加一个函数来画图。"))}</span>`);
+      K.querySelectorAll("[data-gk]").forEach(b=>b.onclick=()=>{const p=keys[+b.dataset.gk];if(!p)return;g.mark=[p.x,p.y];const v=g.vp,w=v.x1-v.x0,hh=v.y1-v.y0;if(p.y<v.y0||p.y>v.y1)g.vp={x0:p.x-w/2,x1:p.x+w/2,y0:p.y-hh/2,y1:p.y+hh/2};draw();$("ginfo").textContent=`x = ${gnum(p.x)}, y = ${gnum(p.y)}`});
+      draw()},120)};
   ensureMath().then(m=>{
     if(!m){$("ginfo").textContent=T("The graphing engine didn't load.","绘图引擎没有加载。");return}
     compiled=fns.map(f=>{try{const c=m.compile(normExpr(f));return x=>{let v=c.evaluate({x});if(v&&typeof v==="object"&&m.isComplex?.(v))v=Math.abs(v.im)<1e-9?v.re:NaN;return typeof v==="number"?v:Number(v)}}catch{return null}});
-    if(!g.vp)g.vp=defaults();ready=true;draw();
+    if(!g.vp)g.vp=defaults();ready=true;draw();refreshKeys();
   });
-  $("gfns").innerHTML=fns.map((f,i)=>`<span class="gfn"><i style="background:${GCOL[i%GCOL.length]}"></i><span class="uc">y = ${esc(f)}</span>${i>=(R.graph?.functions||[]).length?`<button data-rmf="${i-(R.graph?.functions||[]).length}" title="Remove function" aria-label="Remove function">×</button>`:""}</span>`).join("");
+  $("gfns").innerHTML=fns.map((f,i)=>`<span class="gfn"><i style="background:${GCOL[i%GCOL.length]}"></i><span class="uc">y = ${esc(f)}</span>${i>=base.length?`<button data-rmf="${i-base.length}" title="Remove function" aria-label="Remove function">×</button>`:""}</span>`).join("");
   $("gfns").querySelectorAll("[data-rmf]").forEach(b=>b.onclick=()=>{h.userFns.splice(+b.dataset.rmf,1);saveHistory();rerender(h)});
-  const add=()=>{const v=$("gnew").value.trim();if(!v)return;const m=window.math;if(m){try{m.compile(normExpr(v.replace(/^y\s*=\s*/,"")))}catch{toast(T("That function couldn't be read. Try something like 2*x+1.","这个函数读不懂，试试 2*x+1 这样的写法。"));return}}(h.userFns=h.userFns||[]).push(v.replace(/^y\s*=\s*/,""));saveHistory();rerender(h)};
+  const add=()=>{const v=$("gnew").value.trim().replace(/^(y|f\(x\))\s*=\s*/,"");if(!v)return;const m=window.math;if(m){try{const c=m.compile(normExpr(v));c.evaluate({x:1.2345})}catch{toast(T("That function couldn't be read. Try something like 2*x+1.","这个函数读不懂，试试 2*x+1 这样的写法。"));return}}(h.userFns=h.userFns||[]).push(v.slice(0,200));if(h.userFns.length>6)h.userFns.shift();saveHistory();rerender(h)};
   $("gAddBtn").onclick=add;$("gnew").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();add()}};
-  const zoom=(k,cx,cy)=>{const v=g.vp;if(!v)return;const px=cx??(v.x0+v.x1)/2,py=cy??(v.y0+v.y1)/2;g.vp={x0:px+(v.x0-px)*k,x1:px+(v.x1-px)*k,y0:py+(v.y0-py)*k,y1:py+(v.y1-py)*k};draw()};
-  $("gIn").onclick=()=>zoom(.7);$("gOut").onclick=()=>zoom(1/.7);$("gReset").onclick=()=>{g.vp=defaults();draw()};
+  const zoom=(k,cx,cy)=>{const v=g.vp;if(!v)return;const px=cx??(v.x0+v.x1)/2,py=cy??(v.y0+v.y1)/2;g.vp={x0:px+(v.x0-px)*k,x1:px+(v.x1-px)*k,y0:py+(v.y0-py)*k,y1:py+(v.y1-py)*k};draw();refreshKeys()};
+  $("gIn").onclick=()=>zoom(.7);$("gOut").onclick=()=>zoom(1/.7);$("gReset").onclick=()=>{g.vp=defaults();g.mark=null;draw();refreshKeys()};
   function draw(){
     if(!ready||!cv.isConnected)return;
-    const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+    const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;
     const x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);
     const cs=getComputedStyle(document.documentElement);const col=n=>cs.getPropertyValue(n).trim();
     const v=g.vp;const sx=X=>(X-v.x0)/(v.x1-v.x0)*W,sy=Y=>H-(Y-v.y0)/(v.y1-v.y0)*H;
@@ -1017,15 +1645,17 @@ function initGraph(h){
         if(pen&&lastY!=null&&Math.abs(py-lastY)>H*2){pen=false}
         if(!pen){x.moveTo(px,py);pen=true}else x.lineTo(px,Math.max(-H,Math.min(2*H,py)));lastY=py}
       x.stroke()});
+    for(const p of keys){x.fillStyle=p.type==="root"||p.type==="cross"?GCOL[p.fi%GCOL.length]:col("--panel");x.strokeStyle=GCOL[p.fi%GCOL.length];x.lineWidth=2;x.beginPath();x.arc(sx(p.x),sy(p.y),4,0,7);x.fill();x.stroke()}
     pts.forEach(p=>{x.fillStyle=col("--panel");x.strokeStyle=col("--fg");x.lineWidth=2;x.beginPath();x.arc(sx(p[0]),sy(p[1]),4.5,0,7);x.fill();x.stroke();x.fillStyle=col("--fg");x.textAlign="left";x.textBaseline="bottom";x.fillText(`(${fmt(p[0])}, ${fmt(p[1])})`,sx(p[0])+7,sy(p[1])-4)});
-    if(g.hover!=null&&compiled[0]){const X=g.hover;let Y;try{Y=compiled[0](X)}catch{}if(isFinite(Y)){x.fillStyle=GCOL[0];x.beginPath();x.arc(sx(X),sy(Y),4,0,7);x.fill();$("ginfo").textContent=`x = ${fmt(X)}, y = ${fmt(Y)}`}}
+    if(g.mark){const [mx,my]=g.mark;x.strokeStyle=col("--fg");x.lineWidth=2;x.beginPath();x.arc(sx(mx),sy(my),8,0,7);x.stroke();x.fillStyle=col("--fg");x.textAlign="left";x.textBaseline="bottom";x.font="600 12px -apple-system,system-ui,sans-serif";x.fillText(`(${gnum(mx)}, ${gnum(my)})`,Math.min(W-90,sx(mx)+11),Math.max(14,sy(my)-8))}
+    if(g.hover!=null&&compiled.some(Boolean)){const f=compiled.find(Boolean);const X=g.hover;let Y;try{Y=f(X)}catch{}if(isFinite(Y)){x.fillStyle=GCOL[compiled.indexOf(f)%GCOL.length];x.beginPath();x.arc(sx(X),sy(Y),4,0,7);x.fill();$("ginfo").textContent=`x = ${fmt(X)}, y = ${fmt(Y)}`}}
   }
   let drag=null;
-  cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,vp:{...g.vp}};cv.classList.add("drag")};
+  cv.onpointerdown=e=>{if(!g.vp)return;drag={x:e.clientX,y:e.clientY,vp:{...g.vp}};cv.classList.add("drag")};
   cv.onpointermove=e=>{const r=cv.getBoundingClientRect();if(!g.vp)return;
     if(drag&&e.buttons){const v=drag.vp;const ddx=(e.clientX-drag.x)/r.width*(v.x1-v.x0),ddy=(e.clientY-drag.y)/r.height*(v.y1-v.y0);g.vp={x0:v.x0-ddx,x1:v.x1-ddx,y0:v.y0+ddy,y1:v.y1+ddy};}
     g.hover=g.vp.x0+(g.vp.x1-g.vp.x0)*(e.clientX-r.left)/r.width;draw()};
-  const end=()=>{drag=null;cv.classList.remove("drag")};
+  const end=()=>{if(drag)refreshKeys();drag=null;cv.classList.remove("drag")};
   cv.onpointerup=end;cv.onpointerleave=()=>{end();g.hover=null;$("ginfo").textContent="";draw()};
   cv.onwheel=e=>{if(!g.vp)return;e.preventDefault();const r=cv.getBoundingClientRect();const v=g.vp;const cx=v.x0+(v.x1-v.x0)*(e.clientX-r.left)/r.width,cy=v.y1-(v.y1-v.y0)*(e.clientY-r.top)/r.height;zoom(e.deltaY>0?1.12:1/1.12,cx,cy)};
   new ResizeObserver(()=>draw()).observe(cv);
@@ -1085,40 +1715,217 @@ function wirePractice(V,h){
     saveHistory();rerender(h)});
 }
 
-/* ---------- follow-up chat ---------- */
-function chatHtml(h){
-  const busy=running.get(h.id+":c");
-  return `<div class="card" id="chat"><h3>Ask a follow-up</h3>${(h.chat||[]).map(m=>`<div class="msg ${m.role==="user"?"me":"ai"}">${m.role==="user"?`<div class="b uc">${esc(m.content)}</div>`:`<div class="b">${mdEl(m.content)}</div>`}</div>`).join("")}
-  ${busy?`<div class="msg ai"><div class="b" id="chatLive">${h.chatLive?mdEl(h.chatLive):`<div class="skel"><span class="spin"></span>${esc(T("Thinking…","思考中…"))}</div>`}</div></div>`:""}
-  ${h.chatErr?`<div class="err">${esc(h.chatErr)}</div>`:""}
-  ${!(h.chat||[]).length&&!busy?`<div class="sugg">${[T("Why does step 2 work?","第 2 步为什么成立？"),T("Explain it more simply","讲得更简单一点"),T("Is there a faster method?","有没有更快的方法？"),T("What mistake do students usually make here?","这里同学们常犯什么错？")].map(s=>`<button class="chip" data-sugg="${esc(s)}">${esc(s)}</button>`).join("")}</div>`:""}
-  <div class="ask"><textarea id="fq" rows="1" placeholder="Ask about any step… (↩ to send, ⇧↩ for a new line)" aria-label="Follow-up question"></textarea>${busy?`<button class="btn" id="fStop">Stop</button>`:`<button class="btn pri" id="fSend">Send</button>`}</div></div>`;
+/* ---------- Ask Claude: one assistant that acts on the open problem through page tools ----------
+   The chat for a solved problem is kept with that problem (h.chat). Each request can change the problem only
+   through apply_changes; everything one request changed is one undo step, listed under the reply by this code
+   (never taken from what Claude says it did). */
+const ask={open:false,imgs:[],global:[],busy:null,undo:new Map(),sel:-1,live:"",doing:""};
+const askProblem=()=>view.name==="problem"?cur():null;
+function askTurns(){const h=askProblem();return h?(h.chat=h.chat||[]):ask.global}
+function openAsk(prefill,send){ask.open=true;document.body.classList.add("askopen");$("ask").hidden=false;$("askBtn").classList.add("on");renderAsk();const t=$("aq");if(prefill!=null){t.value=prefill;askCmds()}t.focus();if(send)sendAsk()}
+function closeAsk(){ask.open=false;document.body.classList.remove("askopen");$("ask").hidden=true;$("askBtn").classList.remove("on")}
+function toggleAsk(){if(ask.open&&document.activeElement?.closest?.("#ask"))closeAsk();else openAsk()}
+function askSuggestions(){const h=askProblem();
+  if(h?.result)return [T("Explain step 2 like I'm 12","用 12 岁孩子能懂的话讲第 2 步"),T("Solve it a different way","换一种方法解"),T("Give me 5 similar problems, harder","出 5 道类似但更难的题"),T("Check my own work (attach a photo)","检查我自己的解答（附上照片）"),T("What mistake do students usually make here?","这里同学们常犯什么错？")];
+  return [T("Solve x² − 7x + 10 = 0","解 x² − 7x + 10 = 0"),T("Solve 2x + 3 = 11 and show every step","解 2x + 3 = 11，写出每一步"),T("What can you do here?","你在这里能做什么？")]}
+function renderAskImgs(){const el=$("aimgs");if(!el)return;el.hidden=!ask.imgs.length;el.innerHTML=ask.imgs.map((u,i)=>`<div class="thumb"><img src="${u}" alt="Problem photo ${i+1}"><button data-rm="${i}" title="Remove photo" aria-label="Remove photo">×</button></div>`).join("");
+  el.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ask.imgs.splice(+b.dataset.rm,1);renderAskImgs()})}
+function renderAsk(keepScroll){
+  const box=$("amsgs");if(!box||!ask.open)return;const turns=askTurns();const h=askProblem();const busyHere=ask.busy&&ask.busy.hid===(h?.id||null);
+  const atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<60;
+  $("actx").textContent=h?(h.title||T("This problem","这道题")):T("No problem open","没有打开的题目");
+  let s="";
+  if(!turns.length&&!busyHere)s+=`<div class="aempty"><p>${esc(h?.result?T("Ask anything about this problem, or tell Claude what to change: explain a step differently, solve it another way, add practice, plot something.","关于这道题想问什么都行，也可以让 Claude 动手改：换种方式讲某一步、换个方法解、加练习题、画个图。"):T("Ask Claude to solve a problem, or open one from History and ask about it.","让 Claude 解一道题，或者从历史记录里打开一道题再提问。"))}</p><div class="sugg">${askSuggestions().map(q=>`<button class="chip" data-sugg="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`;
+  s+=turns.map((m,i)=>m.role==="user"?`<div class="msg me"><div class="b uc">${esc(m.content)}${m.imgs?`<div class="mimg">${esc(T(`${m.imgs} photo attached`,`附了 ${m.imgs} 张照片`))}</div>`:""}</div></div>`
+    :`<div class="msg ai"><div class="b">${m.content?mdEl(m.content):""}${m.changes?.length?`<div class="chg${m.undone?" off":""}"><div class="chgt">${esc(m.undone?T("Changes undone","改动已撤销"):T("What changed","改了什么"))}</div><ul>${m.changes.map(c=>`<li class="uc">${esc(c)}</li>`).join("")}</ul>${!m.undone&&m.undoId&&ask.undo.has(m.undoId)?`<button class="btn" data-undo="${esc(m.undoId)}">Undo these changes</button>`:""}</div>`:""}${m.note?`<div class="anote">${esc(m.note)}</div>`:""}</div></div>`).join("");
+  if(busyHere)s+=`<div class="msg ai"><div class="b" id="askLive">${ask.live?mdEl(ask.live):""}<div class="skel"><span class="spin"></span><span id="askDoing">${esc(ask.doing||T("Thinking…","思考中…"))}</span></div></div></div>`;
+  if(ask.err&&ask.errFor===(h?.id||null))s+=`<div class="err">${esc(ask.err)}</div>`;
+  box.innerHTML=s;
+  box.querySelectorAll("[data-sugg]").forEach(b=>b.onclick=()=>{const t=$("aq");t.value=b.dataset.sugg;if(/attach|附上/.test(b.dataset.sugg)){t.value=T("Check my own work in this photo.","检查这张照片里我自己的解答。");t.focus();$("aAttach").click();return}sendAsk()});
+  box.querySelectorAll("[data-undo]").forEach(b=>b.onclick=()=>undoAsk(b.dataset.undo));
+  const busy=!!ask.busy;$("aSend").hidden=busy;$("aStop").hidden=!busy;
+  if(!keepScroll||atEnd)box.scrollTop=box.scrollHeight;
+  renderAskImgs();
 }
-function wireChat(V,h){
-  const fq=$("fq");if(!fq)return;
-  fq.value=h.chatDraft||"";
-  fq.oninput=()=>{h.chatDraft=fq.value;fq.style.height="auto";fq.style.height=Math.min(160,fq.scrollHeight)+"px"};
-  fq.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendFollow(h)}};
-  const s=$("fSend");if(s)s.onclick=()=>sendFollow(h);
-  const st=$("fStop");if(st)st.onclick=()=>{const r=running.get(h.id+":c");if(r&&Date.now()-r.t>500)r.ctl.abort()};
-  V.querySelectorAll("[data-sugg]").forEach(b=>b.onclick=()=>{fq.value=b.dataset.sugg;sendFollow(h)});
+/* built-in commands, searchable from the Ask box; whatever matches nothing goes to Claude */
+function CMDS(){const h=askProblem();const R=h?.result;return [
+  [T("New scan","新扫描"),"⌘1",()=>setInput("scan")],[T("Calculator","计算器"),"⌘2",()=>setInput("calc")],[T("Type a word problem","输入文字题"),"⌘3",()=>setInput("text")],
+  [T("History","历史记录"),"",()=>setHTab("history")],[T("Bookmarks","书签"),"",()=>setHTab("bookmarks")],[T("Mistake notebook","错题本"),"⌘B",()=>go({name:"notebook"})],
+  R&&[T("Show solving steps","显示解题步骤"),"",()=>showSteps(h,"p")],R&&[T("Show all steps","显示全部步骤"),"",()=>{const m=mvOf(h,"p");m.open=true;m.n=R.steps.length;saveHistory();rerender(h)}],
+  R&&[h.bookmark?T("Remove bookmark","取消书签"):T("Bookmark this problem","给这道题加书签"),"⌘D",()=>toggleBookmark(h)],R&&[T("Practice similar problems","练习类似的题"),"⌘J",()=>practice(h)],
+  R&&[T("Save to mistake notebook","存入错题本"),"⌘S",()=>saveMistakeDlg(h)],R&&[T("Edit the problem","编辑题目"),"⌘E",()=>editProblem(h)],R&&[T("Copy as Markdown","复制为 Markdown"),"",()=>copyText(problemMd(h))],
+  R&&[T("Re-solve carefully","仔细重解"),"",()=>resolveCarefully(h)],[T("Keyboard shortcuts","键盘快捷键"),"?",()=>helpDlg()],
+ ].filter(Boolean)}
+function askCmds(){const el=$("acmds"),q=$("aq").value.trim().toLowerCase();ask.sel=-1;ask.matches=[];
+  if(q.length<2||q.length>40||ask.busy){el.hidden=true;return}
+  ask.matches=CMDS().filter(c=>c[0].toLowerCase().includes(q)).slice(0,5);
+  if(!ask.matches.length){el.hidden=true;return}
+  el.hidden=false;el.innerHTML=ask.matches.map((c,i)=>`<button class="acmd" data-ci="${i}"><span class="uc">${esc(c[0])}</span><kbd>${esc(c[1])}</kbd></button>`).join("")+`<button class="acmd askit on" data-ci="-1"><span class="uc">${esc(T("Ask Claude to: ","让 Claude："))}${esc($("aq").value.trim())}</span><kbd>↩</kbd></button>`;
+  el.querySelectorAll("[data-ci]").forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const i=+b.dataset.ci;if(i<0)sendAsk();else runCmd(i)}})}
+function runCmd(i){const c=ask.matches?.[i];if(!c)return;$("aq").value="";$("acmds").hidden=true;c[2]()}
+function selCmd(d){const el=$("acmds");if(el.hidden)return false;const n=ask.matches.length;ask.sel=ask.sel+d;if(ask.sel>=n)ask.sel=-1;if(ask.sel<-1)ask.sel=n-1;
+  el.querySelectorAll(".acmd").forEach(b=>b.classList.toggle("on",+b.dataset.ci===ask.sel));return true}
+
+function askState(h,full){
+  if(!h)return null;const R=h.result;if(!R)return {problem:h.hproblem||h.text||"(in a photo)",solved:false,mode:h.mode};
+  const v=verdict(h);
+  const o={title:h.title,problem:R.problem,subject:h.subject,topic:h.topic,main_method:R.method,steps:R.steps.map((s,i)=>({n:i+1,title:s.title,work:s.work,why:s.why})),answer:R.answer,answer_values:R.values,
+    verification:v?.state==="ok"?"all checks agree":v?.state==="bad"?"CHECKS DISAGREE - the answer may be wrong":v?.state==="wait"?"still checking":"partly checked",
+    other_methods:(h.alts||[]).map((a,i)=>Object.assign({index:i+1,name:a.name,solved:a.state==="done"},a.state==="done"?{answer:a.answer,agrees_with_main:a.agree}:{} ,full&&a.state==="done"?{steps:a.steps.map((s,k)=>({n:k+1,title:s.title,work:s.work,why:s.why}))}:{})),
+    practice_count:(h.practice||[]).length,plotted_functions:[...(R.graph?.functions||[]),...(h.userFns||[])],bookmarked:!!h.bookmark,in_mistake_notebook:!!h.savedMistake};
+  if(full){o.practice=(h.practice||[]).map((p,i)=>({n:i+1,problem:p.problem,answer:p.answer,student_answer:p.mine||undefined,result:p.result}));o.independent_check=h.verify?.indep?.answer||undefined;o.self_check=R.self||undefined;o.computed_checks=(h.verify?.machine?.items||[]).map(c=>({expr:c.expr,value:c.value,expected:c.expect,ok:c.ok}))}
+  return o}
+const OPS_DOC=`apply_changes ops (each is an object with "op"):
+- {"op":"explain_step","step":N,"method":0,"text":"..."}: replace the explanation shown under step N (method 0 = main method, 1.. = other_methods index). Use for "explain step N simpler / in more detail / like I'm 12". text is Markdown+LaTeX.
+- {"op":"add_method","name":"Quadratic formula","steps":[{"title":"...","work":"...","why":"..."}],"answer":"...","answer_values":[numbers]}: add a full worked solution by another method as its own card. Use for "solve it with X instead / another way". The app compares its answer with the main one and warns the student if they differ.
+- {"op":"add_practice","problems":[{"problem":"...","answer":"...","answer_values":[numbers],"solution":"short worked solution"}]}: add practice problems (use for "N similar problems", "harder", "a quiz").
+- {"op":"plot","functions":["x^2-5*x+6"],"replace":false}: plot functions of x on the graph (math.js syntax, explicit * for multiplication).
+- {"op":"new_problem","problem":"full problem text, math in $...$"}: start a NEW problem; the app solves it with its full double-checked pipeline and shows it. Use when the student gives a different problem, or changes the numbers of this one.
+- {"op":"save_mistake","my_answer":"...","reason":"...","note":"..."}: save this problem to the student's mistake notebook (use after checking their work and finding an error, or when asked).
+- {"op":"set_bookmark","on":true}, {"op":"rename","title":"..."}, {"op":"show_steps","method":0,"upto":N}.
+- {"op":"remove","target":"practice"|"plots"|"method","index":N}: remove practice problem N, user-added plots, or other method N (omit index to remove all practice / all plots).`;
+function askPrompt(h,hasImgs,canTools){
+  const st=askState(h,false);
+  return `You are "Ask Claude", the assistant built into a step-by-step math solver app (camera math solver style, on the desktop). ${st?"The student has one problem open; its current state is the JSON below.":"No solved problem is open right now."}
+What the student sees for a problem: the problem, a main method card (answer + numbered steps, each with a title, the work and an explanation), optional cards for other solving methods, a graph, practice problems, a bookmark and a title.
+${canTools?`You have three tools. read_problem returns everything about the open problem (use it when you need practice problems, other methods' steps or check details). calculate evaluates arithmetic exactly: use it for every number you rely on instead of mental arithmetic. apply_changes is the ONLY way to change what the student sees.
+${OPS_DOC}
+Rules:
+- If the request is something an op can do, call apply_changes (one call, several ops if needed), then tell the student in one or two sentences what you did. Do not paste the whole content again in chat.
+- Never say you changed, added or saved anything unless apply_changes returned ok:true for it. If an op failed, say so plainly and say what you can do instead.
+- A wrong answer is the worst thing you can do here. Work carefully, verify every final answer (substitute it back or use calculate), and give answer_values whenever an answer is numeric.
+- If you find an error in the solution shown to the student, say so plainly.
+- If asked for something the app cannot do, say it cannot, and offer the closest thing it can.`:`You cannot change the page in this view; answer in chat only, and say so if the student asks you to change something.`}
+${hasImgs?"The student attached photo(s), most likely of their own handwritten work on this problem. Read them carefully, line by line. If asked to check their work: say which lines are right, point to the first line that is wrong and explain why, and give the corrected line.":""}
+Write math in LaTeX with $...$ or $$...$$. Keep answers short and clear. ${LANG()}
+${st?"Open problem (JSON):\n"+JSON.stringify(st).slice(0,60000):""}`}
+function applyOps(h,ops,ctx){
+  const res=[];const R=h?.result;
+  const need=()=>{if(!h||!R)throw new Error("No solved problem is open. Only new_problem works right now.")};
+  const snap=()=>{if(h&&!ctx.snap)ctx.snap=contentSnap(h)};
+  const str=(v,max=20000)=>String(v??"").slice(0,max);
+  const stepsIn=v=>_arr(v).filter(_obj).map(s=>({title:str(s.title,500),work:str(s.work),why:str(s.why)})).filter(s=>s.title||s.work);
+  for(const op of _arr(ops).slice(0,12)){
+    try{
+      if(!_obj(op))throw new Error("Each op must be an object.");
+      let summary="";
+      switch(op.op){
+        case "explain_step":{need();const k=+op.method>0?String(+op.method-1):"p";const steps=stepsOf(h,k);const i=(+op.step|0)-1;if(!steps[i])throw new Error(`There is no step ${op.step}; this method has ${steps.length} steps.`);const text=str(op.text).trim();if(!text)throw new Error("text is empty.");
+          snap();steps[i].why=text;const m=mvOf(h,k);m.open=true;m.n=Math.max(m.n||1,i+1);if(!m.why.includes(i))m.why.push(i);h.mvActive=k;ctx.scroll=`[data-step="${k}:${i}"]`;
+          if(stepsOf(h,k)[i].why!==text)throw new Error("The change did not apply.");summary=T(`Rewrote the explanation of step ${i+1}`,`重写了第 ${i+1} 步的讲解`);break}
+        case "add_method":{need();const name=str(op.name,80).trim()||T("Another method","另一种解法");const steps=stepsIn(op.steps);if(!steps.length)throw new Error("steps is empty.");const answer=str(op.answer).trim();if(!answer)throw new Error("answer is missing.");
+          snap();h.alts=h.alts||[];if(h.alts.length>=6)throw new Error("There are already 6 other methods; remove one first.");const a={name,state:"done",steps,answer,values:_arr(op.answer_values).map(Number).filter(isFinite),agree:null,added:true,note:""};h.alts.push(a);const k=String(h.alts.length-1);const m=mvOf(h,k);m.open=true;m.n=steps.length;h.mvActive=k;ctx.scroll=`[data-card="${k}"]`;
+          a.agree=numAgree(R.values,a.values);if(a.agree!==true)ctx.after.push(sig=>crossCheck(h,a,sig));
+          summary=T(`Added a solution by “${name}” (${steps.length} steps)`,`添加了“${name}”解法（${steps.length} 步）`);
+          res.push({op:op.op,ok:true,summary,answer_matches_main:a.agree===true?true:a.agree===false?"NO - your answer differs from the main solution; the app now warns the student. Work out which one is right and tell them.":"being compared"});ctx.changes.push(summary);continue}
+        case "add_practice":{need();const ps=_arr(op.problems).filter(p=>_obj(p)&&p.problem).slice(0,12).map(p=>({problem:str(p.problem),answer:str(p.answer),values:_arr(p.answer_values).map(Number).filter(isFinite),solution:str(p.solution)}));if(!ps.length)throw new Error("problems is empty.");
+          if(ps.some(p=>!p.answer))throw new Error("Every practice problem needs an answer.");
+          snap();const before=(h.practice||[]).length;h.practice=(h.practice||[]).concat(ps).slice(-40);if(h.practice.length<=before&&before<40)throw new Error("The change did not apply.");ctx.scroll="#practice";
+          summary=T(`Added ${ps.length} practice problem${ps.length===1?"":"s"}`,`添加了 ${ps.length} 道练习题`);break}
+        case "plot":{need();const m=window.math;const fs=_arr(op.functions).map(f=>str(f,200).trim().replace(/^(y|f\(x\))\s*=\s*/,"")).filter(Boolean).slice(0,5);if(!fs.length)throw new Error("functions is empty.");
+          if(m)for(const f of fs){try{const v=m.compile(normExpr(f)).evaluate({x:1.2345});if(v==null)throw 0}catch{throw new Error(`"${f}" is not a function of x the grapher can read. Use math.js syntax, e.g. 2*x^2-3.`)}}
+          snap();h.userFns=(op.replace?[]:(h.userFns||[])).concat(fs).slice(-6);h.showGraph=true;h._g=null;ctx.scroll="#gcard";summary=T(`Plotted ${fs.map(f=>"y = "+f).join(", ")}`,`画出了 ${fs.map(f=>"y = "+f).join("、")}`);break}
+        case "new_problem":{const text=str(op.problem,8000).trim();if(!text)throw new Error("problem is empty.");if(ctx.created.length>=3)throw new Error("At most 3 new problems per request.");
+          const n=newProblem({mode:"solve",text,src:"ask"});ctx.created.push(n.id);ctx.goto=n.id;summary=T(`Started a new problem: ${n.title}`,`开始解一道新题：${n.title}`);
+          res.push({op:op.op,ok:true,summary,note:"The app is now solving and checking it; the student will see the verified solution. Do not solve it yourself in chat."});ctx.changes.push(summary);continue}
+        case "save_mistake":{need();if(h.savedMistake&&S.notebook.some(m=>m.id===h.savedMistake))throw new Error("This problem is already in the mistake notebook.");snap();
+          const id=addMistake({subject:h.subject,topic:h.topic,problem:R.problem||h.text,image:h.images?.[0]||null,answer:R.answer,solution:solutionMdOf(h),myAnswer:str(op.my_answer,2000),note:str(op.note,2000),reasons:op.reason?[str(op.reason,80)]:[],source:h.id});h.savedMistake=id;ctx.mistakes.push(id);
+          if(!S.notebook.some(m=>m.id===id))throw new Error("The change did not apply.");summary=T("Saved this problem to the mistake notebook","把这道题存进了错题本");break}
+        case "set_bookmark":{need();snap();h.bookmark=op.on!==false;summary=h.bookmark?T("Bookmarked this problem","给这道题加了书签"):T("Removed the bookmark","取消了书签");break}
+        case "rename":{need();const t=str(op.title,80).trim();if(!t)throw new Error("title is empty.");snap();h.title=t;summary=T(`Renamed to “${t}”`,`改名为“${t}”`);break}
+        case "show_steps":{need();const k=+op.method>0?String(+op.method-1):"p";const steps=stepsOf(h,k);if(!steps.length)throw new Error("That method has no steps yet.");snap();const m=mvOf(h,k);m.open=true;m.n=Math.max(1,Math.min(steps.length,+op.upto|0||steps.length));h.mvActive=k;ctx.scroll=`[data-card="${k}"]`;summary=T(`Opened the steps (${m.n} of ${steps.length})`,`展开了步骤（${m.n}/${steps.length}）`);break}
+        case "remove":{need();snap();const i=op.index==null?null:(+op.index|0)-1;
+          if(op.target==="practice"){if(!(h.practice||[]).length)throw new Error("There are no practice problems.");if(i==null){summary=T(`Removed all ${h.practice.length} practice problems`,`移除了全部 ${h.practice.length} 道练习题`);h.practice=[]}else{if(!h.practice[i])throw new Error(`There is no practice problem ${op.index}.`);h.practice.splice(i,1);summary=T(`Removed practice problem ${i+1}`,`移除了第 ${i+1} 道练习题`)}}
+          else if(op.target==="plots"){if(!(h.userFns||[]).length)throw new Error("There are no added plots (the solution's own graph stays).");h.userFns=[];h._g=null;summary=T("Removed the added plots","移除了添加的函数图像")}
+          else if(op.target==="method"){if(i==null||!h.alts?.[i])throw new Error(`There is no other method ${op.index}.`);const nm=h.alts[i].name;running.get(h.id+":m"+i)?.ctl.abort();h.alts.splice(i,1);h.mv={p:h.mv?.p};summary=T(`Removed the “${nm}” method`,`移除了“${nm}”解法`)}
+          else throw new Error('target must be "practice", "plots" or "method".');break}
+        default:throw new Error(`Unknown op "${str(op.op,40)}". Known ops: explain_step, add_method, add_practice, plot, new_problem, save_mistake, set_bookmark, rename, show_steps, remove.`);
+      }
+      ctx.changes.push(summary);res.push({op:op.op,ok:true,summary});
+    }catch(e){res.push({op:_obj(op)?str(op.op,40):"?",ok:false,error:String(e?.message||e).slice(0,300)})}
+  }
+  if(h&&ctx.snap){h.updated=Date.now();saveHistory();if(view.name==="problem"&&view.id===h.id){rerender(h);if(ctx.scroll)requestAnimationFrame(()=>document.querySelector(ctx.scroll)?.scrollIntoView({block:"nearest",behavior:"smooth"}))}}
+  return res;
 }
-function solutionContext(h){const R=h.result;return `Problem:\n${R.problem}\n\nSolution shown to the student:\n${R.steps.map((s,i)=>`Step ${i+1}: ${s.title}\n${s.work}`).join("\n")}\nFinal answer: ${R.answer}`}
-async function sendFollow(h){
-  const fq=$("fq");const q=fq?.value.trim();if(!q){fq?.focus();return}
-  if(!sample){toast(T("Follow-ups need Claude.","追问需要 Claude。"));return}
-  if(running.get(h.id+":c"))return;
-  h.chat=h.chat||[];h.chat.push({role:"user",content:q});h.chatDraft="";h.chatErr=null;h.chatLive="";
-  const ctl=new AbortController();running.set(h.id+":c",{ctl,kind:"chat",t:Date.now()});rerender(h);
-  const rules=`You are a patient tutor answering a student's follow-up questions about a problem you solved for them. Be clear and concise, show math in LaTeX ($...$ / $$...$$), and if you notice the original solution has an error, say so plainly and correct it. ${LANG()}\n\n${solutionContext(h).slice(0,30000)}`;
-  const turns=[{role:"user",content:rules},...h.chat.slice(-12)];
+function askTools(h,ctx){
+  const say=t=>{ask.doing=t;const el=$("askDoing");if(el)el.textContent=t};
+  return [
+    {name:"read_problem",description:"Returns everything about the open problem as JSON: text, every solved method with its steps, answers, verification details, practice problems with the student's answers, plotted functions. Use it when the summary in the prompt is not enough.",
+      execute:()=>{say(T("Reading the problem…","正在读题…"));return askState(h,true)||{error:"No problem is open."}}},
+    {name:"calculate",description:"Evaluates one arithmetic expression exactly with a calculator (math.js syntax, numbers only), e.g. (7^2-4*1*10)^0.5, sin(30 deg), 5!/(2!*3!). Returns {value}. Use it for every computation you rely on.",
+      inputSchema:{type:"object",properties:{expr:{type:"string",description:"math.js expression with numbers only"}},required:["expr"]},
+      execute:async i=>{say(T("Calculating…","正在计算…"));const m=await ensureMath();if(!m)throw new Error("The calculator did not load.");return {value:evalNum(String(i?.expr||""))}}},
+    {name:"apply_changes",description:"Applies a batch of changes to what the student sees, as one undoable action. Returns one result per op: ok:true with a summary, or ok:false with the reason. This is the only way to change the page; the ops are listed in the instructions.",
+      inputSchema:{type:"object",properties:{ops:{type:"array",description:"Operations to apply, in order.",items:{type:"object",properties:{op:{type:"string",enum:["explain_step","add_method","add_practice","plot","new_problem","save_mistake","set_bookmark","rename","show_steps","remove"]},step:{type:"integer"},method:{type:"integer"},text:{type:"string"},name:{type:"string"},steps:{type:"array",items:{type:"object",properties:{title:{type:"string"},work:{type:"string"},why:{type:"string"}}}},answer:{type:"string"},answer_values:{type:"array",items:{type:"number"}},problems:{type:"array",items:{type:"object",properties:{problem:{type:"string"},answer:{type:"string"},answer_values:{type:"array",items:{type:"number"}},solution:{type:"string"}}}},functions:{type:"array",items:{type:"string"}},replace:{type:"boolean"},problem:{type:"string"},my_answer:{type:"string"},reason:{type:"string"},note:{type:"string"},on:{type:"boolean"},title:{type:"string"},upto:{type:"integer"},target:{type:"string"},index:{type:"integer"}},required:["op"]}}},required:["ops"]},
+      execute:async(i,c)=>{say(T("Making the changes…","正在修改…"));await ensureMath();if(c?.signal?.aborted)throw new Error("Stopped.");return applyOps(h,i?.ops,ctx)}},
+  ]}
+async function sendAsk(){
+  const t=$("aq");const q=t.value.trim();if(ask.busy)return;if(!q&&!ask.imgs.length){t.focus();return}
+  $("acmds").hidden=true;
+  const h=askProblem();const hid=h?.id||null;const turns=askTurns();
+  if(!sample){ask.err=capsReady?T("Ask Claude needs Claude: open this app in the Claude app.","“问 Claude”需要 Claude：请在 Claude 应用中打开本应用。"):T("Still connecting to Claude. Try again in a moment.","还在连接 Claude，稍后再试。");ask.errFor=hid;renderAsk();return}
+  const images=ask.imgs.slice();if(images.length&&!canImages){ask.err=T("Photos can't be sent to Claude here. Remove the photo and describe your work instead.","这里无法把照片发给 Claude。请移除照片，改用文字描述。");ask.errFor=hid;renderAsk();return}
+  const text=q||T("Check my own work in this photo.","检查这张照片里我自己的解答。");
+  turns.push({role:"user",content:text,imgs:images.length||undefined});t.value="";ask.imgs=[];ask.err=null;ask.live="";ask.doing="";
+  const ctl=new AbortController();ask.busy={ctl,hid,t:Date.now()};
+  const ctx={changes:[],snap:null,created:[],mistakes:[],after:[],scroll:null,goto:null};
+  renderAsk();
+  const hist=turns.slice(-11).filter(m=>m.content).map(m=>({role:m.role,content:m.content}));while(hist.length&&hist[0].role!=="user")hist.shift();
+  const merged=[];for(const m of hist){const p=merged[merged.length-1];if(p&&p.role===m.role)p.content+="\n\n"+m.content;else merged.push({...m})}
+  merged[0].content=askPrompt(h,images.length>0,canTools)+"\n\n---\nStudent: "+merged[0].content;
+  const opt={signal:ctl.signal,onText:({text})=>{ask.live=text;const el=$("askLive");if(el&&ask.busy?.ctl===ctl&&(askProblem()?.id||null)===hid){el.innerHTML=mdEl(text)+`<div class="skel"><span class="spin"></span><span id="askDoing">${esc(ask.doing||T("Working…","处理中…"))}</span></div>`;const b=$("amsgs");if(b.scrollHeight-b.scrollTop-b.clientHeight<120)b.scrollTop=b.scrollHeight}}};
+  if(canTools)opt.tools=askTools(h,ctx);else opt.cache=false;
+  if(images.length)opt.images=images.map(dataURLtoBlob);
+  const msg={role:"assistant",content:""};
   try{
-    const r=await sample(turns,{signal:ctl.signal,cache:false,onText:({text})=>{h.chatLive=text;const el=$("chatLive");if(el&&view.id===h.id)el.innerHTML=mdEl(text)}});
-    h.chat.push({role:"assistant",content:r.text});if(r.truncated)h.chatErr=T("Claude's answer was cut off. Ask for the rest, or ask a narrower question.","Claude 的回答被截断了。可以让它接着说，或者问得更具体一些。");
-  }catch(e){if(e?.text)h.chat.push({role:"assistant",content:e.text});if(e?.code!=="cancelled")h.chatErr=errText(e);if(!e?.text&&e?.code==="cancelled"){}}
-  running.delete(h.id+":c");h.chatLive="";h.updated=Date.now();saveHistory();rerender(h);
-  setTimeout(()=>$("fq")?.focus(),0);
+    const r=await sample(merged,opt);
+    msg.content=String(r?.text||"");if(r?.truncated)msg.note=T("Claude's answer was cut off. Ask for the rest, or ask for less at a time.","Claude 的回答被截断了。可以让它接着说，或者一次少问一点。");
+  }catch(e){
+    if(e?.text)msg.content=String(e.text);
+    if(e?.code==="cancelled")msg.note=T("Stopped.","已停止。");
+    else{ask.err=e?.code==="tools_unavailable"?T("Claude can't change the page in this view. It can still answer questions: try again.","在这里 Claude 没法改动页面，但仍可以回答问题：请再试一次。"):errText(e);ask.errFor=hid;if(e?.code==="tools_unavailable")canTools=false}
+  }
+  /* QA rg4: Claude said it changed something, but no tool call changed the page: say so */
+  if(!ctx.changes.length&&!ctx.created.length&&msg.content&&CLAIM_RE.test(msg.content))msg.note=(msg.note?msg.note+" ":"")+T("Nothing on this page was changed.","这一页没有任何改动。");
+  if(ctx.changes.length){msg.changes=ctx.changes.slice();msg.undoId=uid();ask.undo.set(msg.undoId,{hid,snap:ctx.snap,created:ctx.created,mistakes:ctx.mistakes});if(!msg.content)msg.content=T("Done.","完成了。")}
+  if(msg.content||msg.changes){turns.push(msg)}else if(!ask.err&&!msg.note){ask.err=T("Claude didn't answer. Try again.","Claude 没有回答，请重试。");ask.errFor=hid}
+  else if(msg.note&&!msg.content){turns.push({role:"assistant",content:"",note:msg.note})}
+  ask.busy=null;ask.live="";
+  if(h&&S.history.includes(h)){h.updated=Date.now();saveHistory()}
+  // cross-check any method Claude added against the main answer (one more verification), outside the chat call
+  const hh=h&&S.history.includes(h)?h:null;
+  if(hh&&ctx.after.length&&!ctl.signal.aborted){const c2=new AbortController();const key=hh.id+":x";running.set(key,{ctl:c2,kind:"cross"});rerender(hh);Promise.all(ctx.after.map(f=>f(c2.signal).catch(()=>{}))).then(()=>{running.delete(key);saveHistory();rerender(hh)})}
+  if(ctx.goto&&S.history.some(x=>x.id===ctx.goto)){const n=S.history.find(x=>x.id===ctx.goto);n.chat=[{role:"user",content:text},msg].filter(m=>m.content||m.changes);go({name:"problem",id:n.id});for(const id of ctx.created){const p=S.history.find(x=>x.id===id);if(p&&!p.result&&!running.get(id))solve(p)}}
+  else if(hh)rerender(hh);
+  renderAsk();setTimeout(()=>$("aq")?.focus(),0);
 }
+function undoAsk(id){
+  const u=ask.undo.get(id);if(!u)return;ask.undo.delete(id);
+  for(const mid of u.mistakes||[]){const i=S.notebook.findIndex(m=>m.id===mid);if(i>=0)S.notebook.splice(i,1)}if(u.mistakes?.length)saveNotebook();
+  for(const pid of u.created||[]){const i=S.history.findIndex(x=>x.id===pid);if(i>=0){[...running.keys()].filter(k=>k.split(":")[0]===pid).forEach(k=>running.get(k)?.ctl.abort());S.history.splice(i,1)}}
+  const h=S.history.find(x=>x.id===u.hid);
+  if(h&&u.snap){[...running.keys()].filter(k=>k.startsWith(h.id+":m")||k===h.id+":x").forEach(k=>{running.get(k)?.ctl.abort();running.delete(k)});contentRestore(h,u.snap)}
+  for(const x of S.history)for(const m of x.chat||[])if(m.undoId===id)m.undone=true;
+  for(const m of ask.global)if(m.undoId===id)m.undone=true;
+  saveHistory();
+  if(view.name==="problem"&&!cur())go({name:h?"problem":"compose",id:h?.id||null});else if(h&&(u.created||[]).length)go({name:"problem",id:h.id});else render();
+  renderAsk();toast(T("Changes undone","改动已撤销"));
+}
+$("askBtn").onclick=()=>{ask.open?closeAsk():openAsk()};$("aClose").onclick=closeAsk;
+$("aSend").onclick=sendAsk;$("aStop").onclick=()=>{const b=ask.busy;if(b&&Date.now()-b.t>400)b.ctl.abort()};
+$("aAttach").onclick=()=>$("askPick").click();
+$("askPick").onchange=async e=>{const list=[...e.target.files].filter(f=>/^image\//.test(f.type));e.target.value="";const urls=[];for(const f of list){try{urls.push(await fileToDataURL(f))}catch{toast(T("That image couldn't be opened.","这张图片打不开。"))}}
+  if(!urls.length)return;const cap=Math.max(1,Math.min(maxImages,4));ask.imgs=ask.imgs.concat(urls).slice(-cap);renderAskImgs();$("aq").focus()};
+$("aClear").onclick=()=>{const turns=askTurns();if(!turns.length||ask.busy)return;const h=askProblem();const old=turns.slice();turns.length=0;ask.err=null;if(h)saveHistory();renderAsk();toast(T("Conversation cleared","对话已清空"),()=>{turns.push(...old);if(h)saveHistory();renderAsk()})};
+$("aq").addEventListener("input",()=>{const t=$("aq");t.style.height="auto";t.style.height=Math.min(140,t.scrollHeight)+"px";askCmds()});
+$("aq").addEventListener("keydown",e=>{
+  if(e.isComposing||e.keyCode===229)return;
+  if(e.key==="ArrowDown"&&selCmd(1)){e.preventDefault();return}
+  if(e.key==="ArrowUp"&&selCmd(-1)){e.preventDefault();return}
+  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(!$("acmds").hidden&&ask.sel>=0)runCmd(ask.sel);else sendAsk()}
+});
+
+const CLAIM_RE=/\b(I('ve| have)?|I’ve)\s+(just\s+|now\s+|also\s+)?(added|removed|deleted|saved|plotted|graphed|bookmarked|renamed|rewr(o|i)te(n)?|changed|updated|created|started|made|put|marked|moved|replaced|fixed)\b|^\s*(done|added|saved|plotted|removed|updated)\b[.!,:]|已经?(添加|删除|保存|修改|画出|画好|移除|收录|加上|改好|存入|重写|更新)|我(已经|已)?(添加|删除|保存|修改|画|移除|加|重写|更新)了/i;
 
 /* ---------- hint-only mode ---------- */
 async function startHints(h){
@@ -1285,7 +2092,7 @@ function grade(m,ok){
 /* ---------- export / import ---------- */
 function fileName(t){return (String(t||"problem").replace(/[\\/:*?"<>|$\n]+/g," ").replace(/\s+/g," ").trim().slice(0,50)||"problem")}
 function problemMd(h){const R=h.result;if(!R)return h.text||"";const v=verdict(h);
-  return `# ${h.title}\n\n## ${T("Problem","题目")}\n\n${R.problem}\n\n## ${T("Answer","答案")}\n\n${R.answer}\n\n${v?`> ${v.label}\n\n`:""}## ${T("Steps","步骤")}\n\n${R.steps.map((s,i)=>`${i+1}. **${s.title}**\n\n${s.work}\n\n${s.why?`   *${T("Why","为什么")}:* ${s.why}\n`:""}`).join("\n")}\n${R.self?`\n## ${T("Check","核对")} (${R.self.method})\n\n${R.self.work}\n`:""}`}
+  return `# ${h.title}\n\n## ${T("Problem","题目")}\n\n${R.problem}\n\n## ${T("Answer","答案")}\n\n${R.answer}\n\n${v?`> ${v.label}\n\n`:""}## ${T("Steps","步骤")}\n\n${R.steps.map((s,i)=>`${i+1}. **${s.title}**\n\n${s.work}\n\n${s.why?`   *${T("Why","为什么")}:* ${s.why}\n`:""}`).join("\n")}\n${R.self?`\n## ${T("Check","核对")} (${R.self.method})\n\n${R.self.work}\n`:""}${(h.alts||[]).filter(a=>a.state==="done").map(a=>`\n## ${T("Another method","另一种解法")}: ${a.name}\n\n${a.steps.map((s,i)=>`${i+1}. **${s.title}**\n\n${s.work}\n`).join("\n")}\n${T("Answer","答案")}: ${a.answer}\n`).join("")}`}
 function notebookMd(list){
   return `# ${T("Mistake notebook","错题本")}\n\n${T("Exported","导出于")} ${new Date().toLocaleDateString(ZH?"zh-CN":undefined)} · ${list.length} ${T("problems","道题")}\n\n`+list.map((m,i)=>`## ${i+1}. ${m.topic||subjName(m.subject)}\n\n*${subjName(m.subject)} · ${new Date(m.created).toLocaleDateString(ZH?"zh-CN":undefined)}${m.reasons?.length?" · "+m.reasons.join(", "):""}${m.mastered?" · "+T("Mastered","已掌握"):""}*\n\n**${T("Problem","题目")}**\n\n${m.problem}\n\n${m.image?`![](${m.image})\n\n`:""}${m.myAnswer?`**${T("My answer","我的答案")}:** ${m.myAnswer}\n\n`:""}**${T("Correct answer","正确答案")}:** ${m.answer}\n\n${m.solution?`**${T("Solution","解答")}**\n\n${m.solution}\n\n`:""}${m.note?`> ${T("Note","提醒")}: ${m.note}\n\n`:""}---\n`).join("\n");
 }
@@ -1295,9 +2102,9 @@ async function saveFile(name,data,type){
   catch(e){if(e?.code==="declined")toast(T("Not saved.","未保存。"));else toast(T("Couldn't save the file. Try again.","文件没能保存，请重试。"));return false}
 }
 function exportMd(){const l=filtered();if(!l.length){toast(T("Nothing to export.","没有可导出的内容。"));return}saveFile(T("Mistake notebook","错题本")+".md",notebookMd(l),"text/markdown")}
-function exportJson(){saveFile("homework-helper-backup.json",JSON.stringify({app:"homework-helper",version:1,exported:Date.now(),notebook:S.notebook,history:S.history.map(h=>{const c={...h};delete c._g;return c})},null,1),"application/json")}
+function exportJson(){saveFile("photomath-ai-alt-backup.json",JSON.stringify({app:"homework-helper",version:2,exported:Date.now(),notebook:S.notebook,history:S.history.map(h=>{const c={...h};delete c._g;delete c._anim;return c})},null,1),"application/json")}
 $("jsonPick").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
-  let d;try{d=JSON.parse(await f.text());if(!_obj(d)||(!Array.isArray(d.notebook)&&!Array.isArray(d.history)))throw 0}catch{toast(T("That file isn't a Homework Helper backup.","这个文件不是作业助手的备份。"));return}
+  let d;try{d=JSON.parse(await f.text());if(!_obj(d)||(!Array.isArray(d.notebook)&&!Array.isArray(d.history)))throw 0}catch{toast(T("That file isn't a backup from this app.","这个文件不是本应用的备份。"));return}
   let n=0,k=0;const ids=new Set(S.notebook.map(m=>m.id));for(const raw of _arr(d.notebook)){const m=cleanMistake(raw);if(m&&!ids.has(m.id)){ids.add(m.id);S.notebook.push(m);n++}}
   const hid=new Set(S.history.map(h=>h.id));for(const raw of _arr(d.history)){const h=cleanProblem(raw,true);if(h&&!hid.has(h.id)){hid.add(h.id);S.history.push(h);k++}}
   S.notebook.sort((a,b)=>b.created-a.created);S.history.sort((a,b)=>(b.updated||b.created)-(a.updated||a.created));
@@ -1332,36 +2139,68 @@ async function copyText(t,quiet){try{await navigator.clipboard.writeText(t);if(!
 
 /* ---------- shortcuts ---------- */
 function helpDlg(){
-  const rows=[["New problem","⌘N"],["Solve / send","⌘↩"],["Solve mode","⌘1"],["Hint-only mode","⌘2"],["Math keyboard","⌘E"],["Save to mistake notebook","⌘S"],["Practice similar","⌘J"],["Another hint","⌘H"],["Mistake notebook","⌘B"],["Show or hide sidebar","⌘\\"],["Reveal answer in review","Space"],["Still wrong / Got it right","1 / 2"],["Paste a screenshot","⌘V"]];
+  const rows=[["Ask Claude","⌘K"],["New problem","⌘N"],["Scan / Calculator / Text","⌘1 / ⌘2 / ⌘3"],["Show solution","↩ or ⌘↩"],["New line in the calculator","⇧↩"],["Next step / previous step","→ / ←"],["Edit the problem","⌘E"],["Bookmark","⌘D"],["Save to mistake notebook","⌘S"],["Practice similar","⌘J"],["Another hint","⌘H"],["Mistake notebook","⌘B"],["Show or hide sidebar","⌘\\"],["Reveal answer in review","Space"],["Still wrong / Got it right","1 / 2"],["Paste a screenshot","⌘V"]];
   const d=dialog(`<h2>Keyboard shortcuts</h2><div class="kbdlist" style="margin-top:12px">${rows.map(([a,b])=>`<span>${esc(a)}</span><kbd>${esc(b)}</kbd>`).join("")}</div><div class="row"><button class="btn pri" id="hClose">Done</button></div>`);
   $("hClose").onclick=closeDlg;$("hClose").focus();
 }
 $("helpBtn").onclick=helpDlg;
 document.addEventListener("keydown",e=>{
   if(e.isComposing||e.keyCode===229)return; // keys pressed while an input method is composing belong to it
-  if(e.key==="Escape"){if(openMenu){closeMenu();e.preventDefault();return}if(openDlg){imgTarget=null;closeDlg();e.preventDefault();return}if(document.body.classList.contains("sideopen")){document.body.classList.remove("sideopen");$("sidescrim").hidden=true;return}
-    const r=view.id&&(running.get(view.id)||running.get(view.id+":h")||running.get(view.id+":c")||running.get(view.id+":p"));if(r){r.ctl.abort();e.preventDefault()}return}
+  const inAsk=!!document.activeElement?.closest?.("#ask");
+  if(e.key==="Escape"){if(openMenu){closeMenu();e.preventDefault();return}if(openDlg){imgTarget=null;closeDlg();e.preventDefault();return}
+    if(inAsk&&!$("acmds").hidden){$("acmds").hidden=true;e.preventDefault();return}
+    if(ask.busy&&(inAsk||!view.id)){if(Date.now()-ask.busy.t>400)ask.busy.ctl.abort();e.preventDefault();return}
+    if(inAsk){closeAsk();e.preventDefault();return}
+    if(document.body.classList.contains("sideopen")){document.body.classList.remove("sideopen");$("sidescrim").hidden=true;return}
+    const r=view.id&&(running.get(view.id)||running.get(view.id+":h")||running.get(view.id+":p")||[...running.entries()].find(([k])=>k.startsWith(view.id+":m"))?.[1]);if(r){r.ctl.abort();e.preventDefault();return}
+    if(ask.open&&innerWidth<=760){closeAsk();e.preventDefault()}return}
   if(openDlg)return;
   const mod=e.metaKey||e.ctrlKey;const k=e.key.toLowerCase();
-  const inField=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"");
+  const ae=document.activeElement;const inField=/^(INPUT|TEXTAREA|SELECT)$/.test(ae?.tagName||"")&&ae.id!=="meTa";
   if(mod&&!e.shiftKey&&!e.altKey){
-    if(k==="n"){e.preventDefault();go({name:"compose"});return}
+    if(k==="k"){e.preventDefault();toggleAsk();return}
+    if(k==="n"){e.preventDefault();go({name:"compose"});focusInput();return}
     if(k==="b"){e.preventDefault();go({name:"notebook"});return}
     if(k==="\\"){e.preventDefault();toggleSide();return}
-    if(k==="1"||k==="2"){e.preventDefault();if(view.name!=="compose")go({name:"compose"});setMode(k==="1"?"solve":"hint");return}
-    if(k==="e"&&view.name==="compose"){e.preventDefault();toggleKb();return}
+    if(k==="1"||k==="2"||k==="3"){e.preventDefault();setInput(INPUTS[+k-1]);return}
+    if(k==="e"){e.preventDefault();const h=cur();if(view.name==="problem"&&h&&h.mode!=="hint")editProblem(h);else if(view.name==="compose"&&S.settings.input==="text")toggleKb();else setInput("calc");return}
+    if(k==="d"&&view.name==="problem"){e.preventDefault();const h=cur();if(h)toggleBookmark(h);return}
     if(k==="s"){e.preventDefault();const h=cur();if(view.name==="problem"&&h?.result)saveMistakeDlg(h);return}
     if(k==="j"&&view.name==="problem"){e.preventDefault();const h=cur();if(h?.result)practice(h);return}
     if(k==="h"&&view.name==="problem"){const h=cur();if(h?.mode==="hint"){e.preventDefault();$("hMore")?.click()}return}
-    if(k==="enter"&&view.name==="compose"){e.preventDefault();submit();return}
+    if(k==="enter"&&view.name==="compose"&&!inAsk){e.preventDefault();submit("solve");return}
   }
-  if(!mod&&e.key==="?"&&!inField){e.preventDefault();helpDlg();return}
+  if(!mod&&e.key==="?"&&!inField&&ae?.id!=="meTa"){e.preventDefault();helpDlg();return}
+  if(view.name==="problem"&&!mod&&!e.altKey&&!inField&&ae?.id!=="meTa"&&!inAsk&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){const h=cur();if(h?.result&&stepMove(h,e.key==="ArrowRight"?1:-1))e.preventDefault()}
   if(view.name==="review"&&!mod&&!inField){
     if(e.key===" "&&$("rvShow")){e.preventDefault();$("rvShow").click()}
     else if(e.key==="1"&&$("rvWrong")){e.preventDefault();$("rvWrong").click()}
     else if(e.key==="2"&&$("rvRight")){e.preventDefault();$("rvRight").click()}
   }
 });
+/* ---------- Windows / Linux shortcut labels ----------
+   The UI is written with Mac glyphs (⌘K). Off a Mac, show what the keys really are (Ctrl+K), in every
+   label, tooltip, placeholder and the shortcut list, including UI added later. Runs after the
+   Chinese UI pass (its observer was registered first), so dictionary lookups still see the ⌘ text. */
+(()=>{
+  const plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";
+  if(/Mac|iPhone|iPad|iPod/i.test(plat))return;
+  const KEYW={"↩":"Enter","⌫":"Backspace","⇥":"Tab","⎋":"Esc"};
+  const conv=s=>{if(!/[⌘⌥⇧⌃]/.test(s))return null;
+    return s.replace(/((?:[⌘⌥⇧⌃])+)([↩⌫⇥⎋]|\\|[^\s()（）/，,、。:：])/g,(m,mods,key)=>{const order=[["⌃","Ctrl"],["⌘","Ctrl"],["⌥","Alt"],["⇧","Shift"]];const out=[];for(const [g,n] of order)if(mods.includes(g)&&!out.includes(n))out.push(n);return out.join("+")+"+"+(KEYW[key]||key.toUpperCase())})
+      .replace(/(^|[\s(（])↩(?=$|[\s)）])/g,"$1Enter")};
+  const SKIPSEL='script,style,textarea,input,code,pre,.katex,[data-mac],[contenteditable]:not([contenteditable="false"]),[data-no-i18n],#meTa';
+  const ATTRS=["title","placeholder","aria-label","data-tip"];
+  const skip=el=>{try{return !!(el&&el.closest&&el.closest(SKIPSEL))}catch{return false}};
+  const doText=n=>{const p=n.parentElement;if(!p||skip(p))return;const v=conv(n.nodeValue);if(v!=null&&v!==n.nodeValue)n.nodeValue=v};
+  const doAttrs=el=>{if(el.nodeType!==1)return;for(const a of ATTRS){const x=el.getAttribute(a);if(!x)continue;const v=conv(x);if(v!=null&&v!==x)el.setAttribute(a,v)}};
+  const walk=root=>{if(root.nodeType===3)return doText(root);if(root.nodeType!==1&&root.nodeType!==11)return;if(root.nodeType===1){doAttrs(root);if(skip(root))return}
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode(n){if(n.nodeType===1){doAttrs(n);return skip(n)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_SKIP}return NodeFilter.FILTER_ACCEPT}});let n;while((n=w.nextNode()))doText(n)};
+  walk(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(walk);else if(m.type==="characterData")doText(m.target);else if(m.type==="attributes")doAttrs(m.target)}})
+    .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+  window.__keyLabel=s=>conv(String(s))??s;
+})();
 
 /* ---------- another open copy changed the data: take its version, keep what this copy is still working on ---------- */
 addEventListener("storage",e=>{
@@ -1401,16 +2240,18 @@ function dockIcon(){
 (async()=>{
   applySide();
   if(!storageOK)toast(T("This device won't keep your problems after you close the app.","此设备关闭应用后不会保留你的题目。"));
-  render();
+  {const cs=LS.get("calc","");if(cs)ME.restore(_str(cs))}
+  render();if(view.name==="compose")focusInput();
   const use=window.claude?.use?n=>window.claude.use(n).catch(()=>null):async()=>null;
   [sample,downloads,desktop]=await Promise.all([use("sample"),use("downloads"),use("desktop")]);
-  if(sample?.limits){const lim=await sample.limits().catch(()=>null);canImages=!!lim?.images;maxImages=lim?.images?.maxCount||1}
-  if(view.name==="compose"){const nh=$("nohint");if(nh)nh.hidden=!!sample}
+  if(sample?.limits){const lim=await sample.limits().catch(()=>null);canImages=!!lim?.images;maxImages=lim?.images?.maxCount||1;canTools=!!lim?.tools}
+  capsReady=true;
+  if(view.name==="compose"&&!sample){const nh=$("nohint");if(nh){nh.hidden=false;nh.textContent=T("Solving needs Claude: open Photomath AI Alt in the Claude app. Your history and mistake notebook work without it.","解题需要 Claude：请在 Claude 应用中打开本应用。历史记录和错题本不需要 Claude 也能用。")}}
   ensureMath();
   if(desktop?.tray){
     document.body.classList.add("app");
     try{dockIconArt().then(u=>desktop.app.dock.setIcon(u))}catch{}
-    desktop.window?.setOptions?.({titleBarStyle:"hiddenInset",dragHeight:8,width:1180,height:820,minWidth:400,minHeight:480})?.catch?.(()=>{});
+    desktop.window?.setOptions?.({titleBarStyle:"hiddenInset",dragHeight:8,width:1240,height:840,minWidth:400,minHeight:480})?.catch?.(()=>{});
   }else if(desktop?.install){
     const st=await desktop.install.state().catch(()=>"unavailable");
     if(st==="available"){const b=document.createElement("button");b.className="btn";b.textContent="Install as app";b.onclick=()=>desktop.install.request().catch(()=>{});$("act").replaceChildren(b)}
