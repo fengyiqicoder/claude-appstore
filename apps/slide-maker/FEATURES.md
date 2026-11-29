@@ -12,14 +12,14 @@ Counts from the tables in section 3: **BUILT 85 · AI 12 · NO 20** (117 feature
 
 | Region | PowerPoint for the web | This app |
 |---|---|---|
-| Title bar | App launcher (9 dots), app icon, file name + cloud "saved" icon, centred **Search (Option+Q)** "search tools, help and more", Buy Microsoft 365, Settings, account | All presentations (9 dots), app icon, file name + saved icon (tooltip says Saved / Saving / Not saved), centred **Search (Option+Q)**: commands first, then "Ask Claude to: …"; Install (when available), **Settings** (theme, ribbon layout, shortcuts, help). No account, no store button. |
+| Title bar | App launcher (9 dots), app icon, file name + cloud "saved" icon, centred **Search (Option+Q)** "search tools, help and more", Buy Microsoft 365, Settings, account | All presentations (9 dots), app icon, file name + saved icon (tooltip says Saved / Saving / Not saved), centred **Search (Option+Q)**: commands first, then "Ask Claude to: …"; Install (when available), **Settings** (theme, ribbon layout, shortcuts, help), **account-style menu** as in Word AI Alt (your initial; your name on comments, All presentations, Options; no sign-in). No store button. App icon and accent are PowerPoint orange-red (#c43e1c), as Word AI Alt is blue and Excel AI Alt green. |
 | Tab row, left | File, Home, Insert, Draw, Design, Transitions, Animations, Slide Show, Review, View, Help | **same, same order**; plus PowerPoint's contextual tab (Shape Format / Picture Format / Table Design / Chart Design …) when an object is selected |
 | Tab row, right | Comments, Catch up, **Present ▾**, mode menu **Editing ▾** (Editing / Viewing), **Share ▾** | Comments, **Present ▾** (From Beginning, From Current Slide, Presenter View, Custom Slide Show), **Editing ▾** (Editing / Viewing; Viewing is read-only), **Share ▾** (says sharing needs an account; downloads .pptx / PDF / PNG / outline), **Ask Claude** (where Copilot sits). No Catch up. |
 | Ribbon | Classic ribbon (group names under groups) or single-line ribbon; chevron at the right end: Ribbon Display Options | Classic by default; **Single-line ribbon** from the chevron or Settings; **Show tabs only** (⌥⌘R, or double-click a tab) |
 | Home | Undo▾ · Clipboard▾, Format Painter · Delete · New Slide▾, Slide Layout, Hide Slide · font name, size, grow, shrink, B I U, Highlight▾, Font Color▾, More Font Options · Bullet Library▾, Text Alignment, More Paragraph Options · Shapes, Shape Fill▾, Shape Outline▾, Shape Styles, Arrange · Find▾ · Dictate▾ · Add-ins · Designer | Undo▾ · Paste▾ (Clipboard), Cut, Copy, Format Painter · Delete, New Slide▾, Slide Layout, Hide Slide · font name, size, grow, shrink, B I U S, Highlight▾, Font Color▾, More Font Options (strikethrough, super/subscript, clear, Change Case) · Bullet Library▾, Numbering Library▾, list level, Line Spacing▾, align L/C/R/J (single-line: Text Alignment▾), More Paragraph Options · Shapes▾, Shape Fill▾, Shape Outline▾, Shape Styles▾, Arrange▾ · Find▾ · Dictate▾ · Add-ins · **Designer** · **Ask Claude ▾** (Copilot's place) |
 | Insert | New Slide▾, Text Box, Table, Pictures, Clipchamp, Video, Audio, Shapes, Stock images, Icons, SmartArt, Chart, Link, New Comment, Footer, Symbol, Equation | same order without Clipchamp and stock images; plus Slide Number and WordArt next to Footer |
 | Draw | Undo, Select, Draw with Touch, Lasso Select, Eraser, Pen: Black, Pen: Red, Highlighter: Yellow, Ruler | same; click an armed pen again for thickness and colors; Eraser▾ has Erase All Ink |
-| Design | Themes gallery + More Themes, Variants + More Variants, Slide Layout, Slide Size, Background, Visualize Slide, Design Ideas | Themes▾, Variants▾, Colors & Fonts (opened files), Slide Layout▾, Slide Size▾, Background▾, Visualize Slide (Claude), Design Ideas, Design All Slides (Claude) |
+| Design | Themes gallery + More Themes, Variants + More Variants, Slide Layout, Slide Size, Background, Visualize Slide, Design Ideas | **Themes gallery** in the ribbon (every theme as an "Aa" tile with its colours) + More Themes (the picker with slide previews), **Variants**: four colour variants of the current theme + More Variants (colours, fonts, logo), Colors & Fonts (opened files), Slide Layout▾, Slide Size▾, Background▾, Visualize Slide (Claude), Design Ideas, Design All Slides (Claude) |
 | Transitions | Transition Preview, gallery, Effect Options, Duration, Apply to All | same, plus On Mouse Click / After |
 | Animations | Animation Preview, gallery, Effect Options, Start / Duration / Delay, Move Earlier, Move Later, Animation Pane | same, plus Add Animation |
 | Slide Show | From Beginning, From Current Slide, Presenter View, Custom Slide Show | same, plus Hide Slide and Rehearse with Coach (Claude) |
@@ -30,6 +30,8 @@ Counts from the tables in section 3: **BUILT 85 · AI 12 · NO 20** (117 feature
 | Below slide | Notes "Click to add notes" | same, resizable |
 | Right | Task panes (Comments, Animation, Designer, Copilot) | Comments / Animation pane, Ask Claude pane; Designer opens as a gallery |
 | Status bar | Slide n of N · language · … Give Feedback · Notes · Normal / Slide Sorter / Slide Show · zoom − slider + · % · Fit | Slide n of N · language (e.g. English (United States); opens Proofing) · Feedback · Notes · Normal / Slide Sorter / Slide Show · zoom − slider + · % · Fit |
+
+**Start (2026-11-29, checked against the owner's PowerPoint for the web):** like Word AI Alt and PowerPoint for the web after "Blank presentation", the app opens straight into the editor: the most recently edited deck, or a new blank title slide on first launch. The first launch also shows a **Bring your PowerPoint files** card above the slide (Open a .pptx…, Create with Claude, Skip for now; files can be dropped on it). The start page with Create with Claude, New and Recent is behind the 9-dot button, the account menu and File → New.
 
 ## 2. Shortcuts carried over
 
@@ -127,8 +129,8 @@ One deliberate difference: **⌘K** is PowerPoint's "Insert link". Here ⌘K ins
 ### Design
 | Feature | Use | Decision |
 |---|---|---|
-| Themes gallery | D | BUILT (12 built-in themes; an opened file keeps its own theme) |
-| Variants / colors / fonts | W | BUILT |
+| Themes gallery | D | BUILT (13 built-in themes as ribbon tiles, plus More Themes; an opened file keeps its own theme) |
+| Variants / colors / fonts | W | BUILT (four colour variants in the ribbon; More Variants edits colours, fonts and logo) |
 | Slide Layout | D | BUILT |
 | Slide Size (16:9, 4:3, custom, ensure fit) | W | BUILT |
 | Background (color, gradient, picture, apply to all, reset) | W | BUILT |
