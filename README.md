@@ -94,7 +94,6 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - **[Decision Log](https://claude.ai/artifact/5M1RiKjPRD5uDXp4pZYkFM)** - A B2B-style tool for recording decisions along with the context and reasoning behind them, so you can look back and see why a call was made. Styled after Notion. ([post](https://x.com/dasSagnik1999/status/2125832116273598861) by [@dasSagnik1999](https://x.com/dasSagnik1999))
 - **[Notion AI Alt](https://claude.ai/artifact/YEiRpvVF5CF2rVZrBeiWrq)** - Notion's layout, names and shortcuts: pages, the slash menu, databases with table, board, calendar and other views, search and templates, all stored on this computer with no account. Claude is built in the way Notion AI is: ask on an empty line, edit a selection, autofill a database, or press Cmd/Ctrl+J to chat about the current page. Bring your Notion export in as a zip. ([source](https://github.com/fengyiqicoder/notion-claude-app), made by this repo)
 - **Things AI Alt** - Today, Upcoming and projects. Planned, not available yet.
-- **Fantastical AI Alt** - A calendar that understands sentences. Planned, not available yet.
 - **Figma AI Alt** - Figma's layout, files on your computer. Planned, not available yet.
 
 ## Life

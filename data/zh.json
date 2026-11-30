@@ -304,12 +304,6 @@
    "replaces": "Things",
    "desc": "Things 的免费 AI 替代，跑在你自己的 Claude 套餐上。已列入计划，还不能用。"
   },
-  "alt-fantastical": {
-   "name": "Fantastical AI 替代",
-   "subtitle": "听得懂句子的日历",
-   "replaces": "Fantastical",
-   "desc": "Fantastical 的免费 AI 替代，跑在你自己的 Claude 套餐上。已列入计划，还不能用。"
-  },
   "alt-figma": {
    "name": "Figma AI 替代",
    "subtitle": "Figma 的界面，文件存在本机",

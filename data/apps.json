@@ -1012,24 +1012,6 @@
    "rank": 28
   },
   {
-   "id": "alt-fantastical",
-   "name": "Fantastical AI Alt",
-   "subtitle": "A calendar that understands sentences",
-   "category": "work",
-   "desc": "A free AI alternative to Fantastical that runs on your Claude plan. Planned; not available yet.",
-   "author": "",
-   "maker": "Claude AppStore",
-   "post": "https://github.com/fengyiqicoder/claude-appstore",
-   "artifact": "",
-   "lang": "",
-   "added": "2026-11-28",
-   "ai": true,
-   "replaces": "Fantastical",
-   "target": "Fantastical",
-   "soon": true,
-   "rank": 31
-  },
-  {
    "id": "alt-figma",
    "name": "Figma AI Alt",
    "subtitle": "Figma's layout, files on your computer",
