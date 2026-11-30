@@ -232,51 +232,6 @@
    "rank": 3
   },
   {
-   "id": "pdf-chat",
-   "name": "Acrobat AI Alt",
-   "subtitle": "Read, sign, edit and ask PDFs",
-   "category": "work",
-   "desc": "Open PDFs, Word, PowerPoint or text files and ask questions; every answer cites its pages and highlights the exact words. Highlight, comment, draw, fill forms and sign, reorder, rotate, merge and extract pages, then save a real PDF that opens in Acrobat and Preview. Summaries, outlines, table extraction to Excel, translation and read aloud are built in, and your files stay on your device.",
-   "author": "",
-   "maker": "Claude AppStore",
-   "post": "https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/pdf-chat",
-   "artifact": "https://claude.ai/artifact/WDynWFxX4ePs39Ys5kovKJ",
-   "lang": "",
-   "added": "2026-11-26",
-   "perms": [
-    "Claude",
-    "Read aloud"
-   ],
-   "ai": true,
-   "replaces": "Adobe Acrobat (AI Assistant, Fill & Sign), ChatPDF",
-   "batch": 1,
-   "target": "Acrobat",
-   "rank": 4
-  },
-  {
-   "id": "grammar-checker",
-   "name": "Grammarly AI Alt",
-   "subtitle": "Grammar, clarity and tone fixes",
-   "category": "work",
-   "desc": "Write or paste text and get live underlines for correctness, clarity, engagement and delivery, each with an explanation and one-click Accept. Rewrite any sentence shorter, clearer, more formal or friendlier, paraphrase it in 9 modes, and set goals, voice and a house style guide. Opens and saves .docx, .md and .txt, and floats on top of other apps with Option+Shift+G.",
-   "author": "",
-   "maker": "Claude AppStore",
-   "post": "https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/grammar-checker",
-   "artifact": "https://claude.ai/artifact/MnfxjBccYQ8PrxtUjnerDj",
-   "lang": "",
-   "added": "2026-11-26",
-   "perms": [
-    "Claude",
-    "Floating window",
-    "Shortcut"
-   ],
-   "ai": true,
-   "replaces": "Grammarly Premium, QuillBot, Wordtune",
-   "batch": 1,
-   "target": "Grammarly",
-   "rank": 7
-  },
-  {
    "id": "mind-map",
    "name": "Xmind AI Alt",
    "subtitle": "Opens and saves your .xmind files",
@@ -321,29 +276,6 @@
    "target": "TextSniper",
    "rank": 40,
    "offhome": true
-  },
-  {
-   "id": "translator",
-   "name": "DeepL AI Alt",
-   "subtitle": "Translate, polish and explain any text",
-   "category": "work",
-   "desc": "Paste text and Claude translates it between your two languages, polishes it so it sounds native in a natural, casual or formal tone, or explains the key words and grammar. It reads the result aloud. Installed, it floats on top and Option+Shift+T brings it up anywhere.",
-   "author": "",
-   "maker": "Claude AppStore",
-   "post": "https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/translator",
-   "artifact": "https://claude.ai/artifact/4YWGk1DexyfRdcmLWD7Wfa",
-   "lang": "",
-   "added": "2026-11-25",
-   "perms": [
-    "Claude",
-    "Voice",
-    "Floating window",
-    "Shortcut"
-   ],
-   "ai": true,
-   "target": "DeepL",
-   "replaces": "DeepL Pro",
-   "rank": 15
   },
   {
    "id": "speaking-coach",

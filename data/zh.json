@@ -74,18 +74,6 @@
    "replaces": "PowerPoint 里的 Copilot, Gamma, Beautiful.ai",
    "desc": "描述一场演讲、粘贴笔记，或者拖进 .pptx、.docx、PDF，Claude 用智能版式和主题写好幻灯片。然后像 PowerPoint 一样编辑：形状、图片、表格、图表、图示、动画、切换、视频、母版、分节和批注。带演讲者备注和画笔放映，导出可编辑的 PowerPoint、PDF 或讲义；你没动过的幻灯片原样导出。"
   },
-  "pdf-chat": {
-   "name": "Acrobat AI 替代",
-   "subtitle": "阅读、签名、编辑和提问 PDF",
-   "replaces": "Adobe Acrobat（AI 助手、填写和签名）, ChatPDF",
-   "desc": "打开 PDF、Word、PowerPoint 或文本文件直接提问，每个回答都标出页码并高亮原文。可以高亮、批注、画图、填表和签名，重新排序、旋转、合并和提取页面，保存出的真 PDF 能在 Acrobat 和预览里打开。内置摘要、大纲、表格导出到 Excel、翻译和朗读，文件只留在你的设备上。"
-  },
-  "grammar-checker": {
-   "name": "Grammarly AI 替代",
-   "subtitle": "改语法、改清晰度、改语气",
-   "replaces": "Grammarly Premium, QuillBot, Wordtune",
-   "desc": "写或粘贴文字，实时标出正确性、清晰度、吸引力和表达方面的问题，每条都有解释，一键接受。任何句子都能改得更短、更清楚、更正式或更亲切，有 9 种改写模式，还能设目标、语气和团队用语规范。能打开和保存 .docx、.md、.txt，按 Option+Shift+G 浮在其他 app 上面。"
-  },
   "mind-map": {
    "name": "Xmind AI 替代",
    "subtitle": "打开并存回你的 .xmind 文件",
@@ -97,12 +85,6 @@
    "subtitle": "从任意图片里复制文字",
    "replaces": "TextSniper, Prizmo",
    "desc": "粘贴截图、拖入照片或打开 PDF，得到可以编辑、复制、朗读或导出的文字。保留排版、生成 Markdown、把表格变成 Excel 或 CSV、翻译，还能把小票和名片拆成字段。二维码和条形码在本机识别。"
-  },
-  "translator": {
-   "name": "DeepL AI 替代",
-   "subtitle": "翻译、润色和讲解任何文字",
-   "desc": "粘贴文字，Claude 在你的两种语言之间翻译，按自然、口语或正式的语气润色到像母语一样，或者讲解关键词和语法。可以朗读结果。装好后它浮在最上层，在任何地方按 Option+Shift+T 唤出。",
-   "replaces": "DeepL Pro"
   },
   "speaking-coach": {
    "name": "ELSA Speak AI 替代",
