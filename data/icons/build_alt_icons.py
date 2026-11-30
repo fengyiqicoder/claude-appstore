@@ -75,7 +75,10 @@ def lucid(k): return S("M512 380v120M310 640v-70a70 70 0 0 1 70-70h264a70 70 0 0
 def wordwall(k): return S("M320 760l-60 130M704 760l60 130",k.fgA,60,'opacity=".9"')+f'<g transform="translate(40 -44)">{R(170,210,684,500,70,k.G)}</g>'+k.sh(R(140,230,744,540,84,k.F)+E(140,230,744,540,84)+"".join(R(206+c*216,296+r*216,180,180,40,k.A if (r+c)%2==0 else k.lt2) for r in range(2) for c in range(3)))
 def fitbod(k): return k.sh(R(280,472,464,80,24,k.lt2)+R(236,330,130,364,50,k.F)+R(658,330,130,364,50,k.F)+R(130,400,106,224,44,k.F)+R(788,400,106,224,44,k.F),'transform="rotate(-38 512 512)"')
 def mfp(k): return f'<circle cx="512" cy="512" r="240" fill="none" stroke="{k.glass}" stroke-opacity=".35" stroke-width="140"/>'+k.sh(S("M512 272a240 240 0 0 1 208 360",k.fgA,140)+S("M304 632a240 240 0 0 1 0-240",k.lt2,140))
-def notion(k): return k.sh(R(214,206,596,150,54,k.A)+R(214,438,430,150,54,k.A)+R(214,670,596,150,54,k.A))+R(700,438,110,150,54,"#C9C9C4")+"".join(C(290,281+i*232,34,"#fff") for i in range(3))
+def notion(k):
+    star=lambda cx,cy,r,f,e="": P(f"M{cx} {cy-r}Q{cx} {cy} {cx+r} {cy}Q{cx} {cy} {cx} {cy+r}Q{cx} {cy} {cx-r} {cy}Q{cx} {cy} {cx} {cy-r}z",f,e)
+    page=R(262,300,330,84,42,k.A)+R(262,452,84,84,24,k.A)+S("M284 496l20 20 36-44","#fff",16)+R(378,466,330,56,28,k.lt)+R(262,592,84,84,24,"none",'stroke="#B9B9B4" stroke-width="12"')+R(378,606,250,56,28,k.lt)+R(262,740,400,56,28,k.lt)
+    return tile(k,page)+k.s2(star(770,770,150,"#fff")+star(770,770,96,k.A))+k.s2(star(880,620,54,"#fff"))
 def evernote(k): return "".join(R(170,270+i*124,170,60,30,k.G) for i in range(5))+k.sh(R(260,180,560,664,84,k.F)+E(260,180,560,664,84)+"".join(C(340,300+i*124,30,k.A) for i in range(5))+R(430,300,300,64,32,k.A)+R(430,424,300,64,32,k.lt)+R(430,548,190,64,32,k.lt))
 def bear(k): return f'<g transform="rotate(9 512 512)">{R(240,220,540,560,70,k.G)}</g>'+k.sh(P("M286 206h452a66 66 0 0 1 66 66v300L580 818H286a66 66 0 0 1-66-66V272a66 66 0 0 1 66-66z",k.F)+P("M580 818V636a66 66 0 0 1 66-66h158z",k.lt)+S("M450 320l-50 290M610 320l-50 290M340 410h340M310 520h340",k.A,56),'transform="rotate(-4 512 512)"')
 def todoist(k): return tile(k,"".join((C(320,340+i*170,56,k.A) if i==0 else f'<circle cx="320" cy="{340+i*170}" r="45" fill="none" stroke="{k.lt}" stroke-width="24"/>')+R(420,308+i*170,[290,220,260][i],64,32,k.lt2 if i==0 else k.lt) for i in range(3))+S("M294 340l20 20 34-40",k.fgA,22),x=200,y=200,w=624,h=624,r=96)
@@ -97,7 +100,7 @@ SPEC=[("document-editor",word,"#57A6FF","#1B55C4"),("alt-pages",pages,"#FFC046",
 ("sticky-notes",stickies,"#FFE873","#F5AE00",dict(fgA="#FFFDF0",fgB="#FFF3C2",acA="#F5B400",acB="#E09400",dark="#8A5A00")),("video-studio",lumen,"#9A8AFF","#4630DC"),("design-studio",canva,"#16D4DC","#7C3BF4"),
 ("alt-figma",figma,"#FFFFFF","#E6E6E3",dict(dark="#8C8C86")),("job-search",teal,"#3AD3C0","#06806F"),("flashcards",anki,"#7ACBFF","#1E7EDC"),("alt-quizlet",quizlet,"#7A88FF","#2F3DE2"),
 ("homework-helper",photomath,"#FF6B70","#CC1A26"),("whiteboard",miro,"#FFE65C","#FFBE00",dict(fgA="#34343A",fgB="#141418",dark="#8A6400",glass="#3A3A3A")),("alt-lucidchart",lucid,"#FFA257","#EA540A"),("classroom",wordwall,"#5CADFF","#1759D4"),
-("fitness-coach",fitbod,"#FF6C88","#D61944"),("alt-myfitnesspal",mfp,"#4DA6FF","#0652DC"),("alt-notion",notion,"#FFFFFF","#E6E6E3",dict(acA="#4A4A4A",acB="#141414",dark="#8C8C86")),("alt-evernote",evernote,"#4AD768","#06942A"),
+("fitness-coach",fitbod,"#FF6C88","#D61944"),("alt-myfitnesspal",mfp,"#4DA6FF","#0652DC"),("alt-notion",notion,"#6A6A66","#161616",dict(acA="#4A4A4A",acB="#141414",fgB="#F1F1EE")),("alt-evernote",evernote,"#4AD768","#06942A"),
 ("alt-bear",bear,"#FF7A75","#C42A2A"),("alt-todoist",todoist,"#FF705E","#CE2B1B"),("alt-things",things,"#68B4FF","#1A64E4"),("alt-trello",trello,"#4AA8F0","#075CAA"),
 ("alt-fantastical",fantastical,"#FF7A7A","#D12436"),("alt-day-one",dayone,"#6AD8FF","#1894E4"),("alt-paste",paste,"#D08AFF","#7334DC"),("alt-raycast",raycast,"#FF7A7A","#861818"),
 ("alt-magnet",magnet,"#7A9AFF","#2944CC"),("alt-otter",otter,"#5C9AFF","#1052D2"),("alt-duolingo",duo,"#8BE62F","#3E9A00")]

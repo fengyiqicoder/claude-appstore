@@ -11,6 +11,31 @@ User value = (new experience − old experience) − switching cost.
 
 A person who has used the original for years should sit down and work without reading anything.
 
+## The split rule (owner, 2026-11-30, final wording; replaces every "20% / 80%" wording in this file and in BENCHMARK_GUIDE.md)
+
+**100% of the original's layout + a first-level entry to talk to Claude about the current file. Commonly used features run as code; uncommonly used features are executed by AI.**
+(方针：100% 布局 + AI 对话一级入口；常用功能代码执行，不常用功能 AI 执行。)
+
+Why: people anchor a product's value on the old screen. A missing button reads as "worth less than the original", whatever the AI can do.
+
+1. **Layout is 100%.** Every toolbar button, ribbon tab and command, panel section, menu and menu item, context-menu item and settings entry of the original exists here with the same name, place and order. Draw our own icons; never copy artwork.
+2. **Behind each control, one of four implementations** (record which in FEATURES.md):
+   - GUI (code): hand-built, behaves like the original. Required for the "many users + frequent" quadrant and for everything caught by the filter in item 3.
+   - AI: the control runs a prepared Claude request through the app's tools on the current selection/document. If the original opens a dialog with options, show a small dialog with the same options first, then run. Result is one undo step with the verified change summary. While running the control shows progress; if Claude is unavailable it says so, it never fails silently.
+   - LOCAL: the cloud feature's local equivalent in the same slot (Share -> export/copy, account -> local profile).
+   - NO: only for things that truly need a server or other people. The control is still shown, disabled, with a one-line reason on hover.
+3. **Deciding "commonly used" (owner, 2026-11-30): the quadrant method.** For every control estimate two things: how many users use it (many / few) and how often those users use it (frequent / occasional).
+   | | few users | many users |
+   |---|---|---|
+   | **frequent** | AI | **CODE** |
+   | **occasional** | AI | AI |
+   Only "many users + frequent" is commonly used and runs as code. The other three quadrants are executed by AI (the owner accepts the wait for power users and for occasional actions).
+   - Evidence for the two estimates, written in FEATURES.md per control: (a) shown in the original's default screen vs. needs switching/expanding; (b) marked paid/PRO by the original (=> few users); (c) on the path of a typical task (5-8 tasks walked from launch to saved result); (d) how many times it is used while making one document (adding a subtopic: dozens; changing the colour scheme: once).
+   - **Filter applied before the quadrant: what AI cannot do must be code regardless of quadrant.** Continuous manipulation (drag, resize, zoom, pan, typing, selection); choosing among things you must see (colour, font, shape, theme pickers: the picker is code, applying it broadly can be AI); producing exact files or output (open/save the native format, export, print); live modes (presentation playback, preview). Rule of thumb: if there is no decision for Claude to make and no document edit to perform, it is not an AI task.
+   - Features already hand-built stay hand-built even if they now fall in an AI quadrant.
+4. **A first-level chat entry (owner, 2026-11-30).** Every app has one always-visible, top-level button (in the main window's top bar, never inside a menu) that opens a conversation with Claude about the current file: read it, answer about it, and change it through the same tools. One click or Cmd/Ctrl+J; it opens as a panel beside the document and already knows the current file and selection. This is in addition to the AI entries placed where the original puts its own AI (Rule 4 of BENCHMARK_GUIDE), and it can do anything any control can do.
+5. FEATURES.md: one row per control of the original, grouped by where it lives, with the implementation (GUI / AI / LOCAL / NO) and, for AI rows, the tool operations used. A control of the original with no row is a defect.
+
 ## 1. Name and identity
 
 - `<title>` is exactly `<Target> AI Alt` (for example `Word AI Alt`). Chinese name in `data/i18n/<id>.json`: `<Target> AI 替代`.
@@ -84,3 +109,8 @@ Read `apps/TEST_STANDARD.md` (all of it, including 2.6 deep test) and `apps/TEST
 - Migration: formats in and out, what the round-trip or import test showed.
 - Tests run and results (P0/P1 found and fixed), and what you could not test.
 - Store entry: `subtitle` (≤ 6 words) and `desc` (2-3 sentences) in English and Chinese, `perms` list.
+
+## Lineup changes (owner)
+- 2026-11-30: **Sketch AI Alt is replaced by Figma AI Alt** (`apps/alt-sketch` -> to be rebuilt as a Figma alternative). It is a local version: Figma's layout, files stored on this computer, no accounts, no team/multiplayer features (those slots are shown disabled with a reason or mapped to local equivalents per Rule 5 of BENCHMARK_GUIDE.md). Work starts after the two benchmarks are approved.
+- 2026-11-30: **Day One AI Alt is dropped for now** (`apps/alt-dayone`). Do not work on it, test it or list it in the store until the owner says otherwise; keep the folder and sources as they are. The lineup is 22 apps.
+- 2026-11-30: **Lineup cut to 15 apps (owner).** Keep: Word, Excel, PowerPoint, Acrobat; Notion; Xmind; Things; Grammarly, QuillBot, DeepL; Canva, Figma (replaces Sketch), Miro; Speechify; Fantastical. Dropped for now (keep folders and sources untouched; no work, no tests, no store listing): Evernote, Bear, MindNode, Todoist, Lucidchart, Anki, Photomath, Day One.

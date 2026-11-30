@@ -46,6 +46,9 @@ After any change also re-run `python3 data/i18n/apply.py <id>` if the build does
 7. Claude failure modes: not_granted, rate_limited, offline, truncated, malformed JSON, Stop during a slow answer, double send, `claude.use` null.
 8. No leftover English in zh-CN, no Chinese in en-US (user content excepted).
 
+## Quadrant-one coverage (owner, 2026-11-30): mandatory
+Every control that FEATURES.md places in the "many users + frequent" quadrant must be tested individually for P0/P1, no sampling. For each such control, with real mouse and keyboard: (1) it does what the original does, from every entry it has (button, menu, context menu, shortcut on Mac ⌘ and Windows Ctrl); (2) on an empty document, a normal one and a large one; (3) with multiple selection where it applies; (4) undo and redo restore exactly; (5) the result survives save/reload and the file round trip; (6) Chinese IME does not break it; (7) en and zh, light and dark. Record the result per control in a table "Quadrant-one test matrix" (control / entries tested / cases / result / bug found) in the QA report and append it to FEATURES.md. A quadrant-one control without a row, or with an open P0/P1, blocks release.
+
 ## Severity and fixing
 - P0/P1 per TEST_STANDARD: fix them, in the sources, then re-run the checks that cover them. Do not ship a fix you have not re-tested.
 - P2/P3: list them; fix the cheap ones.
