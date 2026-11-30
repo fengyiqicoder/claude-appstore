@@ -45,7 +45,7 @@ Why: people anchor a product's value on the old screen. A missing button reads a
 
 ## 2. Research the original before touching code
 
-Workflow order (owner, 2026-11-30): (1) inventory every control of the original; (2) strike the networked ones (REMOVED rule above; checklist in ALT_REGRESSION.md "Networked-feature removal check"); (3) quadrant each remaining control: many+frequent = code, rest = AI, filter items = code; (4) build at 100% layout of what remains; (5) independent QA incl. the quadrant-one matrix and the removal check; (6) after-build steps (i18n, Dock icon, install dialog) and publish.
+Workflow order (owner, 2026-11-30): (1) inventory every control of the original; (2) strike the networked ones (REMOVED rule above; checklist in ALT_REGRESSION.md "Networked-feature removal check"); (3) quadrant each remaining control: many+frequent = code, rest = AI, filter items = code; (4) build at 100% layout of what remains; (5) independent QA incl. the quadrant-one matrix, the removal check and the file exchange test against the real original (ALT_REGRESSION.md); (6) after-build steps (i18n, Dock icon, install dialog) and publish.
 
 1. Mobbin local database first (paths in BUILD_GUIDE §2). If the product is there, read its `flows[]` names: that list is close to "what people do in this product". Look at 10-20 screens of the main working screen, creation flow, settings and empty states.
 2. If it is not in Mobbin, use the official help center / keyboard shortcut pages / feature pages (WebSearch standard mode, WebFetch). Do not download or install the original app. Do not log in anywhere.

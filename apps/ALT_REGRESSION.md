@@ -58,6 +58,15 @@ Per the REMOVED rule in ALT_GUIDE.md. Workflow for every app, builder first and 
 5. Controls that cannot work for a non-network reason (no microphone, cannot start at login, etc.) are listed separately for the owner to decide; QA does not decide.
 A networked control still visible, enabled or disabled, blocks release.
 
+## File exchange with the ORIGINAL product (owner, 2026-11-30): mandatory for every app that opens or saves the original's files
+Stubbed round trips inside our own app are not enough. The real original (its website for web-studied apps, its desktop app otherwise) is driven directly and both directions are tested with real files:
+1. **Ours -> original.** Save from our app a sample that uses every feature FEATURES.md claims to write (for a document: styles, lists, tables, images, comments if kept, headers/footers...; for a sheet: formulas, formats, charts, several sheets...; for a map: markers, labels, links, notes, shapes, boundaries, summaries, relationships, several sheets, attachments...). Open it in the original. It must open with no repair/compatibility/older-version warning, show every item correctly, and still be editable and savable there. Any warning the original shows is a bug to fix (at least P2; data loss or "file is corrupt" is P0).
+2. **Original -> ours.** Create or edit a file in the original using the same feature list plus things only the original writes, save or download it, open it in our app through the real open path (file picker and drag), and check every item. Edit in ours, save, and open the result in the original again (full circle); nothing the original wrote may be lost or corrupted beyond what FEATURES.md openly lists as not kept.
+3. Keep the genuine files made by the original as permanent fixtures for the automated suites (scratch and `research/` only; never in public repos, never the owner's own documents).
+4. How to drive the original: websites through `browser-use` in the owner's signed-in Chrome (own tabs only; one new test file named `alt-test-<app>`; never open, change or delete the owner's files; never change account settings; stop at any sign-in, payment or CAPTCHA); desktop apps through computer use by the main session (the builder/QA prepares the files and the checklist, the main session does the on-screen part). Uploading our test file to the original's own storage (e.g. OneDrive) is allowed for the test; report the file names left behind.
+5. Report a table: feature / ours->original result / original->ours result / full-circle result / warnings shown by the original. Append it to FEATURES.md as "File exchange with the original". A missing table, a warning from the original, or a lost item not listed as a known limit blocks release.
+One step is left to the owner: inside Claude Desktop, confirming Claude's own save dialog (it must be clicked by the person). QA covers everything up to that click.
+
 ## Severity and fixing
 - P0/P1 per TEST_STANDARD: fix them, in the sources, then re-run the checks that cover them. Do not ship a fix you have not re-tested.
 - P2/P3: list them; fix the cheap ones.
