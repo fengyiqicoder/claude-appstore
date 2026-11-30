@@ -49,6 +49,15 @@ After any change also re-run `python3 data/i18n/apply.py <id>` if the build does
 ## Quadrant-one coverage (owner, 2026-11-30): mandatory
 Every control that FEATURES.md places in the "many users + frequent" quadrant must be tested individually for P0/P1, no sampling. For each such control, with real mouse and keyboard: (1) it does what the original does, from every entry it has (button, menu, context menu, shortcut on Mac ⌘ and Windows Ctrl); (2) on an empty document, a normal one and a large one; (3) with multiple selection where it applies; (4) undo and redo restore exactly; (5) the result survives save/reload and the file round trip; (6) Chinese IME does not break it; (7) en and zh, light and dark. Record the result per control in a table "Quadrant-one test matrix" (control / entries tested / cases / result / bug found) in the QA report and append it to FEATURES.md. A quadrant-one control without a row, or with an open P0/P1, blocks release.
 
+## Networked-feature removal check (owner, 2026-11-30): mandatory
+Per the REMOVED rule in ALT_GUIDE.md. Workflow for every app, builder first and QA again independently:
+1. While writing FEATURES.md, tag every control of the original that needs the network, a server or other people (collaboration, invite/members, presence, comments and mentions of others, permissions, share links, publish to web / public pages, teamspaces and team libraries, cloud sync, accounts, subscriptions and upsells, usage statistics, integrations with online services).
+2. For each: if a real local equivalent exists, build it in the same slot (LOCAL); otherwise do not build the control at all (REMOVED). Never a disabled button, tooltip, placeholder or empty slot.
+3. FEATURES.md keeps a row per removed control (REMOVED + reason) so the inventory still covers 100% of the original.
+4. QA: an automated test asserts that none of the removed controls' names appear anywhere in the UI in en or zh (menus, context menus, settings, command palette, tooltips), and a manual pass checks there are no orphaned separators, empty sections or dead ends where they used to be.
+5. Controls that cannot work for a non-network reason (no microphone, cannot start at login, etc.) are listed separately for the owner to decide; QA does not decide.
+A networked control still visible, enabled or disabled, blocks release.
+
 ## Severity and fixing
 - P0/P1 per TEST_STANDARD: fix them, in the sources, then re-run the checks that cover them. Do not ship a fix you have not re-tested.
 - P2/P3: list them; fix the cheap ones.
