@@ -198,23 +198,11 @@
    "replaces": "Teal, Rezi, Kickresume, Final Round AI",
    "desc": "用 6 个能通过 ATS 筛选的模板写简历，所见即所得，导出 PDF 和 Word 直接投。粘贴职位描述，得到关键词匹配分、逐条由你确认的定制版简历和求职信。用看板跟踪每一份申请，再和会给每个回答打分的模拟面试官练一练。"
   },
-  "rewriter": {
-   "name": "QuillBot AI 替代",
-   "subtitle": "读起来像你自己写的",
-   "replaces": "QuillBot Premium, Wordtune",
-   "desc": "粘贴任意文字，用 11 种模式改写，从标准、自然到精简、学术，以及你自己的语气，改动的词都会标出来。点一个词换同义词，点一句话换说法；AI 痕迹检查能找出英文和中文里的套话、破折号、“不是 X 而是 Y”，一键改掉。带历史记录、版本对比和 Word 导出，样本和历史只存在你的电脑上。"
-  },
   "budget": {
    "name": "YNAB AI 替代",
    "subtitle": "给每一块钱安排用途",
    "replaces": "YNAB, Monarch, Copilot Money",
    "desc": "和 YNAB 一样的零基预算：把手上的钱分到各个分类，按月结转，设目标，超支马上看得到。导入银行的 CSV、OFX、QFX、QIF，或 YNAB、Mint、Monarch、Copilot 的导出文件，也能读支付宝和微信账单；Claude 帮你给交易分类，回答花钱的问题。不用登录银行，不用订阅，数据只在你的电脑上。"
-  },
-  "read-aloud": {
-   "name": "Speechify AI 替代",
-   "subtitle": "什么都能听",
-   "replaces": "Speechify Premium, NaturalReader",
-   "desc": "把 PDF、EPUB、Word 和文章变成有声书，逐词高亮，下次从上次的地方接着听。按句、按段跳读，换声音和语速，设睡眠定时，加书签。Claude 能总结章节、解释难懂的段落、清理乱糟糟的 PDF 文字。"
   },
   "whiteboard": {
    "name": "Miro AI 替代",

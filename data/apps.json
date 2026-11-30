@@ -665,28 +665,6 @@
    "offhome": true
   },
   {
-   "id": "rewriter",
-   "name": "QuillBot AI Alt",
-   "subtitle": "Sounds like you wrote it",
-   "category": "work",
-   "desc": "Paste any text and rewrite it in 11 modes, from Standard and Natural to Shorten, Academic and your own voice, with every changed word highlighted. Click a word for synonyms or a sentence to rephrase it, and let the AI tells check find stock phrases, em dashes and \"it's not X, it's Y\" in English or Chinese, then fix them in one click. History, version compare and Word export are included, and your samples and history stay on your computer.",
-   "author": "",
-   "maker": "Claude AppStore",
-   "post": "https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/rewriter",
-   "artifact": "https://claude.ai/artifact/SsYNsraS3d5ikeHpeH7UTb",
-   "lang": "",
-   "added": "2026-11-27",
-   "perms": [
-    "Claude",
-    "Shortcut"
-   ],
-   "ai": true,
-   "replaces": "QuillBot Premium, Wordtune",
-   "batch": 3,
-   "target": "QuillBot",
-   "rank": 24
-  },
-  {
    "id": "budget",
    "name": "YNAB AI Alt",
    "subtitle": "Give every dollar a job",
@@ -707,28 +685,6 @@
    "target": "YNAB",
    "rank": 33,
    "offhome": true
-  },
-  {
-   "id": "read-aloud",
-   "name": "Speechify AI Alt",
-   "subtitle": "Listen to anything you read",
-   "category": "learn",
-   "desc": "Turn PDFs, EPUBs, Word files and articles into audio with word-by-word highlighting, and pick up where you left off. Skip by sentence or paragraph, change voice and speed, set a sleep timer, and bookmark passages. Claude summarizes chapters, explains hard passages and cleans up messy PDF text.",
-   "author": "",
-   "maker": "Claude AppStore",
-   "post": "https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/read-aloud",
-   "artifact": "https://claude.ai/artifact/F8GPZhXf3uCMYsRKyz94xq",
-   "lang": "",
-   "added": "2026-11-27",
-   "perms": [
-    "Read aloud",
-    "Claude"
-   ],
-   "ai": true,
-   "replaces": "Speechify Premium, NaturalReader",
-   "batch": 3,
-   "target": "Speechify",
-   "rank": 23
   },
   {
    "id": "whiteboard",
