@@ -963,6 +963,102 @@
    "target": "Figma",
    "soon": true,
    "rank": 12.5
+  },
+  {
+   "id": "menhera-girlfriend-test",
+   "name": "멘헤라 여친 달래기",
+   "subtitle": "Calm down a clingy girlfriend",
+   "category": "play",
+   "desc": "A Korean chat-style test where you try to soothe an upset, clingy girlfriend. Each reply moves her mood, and you end with a pass or fail result you can share.",
+   "author": "knotty0_0",
+   "post": "https://x.com/knotty0_0/status/2127343684270293150",
+   "artifact": "https://claude.ai/artifact/FyusreJVZrvuiJvfhFLrPz",
+   "lang": "Korean",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "nova-portfolio",
+   "name": "NOVA",
+   "subtitle": "Your stock portfolio, explained",
+   "category": "work",
+   "desc": "An interactive stock portfolio dashboard with an AI companion that explains what is going on in your holdings. Built as day 6 of a 100-day challenge.",
+   "author": "dasSagnik1999",
+   "post": "https://x.com/dasSagnik1999/status/2126921063020081647",
+   "artifact": "https://claude.ai/artifact/CgvRsFLDahnLBdgHqQB1pM",
+   "lang": "",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "little-companion-404",
+   "name": "404 · The Little Companion",
+   "subtitle": "A 404 page that plays",
+   "category": "play",
+   "desc": "A 404 page that keeps you company: a small pencil-drawn character comes alive and asks if you want to play.",
+   "author": "dasSagnik1999",
+   "post": "https://x.com/dasSagnik1999/status/2127281316681109660",
+   "artifact": "https://claude.ai/artifact/1qsoNENR3RCYznz3JJcY75",
+   "lang": "",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "corpus",
+   "name": "Corpus",
+   "subtitle": "Health tracking, anatomy-book style",
+   "category": "life",
+   "desc": "A health tracking app that borrows Co–Star's design system and pairs it with medical-illustration artwork.",
+   "author": "TweetsbyIsha",
+   "post": "https://x.com/TweetsbyIsha/status/2127311195279356155",
+   "artifact": "https://claude.ai/artifact/GczzxMB5RfnbjxXdTLEHYd",
+   "lang": "",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "arz-kia-hai",
+   "name": "Arz Kia Hai",
+   "subtitle": "Quotes picked by your mood",
+   "category": "life",
+   "desc": "Pick your mood and get a quote to match, in a retro 8-bit interface.",
+   "author": "priyadesignss",
+   "post": "https://x.com/priyadesignss/status/2126916586678390870",
+   "artifact": "https://claude.ai/artifact/NbqFPSDAQ7786zyK7XKiB4",
+   "lang": "",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "wall-ping-pong-synth",
+   "name": "WALL PING-PONG SYNTH",
+   "subtitle": "Rhythm practice against a wall",
+   "category": "play",
+   "desc": "A rhythm practice game played like hitting a ball against a wall. Practice left hand only, right hand only or both, set a custom BPM, and adjust the timing offset.",
+   "author": "kureakurea01",
+   "post": "https://x.com/kureakurea01/status/2127401050873483418",
+   "artifact": "https://claude.ai/artifact/TZk2iQfmqxphZqRLcB27bo",
+   "lang": "Japanese",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "garbage-day",
+   "name": "ゴミの日だけはわかる",
+   "subtitle": "Life speeds up, trash day stays",
+   "category": "play",
+   "desc": "A short game about how time feels faster with age: a year takes about 13 seconds in your twenties and 1.5 seconds after seventy, while you try to keep up with a garbage collection day that keeps changing. Ends with a title you can copy to share.",
+   "author": "kureakurea01",
+   "post": "https://x.com/kureakurea01/status/2127383311974912468",
+   "artifact": "https://claude.ai/artifact/DMBjMF5AbUmSANusqkVBVf",
+   "lang": "Japanese",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "division-and-ratio",
+   "name": "割り算と比の見方",
+   "subtitle": "Division and ratios, animated",
+   "category": "learn",
+   "desc": "An animated walkthrough of how division and ratios work, made because division is hard to learn from static explanations.",
+   "author": "habakari101",
+   "post": "https://x.com/habakari101/status/2126949393911988583",
+   "artifact": "https://claude.ai/artifact/SvLS3V3rH3vTvL9vDzVywL",
+   "lang": "Japanese",
+   "added": "2026-12-01"
   }
  ],
  "official": [
@@ -1022,6 +1118,11 @@
    "title": "Make an artifact look like a real desktop app",
    "url": "https://x.com/samvllaco/status/2126402026703864185",
    "note": "A paste-in restyle prompt to run before you Install as app: drop the centered card and fill the window, add a 48px top bar, use one accent color, a tight 4/8/12/16/24/32 spacing scale, and no gradients or emoji."
+  },
+  {
+   "title": "A menu bar radar for sponsored-post requests (French)",
+   "url": "https://x.com/maximilien912/status/2127049217151775106",
+   "note": "A copy-paste prompt for site publishers: an installed app that reads the last 30 days of Gmail through the connector, lists sponsored-article and link requests by deadline with amounts, shows the unanswered count in the menu bar, and drafts replies without sending. Comes with four checks to run before trusting it."
   }
  ],
  "guides": [

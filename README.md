@@ -47,6 +47,10 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - **[LVTI Liverpool Quiz](https://claude.ai/artifact/XsJiW9GJ7jURD8d4dK8BRY)** - A 30-question personality quiz that matches you to the Liverpool FC player you most resemble, and even tells you which player you'd clash with. A football-fan spin on the MBTI format. Japanese. ([post](https://x.com/MitsuLIV/status/2126463657739714602) by [@MitsuLIV](https://x.com/MitsuLIV))
 - **[Guess the Red](https://claude.ai/artifact/8wy1Z6t8b1ydgrobeaFP6h)** - A guessing game where you work out which Liverpool player is being described. The author kept adding fixes and replay features to make it last longer. Japanese. ([post](https://x.com/MitsuLIV/status/2125770947647214014) by [@MitsuLIV](https://x.com/MitsuLIV))
 - **[Which AI Tool](https://claude.ai/artifact/3LB4QUL4iN9hAwhwR8ypDi)** - A 10-question, two-minute quiz that sorts you into an AI-tool type and names the assistant that fits you. Made by the author as a quick, shareable diagnostic. Japanese. ([post](https://x.com/EveSte3/status/2126515185581982012) by [@EveSte3](https://x.com/EveSte3))
+- **[멘헤라 여친 달래기](https://claude.ai/artifact/FyusreJVZrvuiJvfhFLrPz)** - A Korean chat-style test where you try to soothe an upset, clingy girlfriend. Each reply moves her mood, and you end with a pass or fail result you can share. Korean. ([post](https://x.com/knotty0_0/status/2127343684270293150) by [@knotty0_0](https://x.com/knotty0_0))
+- **[404 · The Little Companion](https://claude.ai/artifact/1qsoNENR3RCYznz3JJcY75)** - A 404 page that keeps you company: a small pencil-drawn character comes alive and asks if you want to play. ([post](https://x.com/dasSagnik1999/status/2127281316681109660) by [@dasSagnik1999](https://x.com/dasSagnik1999))
+- **[WALL PING-PONG SYNTH](https://claude.ai/artifact/TZk2iQfmqxphZqRLcB27bo)** - A rhythm practice game played like hitting a ball against a wall. Practice left hand only, right hand only or both, set a custom BPM, and adjust the timing offset. Japanese. ([post](https://x.com/kureakurea01/status/2127401050873483418) by [@kureakurea01](https://x.com/kureakurea01))
+- **[ゴミの日だけはわかる](https://claude.ai/artifact/DMBjMF5AbUmSANusqkVBVf)** - A short game about how time feels faster with age: a year takes about 13 seconds in your twenties and 1.5 seconds after seventy, while you try to keep up with a garbage collection day that keeps changing. Ends with a title you can copy to share. Japanese. ([post](https://x.com/kureakurea01/status/2127383311974912468) by [@kureakurea01](https://x.com/kureakurea01))
 
 ## Learn
 
@@ -65,6 +69,7 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - **[Japanese Conjugation Visualizer](https://claude.ai/artifact/Er5YULJUXg58L2NsEVUMcv)** - An interactive view of how Japanese verb conjugation works: the six bases arranged on a hexagon, showing how the vowel shifts with each following form. It does the morphological analysis with AI, with a heavier offline dictionary mode as a fallback. Japanese. ([post](https://x.com/habakari101/status/2125800079684710671) by [@habakari101](https://x.com/habakari101))
 - **[Calculus in Motion](https://claude.ai/artifact/VUKuE6q36fkrvRkJFZXGCS)** - A 3D visualization of why differentiation and integration are inverse operations. Instead of just reading the formulas, you move the graph through space to feel the relationship, and can step through it slowly yourself. Japanese. ([post](https://x.com/habakari101/status/2126506079295283305) by [@habakari101](https://x.com/habakari101))
 - **[Adding Past Ten](https://claude.ai/artifact/MwJeCrhkWxv8p1eyWnN1Tq)** - A small practice tool a parent made for a child learning to add when the sum crosses ten. Simple and focused, meant to be handed to a kid working on the same thing. ([post](https://x.com/sikakkar/status/2126511508972855767) by [@sikakkar](https://x.com/sikakkar))
+- **[割り算と比の見方](https://claude.ai/artifact/SvLS3V3rH3vTvL9vDzVywL)** - An animated walkthrough of how division and ratios work, made because division is hard to learn from static explanations. Japanese. ([post](https://x.com/habakari101/status/2126949393911988583) by [@habakari101](https://x.com/habakari101))
 
 ## Work
 
@@ -92,6 +97,7 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - **[Notion AI Alt](https://claude.ai/artifact/YEiRpvVF5CF2rVZrBeiWrq)** - Notion's layout, names and shortcuts: pages, the slash menu, databases with table, board, calendar and other views, search and templates, all stored on this computer with no account. Claude is built in the way Notion AI is: ask on an empty line, edit a selection, autofill a database, or press Cmd/Ctrl+J to chat about the current page. Bring your Notion export in as a zip. ([source](https://github.com/fengyiqicoder/notion-claude-app), made by this repo)
 - **Things AI Alt** - Today, Upcoming and projects. Planned, not available yet.
 - **Figma AI Alt** - Figma's layout, files on your computer. Planned, not available yet.
+- **[NOVA](https://claude.ai/artifact/CgvRsFLDahnLBdgHqQB1pM)** - An interactive stock portfolio dashboard with an AI companion that explains what is going on in your holdings. Built as day 6 of a 100-day challenge. ([post](https://x.com/dasSagnik1999/status/2126921063020081647) by [@dasSagnik1999](https://x.com/dasSagnik1999))
 
 ## Life
 
@@ -101,6 +107,8 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - **[Fitbod AI Alt](https://claude.ai/artifact/JsK1uH4k8jyLx88CpNzbXr)** - Tell Claude your goal, days and equipment and get a calendar of workouts that adds weight when you earn it. Log sets fast from the keyboard with previous-set ghosts, RPE, rest timer and PRs, and track food with macro targets and photo estimates. Imports your Strong, Hevy and MyFitnessPal history. ([source](https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/fitness-coach), made by this repo)
 - **[Family Recipes](https://claude.ai/artifact/HJkFiAQzBBmLcoEj9tW6cu)** - Snap a picture of a handwritten recipe card and Claude turns it into a clean, consistent recipe you can keep. Made to save a family's recipes. ([post](https://x.com/dfeinition/status/2125992849468445090) by [@dfeinition](https://x.com/dfeinition))
 - **[Afterimage](https://claude.ai/artifact/EKppZTWnLd3jLm4izWRNQ9)** - A dream journal with a light, animated feel for writing down and revisiting your dreams. The author kept refining its motion and interactions to make it nicer to use. ([post](https://x.com/designirdeep/status/2126237747388256664) by [@designirdeep](https://x.com/designirdeep))
+- **[Corpus](https://claude.ai/artifact/GczzxMB5RfnbjxXdTLEHYd)** - A health tracking app that borrows Co–Star's design system and pairs it with medical-illustration artwork. ([post](https://x.com/TweetsbyIsha/status/2127311195279356155) by [@TweetsbyIsha](https://x.com/TweetsbyIsha))
+- **[Arz Kia Hai](https://claude.ai/artifact/NbqFPSDAQ7786zyK7XKiB4)** - Pick your mood and get a quote to match, in a retro 8-bit interface. ([post](https://x.com/priyadesignss/status/2126916586678390870) by [@priyadesignss](https://x.com/priyadesignss))
 
 ## Prompts and ideas
 
@@ -110,6 +118,7 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - [Personal app builder prompt](https://x.com/minchoi/status/2125564860255658247) - Four phases: interview you about a weekly annoyance, pick and spec one app, build it as a self-contained artifact, then test it and list every permission it will ask for.
 - [The nudge that keeps a timer honest](https://x.com/juliusnebah/status/2125983858625540372) - A follow-up prompt that adds an honest nudge: if a task runs past 90 minutes the timer asks whether you're still on it, with a 4:30pm daily summary and a menu bar item. Grant notifications and the menu bar, refuse full computer access.
 - [Make an artifact look like a real desktop app](https://x.com/samvllaco/status/2126402026703864185) - A paste-in restyle prompt to run before you Install as app: drop the centered card and fill the window, add a 48px top bar, use one accent color, a tight 4/8/12/16/24/32 spacing scale, and no gradients or emoji.
+- [A menu bar radar for sponsored-post requests (French)](https://x.com/maximilien912/status/2127049217151775106) - A copy-paste prompt for site publishers: an installed app that reads the last 30 days of Gmail through the connector, lists sponsored-article and link requests by deadline with amounts, shows the unanswered count in the menu bar, and drafts replies without sending. Comes with four checks to run before trusting it.
 
 ## How it works
 
