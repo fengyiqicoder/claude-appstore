@@ -146,12 +146,6 @@
    "replaces": "Canva 视频, Animoto, Lumen5, Submagic",
    "desc": "描述一个视频或粘贴脚本，Claude 写好带动画的分镜。在时间轴上编辑场景，加内置音乐或你自己的歌并自动卡点，烧录字幕，导出 16:9、9:16 或 1:1 的 MP4 或 WebM。"
   },
-  "design-studio": {
-   "name": "Canva AI 替代",
-   "subtitle": "界面、网页、海报、设计点评",
-   "replaces": "Canva Pro, Uizard, Framer AI",
-   "desc": "描述一个 app 或一门生意，或拖入一张截图，Claude 就能设计可点击的手机界面、2 到 3 种风格的落地页，或海报和社交配图，所有设计共用一套可实时修改的设计规范。还能给设计打分点评并一键修改，导出 PNG、HTML/CSS、SVG 或设计令牌。"
-  },
   "thinking-partner": {
    "name": "ChatPRD AI 替代",
    "subtitle": "想清楚，再动手",
