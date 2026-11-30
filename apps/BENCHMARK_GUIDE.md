@@ -48,3 +48,6 @@ Nothing may claim or imply that data leaves the computer, except the text explic
 - FEATURES.md with: screen parity table (Rule 2), Cloud → local table (Rule 5), AI entry points and how each maps to the original's (Rule 4), BUILT/AI/NO table.
 - Side-by-side screenshots, original vs ours, for: launch screen, main working screen, the AI flow (prompt → working → review → accepted), in English and in Chinese, saved under your scratch folder in `compare/`. The reference captures contain the owner's private file names and thumbnails: use them for layout only and never copy them into the repo, the app, samples or tests.
 - A short report: what changed for each of the five rules, tests run, anything not tested.
+
+## After every build (maintainer steps, owner 2026-11-30)
+Run on the built file, in this order, before publishing: `python3 data/i18n/apply.py <id>`, `python3 data/icons/apply_dock_icons.py <id>` (the app's own icon from `data/icons/<id>.svg` becomes the Dock icon), `python3 data/apply_install_prompt.py <id>` (opened in Claude Desktop and not installed yet => a dialog invites the person to install it on the computer). An app without the install dialog or with a placeholder Dock icon is not ready to publish. Build scripts must not strip these blocks; "shipped == fresh build" is checked after these three steps.
