@@ -1387,7 +1387,13 @@
   "1. 2. 3. Numbering": "1. 2. 3. 编号",
   "Pen thickness": "笔的粗细",
   "This slide has no transition. Pick one in the gallery first.": "此幻灯片没有切换效果。请先在库中选择一个。",
-  "Office Theme": "Office 主题"
+  "Office Theme": "Office 主题",
+  "Open any .pptx and keep working where you left off. Its design, notes, animations and comments stay, and everything stays on this computer.": "打开任意 .pptx 接着干活：设计、备注、动画和批注都保留，所有内容只保存在这台电脑上。",
+  "Skip for now": "暂时跳过",
+  "More Variants": "更多变体",
+  "Account": "账户",
+  "Name saved.": "名字已保存。",
+  "You can bring files in later from File → Open.": "之后可以从“文件 → 打开”导入文件。"
  },
  "patterns": [
   [
