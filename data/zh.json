@@ -88,9 +88,9 @@
   },
   "mind-map": {
    "name": "Xmind AI 替代",
-   "subtitle": "打开你的 Xmind 和 MindNode 导图",
-   "replaces": "Xmind Pro, MindNode Plus, MindMeister",
-   "desc": "用 Xmind 和 MindNode 的快捷键画导图，有十四种结构，包括矩阵、括号图、树形表格、时间线和鱼骨图，每个分支能用不同结构；还有自由主题、区域、标注、编号、模板和版本历史。打开你的 .xmind、.opml、.mm 和 Markdown 文件，按 Cmd+S 存回原文件。Claude 能从一句话或一篇文章画出整张导图、展开任意主题、总结一个分支，或把导图写成文章。"
+   "subtitle": "打开并存回你的 .xmind 文件",
+   "replaces": "Xmind Pro",
+   "desc": "照 Xmind 的界面、名称和快捷键做：同样的工具栏，样式、演说、画布面板，标记、大纲、演说模式和设置。打开你的 .xmind 文件并存回去，全部存在这台电脑上。内置 Claude：在主题上生长想法、用一句话画出整张导图，或按 Cmd/Ctrl+J 就当前导图对话。"
   },
   "image-to-text": {
    "name": "TextSniper AI 替代",
@@ -204,12 +204,6 @@
    "replaces": "Teal, Rezi, Kickresume, Final Round AI",
    "desc": "用 6 个能通过 ATS 筛选的模板写简历，所见即所得，导出 PDF 和 Word 直接投。粘贴职位描述，得到关键词匹配分、逐条由你确认的定制版简历和求职信。用看板跟踪每一份申请，再和会给每个回答打分的模拟面试官练一练。"
   },
-  "flashcards": {
-   "name": "Anki AI 替代",
-   "subtitle": "间隔复习、测验、AI 出卡",
-   "replaces": "Anki add-ons, Knowt",
-   "desc": "用和新版 Anki 一样的 FSRS 算法复习，也能像 Quizlet 那样用学习、测试、配对模式练习。粘贴笔记或拖入 PDF、Word、照片，Claude 写好卡片或测验，你审核后再加入。能导入 Quizlet 和 Anki .apkg 牌组连同复习记录；数据只在你的电脑上，一键备份。"
-  },
   "rewriter": {
    "name": "QuillBot AI 替代",
    "subtitle": "读起来像你自己写的",
@@ -227,12 +221,6 @@
    "subtitle": "什么都能听",
    "replaces": "Speechify Premium, NaturalReader",
    "desc": "把 PDF、EPUB、Word 和文章变成有声书，逐词高亮，下次从上次的地方接着听。按句、按段跳读，换声音和语速，设睡眠定时，加书签。Claude 能总结章节、解释难懂的段落、清理乱糟糟的 PDF 文字。"
-  },
-  "homework-helper": {
-   "name": "Photomath AI 替代",
-   "subtitle": "每个答案都核对过",
-   "replaces": "Photomath Plus, Gauth, Chegg",
-   "desc": "拍照、粘贴或输入数学、物理、化学题，得到分步解答，每一步都讲清为什么。每个答案都经过代回检验、独立重解和计算器三重核对，对不上会提醒你。仅提示模式、同类练习和按间隔复习的错题本，帮你真正学会。"
   },
   "whiteboard": {
    "name": "Miro AI 替代",
@@ -304,41 +292,11 @@
    "subtitle": "测测你适合哪个 AI 工具",
    "desc": "一个 10 题、两分钟的测试，把你归到某种 AI 工具类型，并说出最适合你的助手。作者自己做的、方便分享的小测。"
   },
-  "alt-mindnode": {
-   "name": "MindNode AI 替代",
-   "subtitle": "Claude 帮你展开的 MindNode 导图",
-   "replaces": "MindNode",
-   "desc": "MindNode 的免费 AI 替代，跑在你自己的 Claude 套餐上。已列入计划，还不能用。"
-  },
-  "alt-lucidchart": {
-   "name": "Lucidchart AI 替代",
-   "subtitle": "一句话生成流程图和图表",
-   "replaces": "Lucidchart",
-   "desc": "Lucidchart 的免费 AI 替代，跑在你自己的 Claude 套餐上。已列入计划，还不能用。"
-  },
   "alt-notion": {
    "name": "Notion AI 替代",
-   "subtitle": "页面、数据库，和了解它们的 AI",
+   "subtitle": "Notion 的界面，存在你电脑上",
    "replaces": "Notion",
-   "desc": "Notion 的免费 AI 替代，跑在你自己的 Claude 套餐上。已列入计划，还不能用。"
-  },
-  "alt-evernote": {
-   "name": "Evernote AI 替代",
-   "subtitle": "笔记本、剪藏和搜索",
-   "replaces": "Evernote",
-   "desc": "Evernote 的免费 AI 替代，跑在你自己的 Claude 套餐上。已列入计划，还不能用。"
-  },
-  "alt-bear": {
-   "name": "Bear AI 替代",
-   "subtitle": "带标签的 Markdown 笔记",
-   "replaces": "Bear",
-   "desc": "Bear 的免费 AI 替代，跑在你自己的 Claude 套餐上。已列入计划，还不能用。"
-  },
-  "alt-todoist": {
-   "name": "Todoist AI 替代",
-   "subtitle": "用大白话添加的待办",
-   "replaces": "Todoist",
-   "desc": "Todoist 的免费 AI 替代，跑在你自己的 Claude 套餐上。已列入计划，还不能用。"
+   "desc": "照 Notion 的界面、名称和快捷键做：页面、斜杠菜单、数据库（表格、看板、日历等视图）、搜索和模板，全部存在这台电脑上，不用账号。Claude 的用法和 Notion AI 一样：空行提问、选中文字修改、自动填写数据库，或按 Cmd/Ctrl+J 就当前页面对话。Notion 导出的 zip 可以直接导入。"
   },
   "alt-things": {
    "name": "Things AI 替代",
@@ -352,17 +310,11 @@
    "replaces": "Fantastical",
    "desc": "Fantastical 的免费 AI 替代，跑在你自己的 Claude 套餐上。已列入计划，还不能用。"
   },
-  "alt-day-one": {
-   "name": "Day One AI 替代",
-   "subtitle": "带引导问题的私人日记",
-   "replaces": "Day One",
-   "desc": "Day One 的免费 AI 替代，跑在你自己的 Claude 套餐上。已列入计划，还不能用。"
-  },
-  "alt-sketch": {
-   "name": "Sketch AI 替代",
-   "subtitle": "设计界面，打开 .sketch 文件",
-   "replaces": "Sketch",
-   "desc": "Sketch 的免费 AI 替代，跑在你自己的 Claude 套餐上。已列入计划，还不能用。"
+  "alt-figma": {
+   "name": "Figma AI 替代",
+   "subtitle": "Figma 的界面，文件存在本机",
+   "replaces": "Figma",
+   "desc": "Figma 的免费 AI 替代，跑在你自己的 Claude 套餐上，文件存在你的电脑上。已列入计划，还不能用。"
   }
  },
  "official": {

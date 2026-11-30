@@ -40,7 +40,7 @@ List every feature of the original that depends on its cloud and map it, in a "C
 - "Saved to cloud" status → "Saved on this device";
 - share / publish / send → export or copy, labelled as such;
 - version history, trash, favourites, recents, templates → the same features kept locally;
-- collaboration (comments by others, presence, permissions) → not shown rather than faked.
+- collaboration (comments by others, presence, permissions), share links and publish-to-web → removed from the interface entirely, never shown disabled.
 Nothing may claim or imply that data leaves the computer, except the text explicitly sent to Claude when the person asks.
 
 ## Deliverables for a benchmark app

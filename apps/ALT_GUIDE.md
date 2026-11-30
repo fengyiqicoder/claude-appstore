@@ -18,12 +18,12 @@ A person who has used the original for years should sit down and work without re
 
 Why: people anchor a product's value on the old screen. A missing button reads as "worth less than the original", whatever the AI can do.
 
-1. **Layout is 100%.** Every toolbar button, ribbon tab and command, panel section, menu and menu item, context-menu item and settings entry of the original exists here with the same name, place and order. Draw our own icons; never copy artwork.
+1. **Layout is 100% of what can work offline.** Networked features are removed (see REMOVED below); everything else: every toolbar button, ribbon tab and command, panel section, menu and menu item, context-menu item and settings entry of the original exists here with the same name, place and order. Draw our own icons; never copy artwork.
 2. **Behind each control, one of four implementations** (record which in FEATURES.md):
    - GUI (code): hand-built, behaves like the original. Required for the "many users + frequent" quadrant and for everything caught by the filter in item 3.
    - AI: the control runs a prepared Claude request through the app's tools on the current selection/document. If the original opens a dialog with options, show a small dialog with the same options first, then run. Result is one undo step with the verified change summary. While running the control shows progress; if Claude is unavailable it says so, it never fails silently.
    - LOCAL: the cloud feature's local equivalent in the same slot (Share -> export/copy, account -> local profile).
-   - NO: only for things that truly need a server or other people. The control is still shown, disabled, with a one-line reason on hover.
+   - REMOVED (owner, 2026-11-30, replaces the earlier "shown disabled with a reason"): features that need the network, a server or other people are deleted from the interface entirely: collaboration (invite, members, presence, comments and mentions of other people, permissions), share links and publish-to-web / public pages, teamspaces and team libraries, cloud sync and accounts, usage statistics, integrations with online services. No disabled button, no tooltip, no empty slot; the remaining controls close the gap and keep the original's order. If the feature has a real local equivalent it stays as LOCAL in the same slot (Share -> export / copy; cloud file list -> local library; version history -> local history). FEATURES.md keeps a row for each removed control marked REMOVED with the reason, so the inventory still accounts for 100% of the original.
 3. **Deciding "commonly used" (owner, 2026-11-30): the quadrant method.** For every control estimate two things: how many users use it (many / few) and how often those users use it (frequent / occasional).
    | | few users | many users |
    |---|---|---|
