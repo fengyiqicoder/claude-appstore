@@ -157,3 +157,13 @@ A user who opens the app must see the SAME interface as the original product: th
 - The default state is the original's own default as a normal user sees it (Office apps: the **Classic ribbon** is the default; Single Line stays available in Ribbon Display Options).
 - Checking labels, order and behaviour is not enough. Every QA round must render the app and the original at the same width, language and theme, put the two images side by side (default view of every tab, plus the narrow-width behaviour), and save the pairs. Structure, sizes, grouping, big/small buttons, labels, icon colour accents, spacing, and what happens when the window is too narrow (the original's own collapse behaviour; never a scrollbar the original does not have) must match.
 - The main session looks at the pairs itself before publishing; a test count is not evidence of likeness.
+
+## Owner decisions on what cannot match the original (2026-12-01)
+
+Principle (owner approved): the control keeps the original's position and label; what happens after the click is replaced by what can be done locally; only what cannot be done at all is deleted (never shown disabled).
+
+- **Claude shortcut (all apps):** every shortcut of the original keeps its original meaning (⌘J / Ctrl+J is Justify again in Word and PowerPoint). Ask Claude gets a shortcut the original does NOT use and that the browser and OS do not take: check the vendor's published shortcut list for the app (web and desktop, mac and Windows) plus Chrome / Safari / macOS / Windows before choosing; prefer the same key in every app. First candidate ⌘⇧Y / Ctrl+Shift+Y; if taken in an app, pick the next free one and record it here.
+- **Word:** Print = message + Export PDF (kept); ODT export deleted from the menu; spelling suggestions by Claude (kept).
+- **Excel:** View > New Window deleted; printing as in Word (PDF); comments are single-author notes without reply threads; shapes exported as pictures (known limit); sheet protection without password.
+- **PowerPoint:** Presenter View in the same window as the show; presenter Camera button deleted.
+- **Things:** of the 48 system-integration rows, what an installed desktop app can do (global shortcuts, notifications, menu bar item) is built LOCAL; what it cannot (Reminders import, Calendar events, Shortcuts app, URL scheme from other apps, share sheet) is deleted.
