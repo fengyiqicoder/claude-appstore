@@ -73,6 +73,7 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - **[Adding Past Ten](https://claude.ai/artifact/MwJeCrhkWxv8p1eyWnN1Tq)** - A small practice tool a parent made for a child learning to add when the sum crosses ten. Simple and focused, meant to be handed to a kid working on the same thing. ([post](https://x.com/sikakkar/status/2126511508972855767) by [@sikakkar](https://x.com/sikakkar))
 - **[割り算と比の見方](https://claude.ai/artifact/SvLS3V3rH3vTvL9vDzVywL)** - An animated walkthrough of how division and ratios work, made because division is hard to learn from static explanations. Japanese. ([post](https://x.com/habakari101/status/2126949393911988583) by [@habakari101](https://x.com/habakari101))
 - **[Great Pyramid in Texas](https://claude.ai/artifact/SRDG4oqFvyzwvnv3hhge16)** - A 3D simulation of building the Great Pyramid in Texas with today's machinery, all 2.3 million blocks. Free camera, live stats, a timeline that scrubs across 24 years, and a story mode covering 11 key moments. ([post](https://x.com/templedeveloper/status/2127598259191578701) by [@templedeveloper](https://x.com/templedeveloper))
+- **[Listening to the Sun](https://claude.ai/artifact/VwW7VYMkqdSxhFHa9mZVAx)** - A scroll-driven 3D journey toward the Sun. The soundtrack is the Sun's real oscillations, sped up 42,000 times. Best on desktop. ([post](https://x.com/jay_130820/status/2127495018273525829) by [@jay_130820](https://x.com/jay_130820))
 
 ## Work
 
@@ -110,6 +111,7 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - **[Afterimage](https://claude.ai/artifact/EKppZTWnLd3jLm4izWRNQ9)** - A dream journal with a light, animated feel for writing down and revisiting your dreams. The author kept refining its motion and interactions to make it nicer to use. ([post](https://x.com/designirdeep/status/2126237747388256664) by [@designirdeep](https://x.com/designirdeep))
 - **[Corpus](https://claude.ai/artifact/GczzxMB5RfnbjxXdTLEHYd)** - A health tracking app that borrows Co–Star's design system and pairs it with medical-illustration artwork. ([post](https://x.com/TweetsbyIsha/status/2127311195279356155) by [@TweetsbyIsha](https://x.com/TweetsbyIsha))
 - **[Arz Kia Hai](https://claude.ai/artifact/NbqFPSDAQ7786zyK7XKiB4)** - Pick your mood and get a quote to match, in a retro 8-bit interface. ([post](https://x.com/priyadesignss/status/2126916586678390870) by [@priyadesignss](https://x.com/priyadesignss))
+- **[MotionTrace](https://claude.ai/artifact/7oTohUeJ9MKVcv1MYmWoyP)** - An activity tracker that starts with badminton: watch the sample clip, upload your own video or try it live, and replay the movement as an animated hologram. ([post](https://x.com/rahelbhatt5442/status/2127631196876427590) by [@rahelbhatt5442](https://x.com/rahelbhatt5442))
 
 ## Prompts and ideas
 
@@ -130,6 +132,7 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - [If 'Install as app' is missing, restart Claude](https://x.com/tiptoes41474065/status/2126461777450049775) - One user only saw the Install as app option after fully quitting Claude from the tray and reopening it.
 - [Six installed apps and how each was built (16-minute video)](https://x.com/petergyang/status/2127455967097077821) - Peter Yang walks through building six artifacts and installing them on his Mac: a recipe app, 3D pinball, minesweeper, a fish tank, a pressure-wash game that cleans the Downloads folder, and a kart racer.
 - [A non-developer's first Mac app: a menu bar countdown](https://x.com/erdyai/status/2126831254049878218) - Built in one chat and installed with one click: it counts down in the menu bar to the hours when US-based accounts are awake and sends a notification 10 minutes before each window.
+- [Install in four steps, and what installed apps can do](https://x.com/eeelistar/status/2127757386173854206) - A short checklist with screenshots: update Claude Desktop, build the tool, Share then Install as app. Also covers notifications, built-in Claude with no API key, live team sharing, auto-updates and connectors.
 
 ## Good to know
 

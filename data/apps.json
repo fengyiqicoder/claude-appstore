@@ -1039,6 +1039,30 @@
    "artifact": "https://claude.ai/artifact/SRDG4oqFvyzwvnv3hhge16",
    "lang": "",
    "added": "2026-12-01"
+  },
+  {
+   "id": "motiontrace",
+   "name": "MotionTrace",
+   "subtitle": "Badminton motion analysis",
+   "category": "life",
+   "desc": "An activity tracker that starts with badminton: watch the sample clip, upload your own video or try it live, and replay the movement as an animated hologram.",
+   "author": "rahelbhatt5442",
+   "post": "https://x.com/rahelbhatt5442/status/2127631196876427590",
+   "artifact": "https://claude.ai/artifact/7oTohUeJ9MKVcv1MYmWoyP",
+   "lang": "",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "sun-oscillations-journey",
+   "name": "Listening to the Sun",
+   "subtitle": "Scroll journey with solar sound",
+   "category": "learn",
+   "desc": "A scroll-driven 3D journey toward the Sun. The soundtrack is the Sun's real oscillations, sped up 42,000 times. Best on desktop.",
+   "author": "jay_130820",
+   "post": "https://x.com/jay_130820/status/2127495018273525829",
+   "artifact": "https://claude.ai/artifact/VwW7VYMkqdSxhFHa9mZVAx",
+   "lang": "",
+   "added": "2026-12-01"
   }
  ],
  "official": [
@@ -1140,6 +1164,11 @@
    "title": "A non-developer's first Mac app: a menu bar countdown",
    "url": "https://x.com/erdyai/status/2126831254049878218",
    "note": "Built in one chat and installed with one click: it counts down in the menu bar to the hours when US-based accounts are awake and sends a notification 10 minutes before each window."
+  },
+  {
+   "title": "Install in four steps, and what installed apps can do",
+   "url": "https://x.com/eeelistar/status/2127757386173854206",
+   "note": "A short checklist with screenshots: update Claude Desktop, build the tool, Share then Install as app. Also covers notifications, built-in Claude with no API key, live team sharing, auto-updates and connectors."
   }
  ]
 }
