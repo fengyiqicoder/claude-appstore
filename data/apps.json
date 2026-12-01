@@ -863,20 +863,25 @@
   {
    "id": "alt-things",
    "name": "Things AI Alt",
-   "subtitle": "Today, Upcoming and projects",
+   "subtitle": "Things' layout, on your computer",
    "category": "work",
-   "desc": "A free AI alternative to Things that runs on your Claude plan. Planned; not available yet.",
+   "desc": "Things' layout, lists and shortcuts: Inbox, Today, Upcoming, Anytime, Someday and the Logbook, projects with headings, areas, tags, checklists, deadlines, reminders and repeating to-dos, all stored on this computer with no account. Claude is built in: type a to-do in plain words and it fills in the date, reminder and tags, ask it to plan your day or break a project into steps, and review every change before it is applied. Installed as an app it adds Quick Entry from anywhere, reminder notifications and a menu bar item.",
    "author": "",
    "maker": "Claude AppStore",
-   "post": "https://github.com/fengyiqicoder/claude-appstore",
-   "artifact": "",
+   "post": "https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/alt-things",
+   "artifact": "https://claude.ai/artifact/Dd46hUfnQourf3iqXdC7s6",
    "lang": "",
-   "added": "2026-11-28",
+   "added": "2026-12-02",
    "ai": true,
    "replaces": "Things",
    "target": "Things",
-   "soon": true,
-   "rank": 28
+   "rank": 7,
+   "perms": [
+    "Claude",
+    "Menu bar",
+    "Notifications",
+    "Shortcut"
+   ]
   },
   {
    "id": "alt-figma",
