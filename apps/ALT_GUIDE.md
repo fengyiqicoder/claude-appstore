@@ -179,3 +179,7 @@ Principle (owner approved): the control keeps the original's position and label;
 7. Neighbouring tools included: social size presets, colour picker, gradient, opening SVG, EXIF viewer/remover; QR and barcode not included for now.
 8. Projects can be saved locally as a downloadable project file (in addition to recovery in the browser).
 9. Export has a "keep metadata" option (default as the original: strip).
+
+## Lineup change (owner, 2026-12-01)
+
+Miro is dropped from this batch (not built for now). Build order: Word, Excel, PowerPoint, Things, Figma, PDF Editor, Photo Editor, then Notion and Xmind.
