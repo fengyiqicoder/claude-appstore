@@ -149,3 +149,11 @@ Two new products are cloned from jellykit.site, each as ONE big app (not a colle
 5. OCR: added, done by Claude.
 6. (Not answered; default) Claude button in the header next to Export PDF; the seven inspector page names survive as launcher search aliases.
 7. Local storage: keep the automatic recovery copy (and recent files).
+
+## What "100% layout" means (owner, 2026-12-01) — P0
+
+A user who opens the app must see the SAME interface as the original product: the first screen, in the original's default state, side by side at the same window width. This is the definition of 100% layout, and any visible difference on the default view is **P0** (blocks publishing), not a layout miss to fix later.
+
+- The default state is the original's own default as a normal user sees it (Office apps: the **Classic ribbon** is the default; Single Line stays available in Ribbon Display Options).
+- Checking labels, order and behaviour is not enough. Every QA round must render the app and the original at the same width, language and theme, put the two images side by side (default view of every tab, plus the narrow-width behaviour), and save the pairs. Structure, sizes, grouping, big/small buttons, labels, icon colour accents, spacing, and what happens when the window is too narrow (the original's own collapse behaviour; never a scrollbar the original does not have) must match.
+- The main session looks at the pairs itself before publishing; a test count is not evidence of likeness.

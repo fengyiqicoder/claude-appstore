@@ -74,3 +74,7 @@ Stubbed round trips inside our own app are not enough. The real original (its we
 
 ## Report (short)
 Per app: checks run with counts, P0/P1 found and fixed (one line each), P2/P3 left, the formula-audit result (which AI and BUILT rows you checked and the outcome), and anything you could not test. End with a single line: `OPEN P0/P1: <n>` per app.
+
+## P0 gate: side-by-side with the original (owner, 2026-12-01)
+
+Before any publish: screenshots of the app next to the original at the same width / language / theme for the default first screen and every tab's default view, light and dark, and at narrow widths. Any visible difference on the default view is P0. Office apps default to the Classic ribbon. Save the pairs under research/ (never in the public repo). See ALT_GUIDE "What 100% layout means".
