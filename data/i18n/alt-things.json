@@ -492,7 +492,10 @@
   "key": "按键",
   "Type the title, then press Esc to set how it repeats.": "输入标题，然后按 Esc 设置重复方式。",
   "Correct Notes": "修改备注",
-  "Your saved lists couldn't be read, so the app started empty. The unreadable copy was kept on this computer. Restore your latest backup to get your lists back.": "保存的列表无法读取，所以应用以空白启动。无法读取的那份已保留在这台电脑上。请从最近的备份恢复你的列表。"
+  "Your saved lists couldn't be read, so the app started empty. The unreadable copy was kept on this computer. Restore your latest backup to get your lists back.": "保存的列表无法读取，所以应用以空白启动。无法读取的那份已保留在这台电脑上。请从最近的备份恢复你的列表。",
+  "Go to list…": "前往列表…",
+  "Go to list": "前往列表",
+  "Go to another list (⇧⌘O)": "前往其他列表（⇧⌘O）"
  },
  "patterns": [],
  "skip": ".uc, #askLog .msg.me"

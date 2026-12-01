@@ -668,3 +668,17 @@ Done by someone who built neither the app nor the r1 suite, with a new suite (re
 - Menus: every native menu item in en and zh clicked in four states (effect, or greyed in that state); every context-menu item of row, Trash row, sidebar project/area/Trash, heading, project menu.
 
 Not tested: answers of the real Claude; the real installed window (stub only); file exchange with the real Things.
+
+## Slim Mode list switching (owner bug report, 2026-12-02)
+
+Bug (P1): with the sidebar hidden (window under 560 px, or hidden by the user) no visible control switched lists; r1's list-title click and ⇧⌘O were not discoverable.
+
+Fixed as the original does (reference: 530×877 sidebar hidden):
+- **Title-bar list button**: shows the current list name with an up/down chevron, centred in the title bar, in the secondary text colour, whenever the sidebar is hidden (narrow or by the user), en/zh, light/dark. Click, or Tab to it and Return/Space, opens the navigation popover (also ⇧⌘O): a search field, then Inbox, Today, Upcoming, Anytime, Someday, Logbook, Trash, the projects without an area, then each area with its projects, all with their icons, the current one ticked. ↑/↓ and typing to filter, Return or click to go there, Esc to close. Show Sidebar and (in a browser tab) Menu are at the bottom. The popover stays inside the window down to 320×400 and scrolls inside when the list is long.
+- **Left-edge strip** (6 px, below the title bar): click or drag it out to show the sidebar: as an overlay when the window is too narrow to dock it (click outside or pick a list closes it), docked when there is room.
+- **View ▸ Show Sidebar** (⌘/) shows the overlay when narrow, so it is visible at every width.
+- A focused button (keyboard focus) now takes Return/Space itself; before, Space on a focused button made a new to-do.
+- **First-run dialog**: at 530×877, 420×600 and 320×500 it fits the window, its body scrolls and the footer with Close stays visible. It still opens by itself on the first run with an empty library: ALT_GUIDE ("First launch shows a 'Bring your <Target> data' step that can be skipped and found again later in the File menu") is the owner's rule for every Alt app, so it was kept. FEATURES has no separate owner decision about it.
+
+Tests (research/alt-src/things/qa-r2/r10-slim.mjs, real mouse and keyboard): 530×877, 420×600, 320×500 × en/zh × light/dark, from a fresh start, using only visible controls: close the first-run dialog, create a project through the list button ▸ Menu ▸ File ▸ New Project, go to all 7 lists and the project, Tab/Return/Esc, Space + typing + Return, ⇧⌘O ↑ Return, edge-strip click and drag, overlay close, Show Sidebar; 1000 px with the sidebar hidden by the user (edge strip docks it); 320×400 with 40 projects (scrolls inside, last project reachable). **391 checks, 0 fail.** Re-run on the final build: r4 card 124/0, r9 layout matrix 244/0, r1 random (seed 11, 200 operations) 739/0.
+Screenshots: research/alt-src/things/review/slim/.
