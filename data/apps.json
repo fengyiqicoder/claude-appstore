@@ -991,6 +991,54 @@
    "artifact": "https://claude.ai/artifact/SvLS3V3rH3vTvL9vDzVywL",
    "lang": "Japanese",
    "added": "2026-12-01"
+  },
+  {
+   "id": "pawnstorm",
+   "name": "PAWNSTORM",
+   "subtitle": "Lone king versus endless pawns",
+   "category": "play",
+   "desc": "A tiny chess game where you are a lone king and white has infinite pawns marching up the board in waves. The goal is to survive as many turns as you can.",
+   "author": "6romi9",
+   "post": "https://x.com/6romi9/status/2126886618825146419",
+   "artifact": "https://claude.ai/artifact/RsgHUSktyNcJufdViE3F8J",
+   "lang": "",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "spiral-and-melody",
+   "name": "螺旋と旋律",
+   "subtitle": "Compose music from prime numbers",
+   "category": "play",
+   "desc": "Plots each number n on a spiral at distance n and angle n, and plays a note only on primes, with pitch set by the remainder after dividing by 7. You can change the divisor and scale, twin primes become chords, and the result exports as MIDI or WAV.",
+   "author": "kureakurea01",
+   "post": "https://x.com/kureakurea01/status/2127580045128667173",
+   "artifact": "https://claude.ai/artifact/CbfbDYLMVCvg3wQPknGc5n",
+   "lang": "Japanese",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "motion-library",
+   "name": "モーション素材ライブラリ",
+   "subtitle": "UI motion presets with code",
+   "category": "work",
+   "desc": "A library of 16 small UI motions such as button press, toast and shake, each stored with a name and numeric settings. Adjust the values and it gives you a request you can paste to an AI plus HTML/CSS/JS, React or Tailwind code.",
+   "author": "kureakurea01",
+   "post": "https://x.com/kureakurea01/status/2127553657755557910",
+   "artifact": "https://claude.ai/artifact/DAW7Q6bh8XRQi8CBkcYn4h",
+   "lang": "Japanese",
+   "added": "2026-12-01"
+  },
+  {
+   "id": "pyramid-in-texas",
+   "name": "Great Pyramid in Texas",
+   "subtitle": "Build the pyramid with modern tools",
+   "category": "learn",
+   "desc": "A 3D simulation of building the Great Pyramid in Texas with today's machinery, all 2.3 million blocks. Free camera, live stats, a timeline that scrubs across 24 years, and a story mode covering 11 key moments.",
+   "author": "templedeveloper",
+   "post": "https://x.com/templedeveloper/status/2127598259191578701",
+   "artifact": "https://claude.ai/artifact/SRDG4oqFvyzwvnv3hhge16",
+   "lang": "",
+   "added": "2026-12-01"
   }
  ],
  "official": [
@@ -1082,6 +1130,16 @@
    "title": "If 'Install as app' is missing, restart Claude",
    "url": "https://x.com/tiptoes41474065/status/2126461777450049775",
    "note": "One user only saw the Install as app option after fully quitting Claude from the tray and reopening it."
+  },
+  {
+   "title": "Six installed apps and how each was built (16-minute video)",
+   "url": "https://x.com/petergyang/status/2127455967097077821",
+   "note": "Peter Yang walks through building six artifacts and installing them on his Mac: a recipe app, 3D pinball, minesweeper, a fish tank, a pressure-wash game that cleans the Downloads folder, and a kart racer."
+  },
+  {
+   "title": "A non-developer's first Mac app: a menu bar countdown",
+   "url": "https://x.com/erdyai/status/2126831254049878218",
+   "note": "Built in one chat and installed with one click: it counts down in the menu bar to the hours when US-based accounts are awake and sends a notification 10 minutes before each window."
   }
  ]
 }

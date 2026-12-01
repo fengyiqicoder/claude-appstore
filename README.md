@@ -51,6 +51,8 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - **[404 · The Little Companion](https://claude.ai/artifact/1qsoNENR3RCYznz3JJcY75)** - A 404 page that keeps you company: a small pencil-drawn character comes alive and asks if you want to play. ([post](https://x.com/dasSagnik1999/status/2127281316681109660) by [@dasSagnik1999](https://x.com/dasSagnik1999))
 - **[WALL PING-PONG SYNTH](https://claude.ai/artifact/TZk2iQfmqxphZqRLcB27bo)** - A rhythm practice game played like hitting a ball against a wall. Practice left hand only, right hand only or both, set a custom BPM, and adjust the timing offset. Japanese. ([post](https://x.com/kureakurea01/status/2127401050873483418) by [@kureakurea01](https://x.com/kureakurea01))
 - **[ゴミの日だけはわかる](https://claude.ai/artifact/DMBjMF5AbUmSANusqkVBVf)** - A short game about how time feels faster with age: a year takes about 13 seconds in your twenties and 1.5 seconds after seventy, while you try to keep up with a garbage collection day that keeps changing. Ends with a title you can copy to share. Japanese. ([post](https://x.com/kureakurea01/status/2127383311974912468) by [@kureakurea01](https://x.com/kureakurea01))
+- **[PAWNSTORM](https://claude.ai/artifact/RsgHUSktyNcJufdViE3F8J)** - A tiny chess game where you are a lone king and white has infinite pawns marching up the board in waves. The goal is to survive as many turns as you can. ([post](https://x.com/6romi9/status/2126886618825146419) by [@6romi9](https://x.com/6romi9))
+- **[螺旋と旋律](https://claude.ai/artifact/CbfbDYLMVCvg3wQPknGc5n)** - Plots each number n on a spiral at distance n and angle n, and plays a note only on primes, with pitch set by the remainder after dividing by 7. You can change the divisor and scale, twin primes become chords, and the result exports as MIDI or WAV. Japanese. ([post](https://x.com/kureakurea01/status/2127580045128667173) by [@kureakurea01](https://x.com/kureakurea01))
 
 ## Learn
 
@@ -70,6 +72,7 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - **[Calculus in Motion](https://claude.ai/artifact/VUKuE6q36fkrvRkJFZXGCS)** - A 3D visualization of why differentiation and integration are inverse operations. Instead of just reading the formulas, you move the graph through space to feel the relationship, and can step through it slowly yourself. Japanese. ([post](https://x.com/habakari101/status/2126506079295283305) by [@habakari101](https://x.com/habakari101))
 - **[Adding Past Ten](https://claude.ai/artifact/MwJeCrhkWxv8p1eyWnN1Tq)** - A small practice tool a parent made for a child learning to add when the sum crosses ten. Simple and focused, meant to be handed to a kid working on the same thing. ([post](https://x.com/sikakkar/status/2126511508972855767) by [@sikakkar](https://x.com/sikakkar))
 - **[割り算と比の見方](https://claude.ai/artifact/SvLS3V3rH3vTvL9vDzVywL)** - An animated walkthrough of how division and ratios work, made because division is hard to learn from static explanations. Japanese. ([post](https://x.com/habakari101/status/2126949393911988583) by [@habakari101](https://x.com/habakari101))
+- **[Great Pyramid in Texas](https://claude.ai/artifact/SRDG4oqFvyzwvnv3hhge16)** - A 3D simulation of building the Great Pyramid in Texas with today's machinery, all 2.3 million blocks. Free camera, live stats, a timeline that scrubs across 24 years, and a story mode covering 11 key moments. ([post](https://x.com/templedeveloper/status/2127598259191578701) by [@templedeveloper](https://x.com/templedeveloper))
 
 ## Work
 
@@ -95,6 +98,7 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - **Things AI Alt** - Today, Upcoming and projects. Planned, not available yet.
 - **Figma AI Alt** - Figma's layout, files on your computer. Planned, not available yet.
 - **[NOVA](https://claude.ai/artifact/CgvRsFLDahnLBdgHqQB1pM)** - An interactive stock portfolio dashboard with an AI companion that explains what is going on in your holdings. Built as day 6 of a 100-day challenge. ([post](https://x.com/dasSagnik1999/status/2126921063020081647) by [@dasSagnik1999](https://x.com/dasSagnik1999))
+- **[モーション素材ライブラリ](https://claude.ai/artifact/DAW7Q6bh8XRQi8CBkcYn4h)** - A library of 16 small UI motions such as button press, toast and shake, each stored with a name and numeric settings. Adjust the values and it gives you a request you can paste to an AI plus HTML/CSS/JS, React or Tailwind code. Japanese. ([post](https://x.com/kureakurea01/status/2127553657755557910) by [@kureakurea01](https://x.com/kureakurea01))
 
 ## Life
 
@@ -124,6 +128,8 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - [How it compares with a web app shell (Chinese)](https://x.com/dotey/status/2125368995746308453) - @dotey on why it feels like a Chrome web app and why it still needs to be online.
 - [Same prompt, two results: Swift app vs installed artifact](https://x.com/lvntblsn/status/2125736966624776242) - A menu bar Pomodoro asked for twice: the Code tab produced an 832 KB Swift app that runs without Claude but never changes; the artifact updates whenever it is edited, and the install option had not reached the account yet.
 - [If 'Install as app' is missing, restart Claude](https://x.com/tiptoes41474065/status/2126461777450049775) - One user only saw the Install as app option after fully quitting Claude from the tray and reopening it.
+- [Six installed apps and how each was built (16-minute video)](https://x.com/petergyang/status/2127455967097077821) - Peter Yang walks through building six artifacts and installing them on his Mac: a recipe app, 3D pinball, minesweeper, a fish tank, a pressure-wash game that cleans the Downloads folder, and a kart racer.
+- [A non-developer's first Mac app: a menu bar countdown](https://x.com/erdyai/status/2126831254049878218) - Built in one chat and installed with one click: it counts down in the menu bar to the hours when US-based accounts are awake and sends a notification 10 minutes before each window.
 
 ## Good to know
 
