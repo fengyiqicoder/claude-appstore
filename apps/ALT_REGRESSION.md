@@ -87,3 +87,12 @@ The comparison with the original's screenshots runs inside the test suite of eve
 - For each reference the test puts the app in the same state at the same width / language / theme, takes the screenshot, and compares: (1) structure: the same controls at the same positions and sizes within a stated tolerance (bounding boxes of groups, buttons, labels measured from the reference); (2) image: a region-by-region difference score of the chrome areas (title bar, tab row, ribbon, panes, status bar); (3) a saved side-by-side pair with differences marked.
 - A reference over tolerance on the default view is P0; elsewhere it follows the row's quadrant (quadrant one = P1).
 - The test output lists every pair with its score; the main session opens the pairs for the default view before publishing.
+
+## Screenshot comparison is no longer a gate (owner, 2026-12-01, later the same day)
+
+The two sections above ("P0 gate: side-by-side with the original" and "The screenshot comparison is a TEST, not a review step") are WITHDRAWN: the automated per-control comparison cost too much time. The owner accepts the interface by eye. What replaces them:
+
+- Builders still work from the original's reference screenshots, by eye. The default view must look like the original; Office apps default to the Classic ribbon; a toolbar never scrolls and shrinks the way the original does.
+- Each build delivers a small set of plain screenshots of the app (default view, each main tab or list, narrow widths, light and dark, en and zh) under research/ for the owner's manual review. No markers, no scores.
+- The gates before publishing are the earlier ones: layout audit against the inventory, quadrant-one behaviour tests with real mouse and keyboard, Claude paths, file exchange with the original, regressions.
+- Existing comparison scripts stay in research/ as optional tools.
