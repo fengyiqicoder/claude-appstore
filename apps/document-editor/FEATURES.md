@@ -251,8 +251,8 @@ Quadrants: MF 81 · MO 306 · FF 0 · FO 532.
 
 | # | name (en) | name (zh) | kind | users | freq | evidence | quadrant | implementation | detail / AI tool operations |
 |---|---|---|---|---|---|---|---|---|---|
-| 131 | Dictate | 听写 | option (radio) | many | occasional | D on Home; ≤ few/doc; net: speech service (Azure) | MO | **REMOVED** | Dictate / Transcribe send audio to a speech service (network); Voice group removed |
-| 132 | Transcribe | 誊写 | option (radio) | many | occasional | D on Home; ≤ few/doc; net: speech service (Azure) | MO | **REMOVED** | Dictate / Transcribe send audio to a speech service (network); Voice group removed |
+| 131 | Dictate | 听写 | option (radio) | many | occasional | D on Home; ≤ few/doc; net: speech service (Azure) | MO | **LOCAL** | restored 2026-12-02: Home > Voice > Dictate, through the Claude app's dictation capability (shown only when the app grants it) |
+| 132 | Transcribe | 誊写 | option (radio) | many | occasional | D on Home; ≤ few/doc; net: speech service (Azure) | MO | **LOCAL** | restored 2026-12-02: Home > Voice > Dictate, through the Claude app's dictation capability (shown only when the app grants it) |
 
 ### Ribbon > Home > Editing
 
@@ -469,7 +469,7 @@ Quadrants: MF 81 · MO 306 · FF 0 · FO 532.
 
 | # | name (en) | name (zh) | kind | users | freq | evidence | quadrant | implementation | detail / AI tool operations |
 |---|---|---|---|---|---|---|---|---|---|
-| 249 | Dictate | 听写 | split button | many | occasional | D on Home; ≤ few/doc; net: speech service (Azure) | MO | **REMOVED** | Dictate needs an online speech service |
+| 249 | Dictate | 听写 | split button | many | occasional | D on Home; ≤ few/doc; net: speech service (Azure) | MO | **LOCAL** | restored 2026-12-02: big Dictate button after Editing; click starts and stops, live words in a "Listening…" chip, final text at the cursor; Transcribe stays removed |
 
 ### Ribbon > Insert > Bookmarks
 
@@ -1725,10 +1725,10 @@ Quadrants: MF 81 · MO 306 · FF 0 · FO 532.
 
 | # | name (en) | name (zh) | kind | users | freq | evidence | quadrant | implementation | detail / AI tool operations |
 |---|---|---|---|---|---|---|---|---|---|
-| 895 | Dictation toolbar: Start Dictation (mic) | 听写工具栏: 开始听写 | button | few | occasional | X; net: speech service (Azure) | FO | **REMOVED** | dictation toolbar (online speech service) |
+| 895 | Dictation toolbar: Start Dictation (mic) | 听写工具栏: 开始听写 | button | few | occasional | X; net: speech service (Azure) | FO | **LOCAL** | the Dictate button itself starts and stops; the "Listening…" chip has Stop |
 | 896 | Dictation toolbar: Dictation settings | 听写工具栏: 听写设置 | button | few | occasional | X; net: speech service (Azure) | FO | **REMOVED** | dictation toolbar (online speech service) |
 | 897 | Dictation toolbar: Help | 听写工具栏: 帮助 | button | few | occasional | X; net: speech service (Azure) | FO | **REMOVED** | dictation toolbar (online speech service) |
-| 898 | Dictation toolbar: Close | 听写工具栏: 关闭 | button | few | occasional | X; net: speech service (Azure) | FO | **REMOVED** | dictation toolbar (online speech service) |
+| 898 | Dictation toolbar: Close | 听写工具栏: 关闭 | button | few | occasional | X; net: speech service (Azure) | FO | **LOCAL** | Stop in the "Listening…" chip |
 | 899 | Pane switcher rail (right edge icons) | 窗格切换栏 | tab strip | few | occasional | X | FO | **CODE** | right-edge pane rail switches between open panes (kept hand-built / filter) |
 | 900 | Ruler: First Line Indent marker | 首行缩进标记 | drag handle | few | occasional | X | FO | **CODE** | ruler markers (drag): First Line Indent, Hanging Indent, Left Indent box, Right Indent (kept hand-built / filter) |
 | 901 | Ruler: Hanging Indent marker | 悬挂缩进标记 | drag handle | few | occasional | X | FO | **CODE** | ruler markers (drag): First Line Indent, Hanging Indent, Left Indent box, Right Indent (kept hand-built / filter) |
@@ -1823,7 +1823,7 @@ The inventory lists the contents of fly-outs and dialogs; the following controls
 | Cloud fonts (Free / Premium) | fonts on this computer; premium removed |
 | Catch up, @mentions, assign, comment filter by person, co-authoring presence, For Everyone tracking | removed (other people); comments stay as notes to self |
 | Add-ins, Online Video, Stock Images, Search on Web, OneDrive picture, Citations add-ins | removed; Citations ▾ keeps its slot with Claude's Insert Citation / Bibliography |
-| Dictate / Transcribe | removed (online speech service) |
+| Transcribe | removed (online speech service); Dictate restored 2026-12-02 through the dictation capability |
 | Help / Contact Support / Feedback / What's New (online) | Help and What's New are local text; Contact Support and Feedback removed |
 
 ## AI entry points (Rule 4)
@@ -2220,9 +2220,18 @@ Real Word for the web found 3 defects. All three are fixed in the sources (`fx1_
   - Print shows a message and an Export PDF button.
   - There is no ODT export.
   - Editor checks spelling and grammar with Claude.
-  - Dictate is deleted, because BUILD_GUIDE lists no speech or microphone capability.
+  - Dictate is kept: see "Round 3b" below.
   - Add-ins are deleted.
 - **Fixed on the way:**
   - Font Size on text that was already bold, italic or underlined set 36 pt instead of the chosen size, an older bug the matrix found.
   - The page now remembers its selection when it loses focus, so a ribbon box used right after selecting (Indent, Spacing, Font Size) always acts on that selection.
 - **Tests:** fix-word-ribbon/wmatrix.mjs, mirrored to research/alt-src/word/qa-r3. It covers widths 1920–400 × all tabs (including Table Design and Table Layout) × en/zh × light/dark × Classic/Single Line. It also checks Ask Claude open during a live resize, hit-tests every control in every collapsed group's flyout, uses Bold / Justify / Font size / Bullets ▾ / Heading 1 from wherever they are, opens hidden tabs from the chevron, and checks the shortcuts.
+
+### Round 3b (2026-12-02): restored controls
+
+- **Dictate** is back where Word has it: Home > Voice (语音), a big button after Editing. It is wired to the dictation code that was already in the app, through `claude.use("dictation")`. The click starts dictation, live words show in the "Listening…" chip, final text goes in at the cursor, and a second click stops it. The Voice group is hidden when the app is not given dictation. It collapses with the right-hand groups in narrow windows.
+- **Read Aloud** is back as a big button in Review > Speech (语音), through `claude.use("tts")`. It reads from the cursor or the selection, and a second click stops it. It is also still in Immersive Reader, and is hidden when the app has no voice.
+- **Help > Accessibility** (辅助功能) is back, in Word's Help tab. It opens the local accessibility notes.
+- These three had been unreachable since the layer-4 rebuild of 2026-12-01 (20e973a): Dictate and Read Aloud sat in a hidden holder, and Accessibility had no ribbon button. The round-3 ribbon rework (cf28c62) removed no control: a runtime diff of Version 10 against Version 11 differs only in the Ask Claude shortcut text.
+- **The title bar's app launcher and account picture are local**, so they stay. The launcher opens the start page (Word AI Alt Home) and creates a new document. The account card shows the local profile, lets you change your name (the author name on comments and tracked changes), and says there is no account.
+- Tests: research/alt-src/word/qa-r3/voice.mjs (21/21). The width matrix and review screenshots run with dictation and a voice present (test pages `?voice=1`; the stub is test-only).
