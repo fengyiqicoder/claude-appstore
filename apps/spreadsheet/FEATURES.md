@@ -10,7 +10,7 @@ Implementation values: **CODE** = hand-built, behaves like Excel · **AI** = the
 |---|---|---|
 | Start page | Welcome hero, Create blank workbook, Upload file, Create with a template (chips + search + carousel), My workbooks (Recent / Favorites / Shared with me, filter, Name · Opened · Owner, row ☆ and …, Show all workbooks), app launcher, account | Same order. Upload file opens a file from this computer; templates are six bundled ones; Recent and Favorites list workbooks saved on this computer; Owner is “Me”. App launcher, account, Shared with me and “Install Microsoft 365 apps” are removed |
 | Title bar | App launcher · Excel home link · file name · cloud “Saved” icon · Search (⌥Q) · Buy Microsoft 365 · Settings · account | App icon (opens the start page) · file name (click to rename) · “Saved on this computer” icon with a location flyout (red when the browser refuses storage) · Search (⌥Q, lists every command, falls through to “Ask Claude to …”) · Settings (local pane) |
-| Tab row | File (drop-down menu) · Home · Insert · Share · Page Layout · Formulas · Data · Review · View · Help · Draw + contextual Table Design / Chart / PivotTable; right: Comments · Catch up · ✎ Editing ▾ · Share ▾ | Same tabs and contextual tabs (green, shown when a table cell, a chart or a PivotTable cell is selected). Right: Comments (local comments pane) · ✎ Editing ▾ (Editing / Viewing) · green Share ▾ (save a copy / PDF / CSV / copy reference) · **✦ Ask Claude (⌘J / Ctrl+J)** in Copilot's place. Catch up is removed |
+| Tab row | File (drop-down menu) · Home · Insert · Share · Page Layout · Formulas · Data · Review · View · Help · Draw + contextual Table Design / Chart / PivotTable; right: Comments · Catch up · ✎ Editing ▾ · Share ▾ | Same tabs and contextual tabs (green, shown when a table cell, a chart or a PivotTable cell is selected). Right: Comments (local comments pane) · ✎ Editing ▾ (Editing / Viewing) · green Share ▾ (save a copy / PDF / CSV / copy reference) · **✦ Ask Claude (⌘⇧Y / Ctrl+Shift+Y)** in Copilot's place. Catch up is removed |
 | Ribbon | Single Line by default; chevron = Ribbon Display Options (Classic / Single Line; Always show / Show tabs only / Adjust automatically) | Same; Single Line by default, all five options |
 | Formula bar | Name Box ▾ · ✕ ✓ fx ▾ · formula · expand ⌄ | Same |
 | Grid | Select All, headers, green cell cursor + fill handle, table filter buttons, outline buttons, note/comment corners, chart handles | Same; comments = purple corner, notes = orange corner |
@@ -19,7 +19,7 @@ Implementation values: **CODE** = hand-built, behaves like Excel · **AI** = the
 | Page Setup | Full-window print preview with a Printer panel | Same (Print uses the browser's print dialog; “Export as PDF” saves a PDF) |
 
 ## Owner rules applied that change Excel's own behaviour
-- No Copilot exists on the free account the research used; **Ask Claude** sits where Copilot sits (tab row right) and opens with ⌘J / Ctrl+J. ⌘K / Ctrl+K stays Insert link, as in Excel.
+- No Copilot exists on the free account the research used; **Ask Claude** sits where Copilot sits (tab row right) and opens with ⌘⇧Y / Ctrl+Shift+Y. ⌘K / Ctrl+K stays Insert link, as in Excel.
 - Comments are kept as notes-to-self (one author: you). They are written to .xlsx as notes, so real Excel shows them as notes.
 - Show Changes lists the edits made on this computer (from the undo history), with time and cell; Version History is the local history.
 - Share (tab, ▾ and File menu) saves or copies on this computer; nothing is uploaded.
@@ -3050,7 +3050,7 @@ Columns: # (inventory order) · name en · name zh (Excel's own zh label; `—` 
 | 1886 | clear | — | button | few/occasional | inside a dialog/pane | **CODE** | code: picker / live mode / exact output / already hand-built, or a deterministic check |
 | 1887 | All shortcuts | — | combobox | few/occasional | inside a dialog/pane | **CODE** | code: picker / live mode / exact output / already hand-built, or a deterministic check |
 | 1888 | Show Overrides | — | toggle | few/occasional | inside a dialog/pane | **CODE** | code: picker / live mode / exact output / already hand-built, or a deterministic check |
-| 1889 | Copilot context button action | — | shortcut row (action + keys) | few/occasional | inside a dialog/pane | **LOCAL** | Ask Claude (⌘J) in Claude's slot |
+| 1889 | Copilot context button action | — | shortcut row (action + keys) | few/occasional | inside a dialog/pane | **LOCAL** | Ask Claude (⌘⇧Y) in Claude's slot |
 | 1890 | Convert the auto-detected range to data types | — | shortcut row (action + keys) | few/occasional | inside a dialog/pane | **REMOVED** | data types are an online service |
 | 1891 | Open context menu | — | shortcut row (action + keys) | few/occasional | inside a dialog/pane | **CODE** | code: picker / live mode / exact output / already hand-built, or a deterministic check |
 | 1892 | Open shortcuts dialog | — | shortcut row (action + keys) | few/occasional | inside a dialog/pane | **CODE** | code: picker / live mode / exact output / already hand-built, or a deterministic check |
@@ -3595,7 +3595,7 @@ App launcher and its 20 tiles · Account · Buy Microsoft 365 · Install Microso
 | Context menu ▸ Sort: Cell Color / Font Color / Formatting Icon On Top | sort the matching rows to the top | sort, copy |
 | PivotTable value ▸ Show Values As (6 ways), row label ▸ Subtotal, Repeat item labels, Blank line after each item, PivotTable > Show Details | helper column / rows with formulas, details sheet | setCells, fillFormula, insertRows, copy |
 | Search box (⌥Q) anything not a command | "Ask Claude to …" | all tools |
-| ✦ Ask Claude (tab row, ⌘J / Ctrl+J) | conversation about the current file and selection; can do anything any control does | all tools |
+| ✦ Ask Claude (tab row, ⌘⇧Y / Ctrl+Shift+Y) | conversation about the current file and selection; can do anything any control does | all tools |
 Every AI change is one undo step, shows the list of verified changes (✓/✕ per operation) with "Undo these changes"; a reply that claims a change nobody made shows "No changes were made to the workbook."; Stop cancels; a second request while one runs is refused; Viewing mode refuses before sending; without Claude the control says so.
 
 ## Known limits (stated honestly)
@@ -3621,7 +3621,7 @@ Every AI change is one undo step, shows the list of verified changes (✓/✕ pe
 | where | Excel for the web | here | why |
 |---|---|---|---|
 | tab row right | (no Copilot on the free account) | ✦ Ask Claude | owner rule: first-level Claude entry, where Copilot sits |
-| shortcuts | ⌘J free | ⌘J / Ctrl+J opens Claude | owner rule |
+| shortcuts | ⌘⇧Y / Ctrl+Shift+Y free (⌘J / Ctrl+J is Copilot in Excel) | ⌘⇧Y / Ctrl+Shift+Y opens Claude | owner rule |
 | Home | Add-ins group | not shown | the add-in store is online |
 | Data | Get & Transform Data, Data Types groups | not shown | online services |
 | View | New Window, Data Type Icons, Immersive Reader | not shown | owner decides / online |
@@ -3638,6 +3638,37 @@ Every AI change is one undo step, shows the list of verified changes (✓/✕ pe
 - **Table AutoExpansion**: typing in the row right below a table extends it (its own undo step, as in Excel); typing in the column to its right does not add a column yet.
 - **Function descriptions** in the autocomplete list and the argument card are this app's own wording, for about 140 common functions; other functions show their signature. The argument card lists the arguments without per-argument help text.
 - **Column widths and row heights** (QA r2, from the real Excel exchange): unset columns are Excel's default 64 px (8.43 characters); nothing is auto-fitted on open or paste; set widths are written as Excel characters ((px − 5) / 7, customWidth) and read back. Rows here are 20 px (15 pt, written as defaultRowHeight); a file whose default row height is 14.25 pt (Excel's Aptos Narrow default) still shows 20 px rows, 1 px taller than Excel.
+
+## Ribbon overflow fix (owner report, 2026-12-01)
+
+- **What was wrong**: at 920 px (installed app, dark) the Single Line ribbon row was a scrolling strip (row 866 px wide, content 1638 px) with a visible scrollbar under it and half controls cut off next to "…"; "…" only scrolled the strip. The Classic ribbon scrolled the same way when narrow. Excel for the web never scrolls the ribbon.
+- **Classic is the default** ribbon, as in Excel for the web; Single Line stays in Ribbon Display Options. Only a choice the user makes is remembered (new key `ribbonLayout`; the old `ribbon` key was written on every start, so it is ignored).
+- **Classic layout matched to the original at 1920 px** (bench/excel tab-*.jpg, zh-home.jpg and the owner's zh screenshot): fixed card height on every tab, labelled groups with separators (also after the last group), big buttons with the icon on top and two-line captions ("Format As / Table ▾"), Alignment as a 3 × 3 grid + separator + Wrap Text / Merge & Center, Editing as AutoSum / Clear stacked + big Sort & Filter and Find & Select, one big button per chart type (Insert, Chart), Data > Queries as big buttons and Sort Ascending / Descending stacked, View > Sheet View and Zoom with their captions, the Draw pens drawn as pens, the Ribbon Display Options chevron inside the card at the bottom right, Excel's thin ▾ chevrons.
+- **Icon colour accents** (own drawings, light and dark): yellow Fill Color bar and red Font Color bar that show the last colour used, amber Paste / Format Painter, red Conditional Formatting band, blue tables, green + / red × on Insert / Delete, green brush on Format and Cell Styles, blue chart bars, green refresh, and so on.
+- **Narrow windows, Classic**: groups that do not fit collapse from the right into one group button (group icon, name, ▾); its drop-down holds the group itself, so every control, drop-down, split button and combo box works from there. If even the group buttons do not fit, the rest are under "…".
+- **Narrow windows, Single Line**: controls that do not fit leave the row from the right end, one whole control at a time, and appear in the "…" drop-down in the same order (separators between groups); when everything fits there is no "…".
+- No scrollbar and no clipped control in either layout at any width; checked at 1600 / 1400 / 1280 / 1024 / 920 / 800 / 600 / 400 px, every tab incl. Table Design, en and zh, light and dark, with Ask Claude open and on resize (fix-excel-ribbon/verify.mjs), plus the screenshot comparison test against the original (ribcmp.mjs, mirrored to research/alt-src/excel/qa-r3/).
+- **Ask Claude shortcut** is ⌘⇧Y / Ctrl+Shift+Y (owner rule: Excel itself uses ⌘J / Ctrl+J for Copilot and ⌘K / Ctrl+K for Insert link; Shift+Y is not used by Excel on any platform per Microsoft's shortcut list, nor by Chrome, Safari, macOS or Windows). ⌘J no longer opens Claude.
+
+### Round 2: the same interface, control by control (owner standard, 2026-12-01)
+
+- **Measured layout**: every group of the Classic ribbon has the original's width and every control the original's position (1920 px, from bench/excel tab-*.jpg, zh-home.jpg and the owner's zh screenshot). The table is generated by a fitter (`x5/x5fit.css`, from fix-excel-ribbon/r2/fit.mjs) and applies to Classic only; narrow windows still collapse groups from the right.
+- **Window chrome at the original's positions**: title bar 46 px (logo at 61, name at 107, search box 734–1186 with its placeholder at 781, Settings at 1840; the app launcher, Buy Microsoft 365 and account picture are removed), tab row 36 px with Excel's tab spacing (the selected tab keeps its width), Comments · Ask Claude (in Catch up's slot) · Editing ▾ · Share ▾ at Excel's sizes, formula bar boxes at y 188 (Name Box 8–130 with its ▾ inside, × ✓ fx box 140–226, formula box from 235).
+- **Grid as Excel for the web draws a new workbook**: default columns 72 px, rows 18 px, row header 43 px with right-aligned numbers, 14.5 px header letters, and columns always reach the right edge of the window. Display only: unset widths and heights are still not written to the .xlsx.
+- **Type and icons**: ribbon text in the system face at the sizes that give Excel's text widths (labels 11.25–11.5 px, group captions 9.75 px, tabs 13.5 px); thin chevrons; Excel-style combo boxes for font name, size and number format (the font box shows "Aptos Narrow", also in Chinese); redrawn silhouettes after the original (alignment boxes, "ab" strikethrough, slanted I, % and comma, decimal buttons with blue arrows, Conditional Formatting / Format as Table / Cell Styles, Insert / Delete / Format cells, chart types, Formulas function-category books, Share / Review / Data / View icons, Draw pens).
+- **Phonetic Guide (拼音指南)** shows in Chinese at the end of the Font group, as in Excel; it asks Claude to add pinyin (AI row).
+- **Greyed as in the original** when the state does not allow the command: Previous / Next Comment without comments, Delete Comment without one in the active cell, Pause Protection on an unprotected sheet, Sheet View Save / Options / Exit View in the Default view, Refresh outside a PivotTable, Slicer outside a table or PivotTable, Clear / Reapply without a filter, Breaks at A1 without page breaks, Show Details outside PivotTable values.
+- **Test**: fix-excel-ribbon/r2/cmp2.mjs + cmp2.py (mirrored to research/alt-src/excel/qa-r3/) compares every control's ink box with the original's at ±3 px (order-preserving matching per ribbon row), separators, grid lines and region image difference, for 14 references, and writes marked pairs. Remaining deltas are listed in the QA report (qa-r3/residuals.txt).
+
+### Round 3 (2026-12-01)
+- Home (English and Chinese), Insert, Share, Page Layout, Formulas, Help, Draw and Chart match the original control by control at ±3 px at 1920 px (per-control test, qa-r3/r2/cmp2.mjs). The Font row and the Draw pens are placed on the original's measured ink positions; the formula bar's fx is drawn; × and ✓ are as light as Excel's; greyed controls use Excel's grey for icon and caption separately; Merge & Center is greyed inside a table, as in Excel.
+- Table and PivotTable style galleries are drawn as Excel's previews (coloured header row with white dashes, banded rows, coloured bottom rule) in a framed strip; the Draw pens stand on Excel's 76 px pitch.
+
+### Round 4 (2026-12-02): Classic at narrow widths, as Excel for the web shrinks it
+- The Classic ribbon never scrolls and never shows "…". As the window narrows it steps down like the original (bench/office-narrow/excel): first the small buttons lose their captions (Cut / Copy / Format Painter, Wrap Text, Merge & Center, AutoSum, Clear) and Styles and Cells become three small labelled rows; then Sort & Filter and Find & Select become small icons (2 × 2); then Font re-flows to three rows, the number-format box narrows and Styles turns icon-only; then Number, Styles, Cells and Editing collapse together into big group buttons (icon, name, chevron); then Font and Alignment. Undo and Clipboard never collapse on Home. Other tabs collapse from the right.
+- A collapsed group opens as a vertical labelled menu (as 数字 at 920 in the original); every control keeps its caption there and works as in the row.
+- Tabs that do not fit move into a chevron after the last visible tab; picking one opens it. Comments · Ask Claude · Editing · Share size to their text (Chinese captions are no longer clipped) and drop to icons in narrow windows; Comments stays visible at 760.
+- The measured 1920 layout table applies only while the ribbon fits; the per-control screenshot test is kept as an optional tool, not a gate.
 
 ## Quadrant-one test matrix
 
