@@ -626,3 +626,45 @@ Done by someone who did not build the app, with a new suite (research/alt-src/th
 | Removed features | names of every networked / system row absent in en and zh menus, context menus, Settings, dialogs, Quick Find | | pass | — |
 
 Not tested here: answers of the real Claude; the real installed window (only a stub of the desktop capability); file exchange with the real Things (last gate, main session); a real Things `main.sqlite`.
+
+## Independent QA r2 (2026-12-02)
+
+Done by someone who built neither the app nor the r1 suite, with a new suite (research/alt-src/things/qa-r2/, `run-all.sh`): Playwright (channel chrome, headless, localhost with `text/html; charset=utf-8`), real mouse and keyboard, CDP IME composition, faked clock (`page.clock`), time-zone emulation, stubbed Claude that calls the app's own tools, stubbed desktop capability. Aimed at what r1 covered thinly: long sessions, time, the open card, drag precision, data safety, Claude targets, every menu item.
+
+**Result on the final build: 4,279 checks, 0 fail** (r1-random 3 seeds × 330 real-UI operations with ⌘Z/⇧⌘Z checked against the test's own snapshots after every changing step and 11 reloads each: 3,670 · r2 two windows 11 · r3 clock 49 · r4 card + popovers + IME 124 · r5 drag 26 · r6 data safety 32 · r7 Claude 93 · r8 menus 30 · r9 layout 244).
+
+### Found and fixed
+| severity | bug | fix |
+|---|---|---|
+| P0 | Undo / redo put back a copy of the whole library. With two windows open, ⌘Z in one window deleted the to-dos the other window had added or edited, and the deletion synced back to that window. It also removed repeat copies made at midnight. | a step keeps and restores only the records it changed |
+| P0 | Stored data that couldn't be read (a damaged save) started the app empty with no explanation, and after that nothing could be saved ("Couldn't save your latest changes") | the unreadable copy is kept (`db.unreadable-…`), a banner explains and offers Restore, saving works |
+| P0 | Silent caps: a library over 50,000 records lost the rest at the next start; Things JSON import kept only 20,000 items and CSV 20,000 rows | caps raised (2,000,000 on load, 500,000 on import) |
+| P1 | Undoing an Ask Claude step also removed what the person typed in the list while Claude was working | Claude's step holds only what its operations changed |
+| P1 | Ask Claude: a query with a blank text filter (`{"text":"   "}`) matched every item, so one tool call could trash the library | refused with a reason |
+| P1 | Double-clicking another row while a card was open opened the wrong to-do (the rows slide up when the card closes) | the clicked row is opened |
+| P1 | Deleting the open copy of an "after completion" repeating to-do stopped the repeat for good | deleting it schedules the next copy, like completing |
+| P2 | Logging after a completion was folded into whatever undo step was on top | folded into the step that completed the item |
+| P2 | Tags popover ran off the bottom for the last rows (Manage Tags… unreachable) | placed after the list is drawn |
+| P2 | Esc did not cancel a drag | cancels, nothing moves |
+| P2 | Undo history held two copies of the library per step: 250 MB at 5,000 to-dos | about 1% of that |
+| P2 | Importing Things JSON into a library with nested tags duplicated the tag | matched by name |
+| P2 | Things JSON export dropped repeating to-dos that had no open copy, though the dialog says they come in as plain to-dos | exported as plain to-dos |
+| P2 | Own CSV round trip: the anti-formula apostrophe stayed in titles starting with - + = @; canceled logged items came back completed; project deadline and tags lost | fixed |
+| P3 | Bottom toolbar icons smaller than the original's | sizes measured from the reference |
+
+### Still open (P2/P3)
+- P2 (cannot test with the stub): in the installed app Edit ▸ Undo / Redo / Cut / Copy / Paste / Select All are system roles. Whether Edit ▸ Undo clicked with the mouse undoes a list action depends on the platform; the keyboard path works. Check in the real installed app.
+- P3: CSV: a tag name containing a comma is split in two; logged items without a list come back as logged Inbox items.
+- P3: two projects with the same name: Claude's move by name picks the first.
+- P3: reminder notifications have no click callback in the capability, so clicking one only brings the app forward; the in-page reminder card's Show opens the item.
+- P3: completing an item and changing it again within ~2 s: undoing the second change shows it unlogged until the next day's logging.
+- P3: sidebar "New List" text looks heavier than the original's.
+- Observations, not bugs: zh "周三"/"星期三" said on a Wednesday means today (en "wed" means next Wednesday); changing Week starts on shifts "every 2 weeks" schedules to the new week boundary.
+
+### Coverage
+- Time: midnight while open (Today, Upcoming, sidebar count, deadline pull-in, card open over midnight), after-completion repeats over days, cancel/delete of copies, month ends / last day / Feb 29 / days 30+31 in February, end dates, missed weekly copies, week start, DST and odd zones (New York, Santiago, Lord Howe, Kolkata, Kiritimati, St John's), "tomorrow" at 23:30, reminders once / not after reload / Show.
+- Card: every open/close path, focus, Return to notes, checklist Return/Backspace/paste/drag/tick, Markdown and links, tag autocompletion; When/Deadline/Move/Tags popovers at first/middle/last row at 7 window sizes; IME in title, notes, checklist, When, Tags, Move, heading, project title, Quick Find, Quick Entry, Ask.
+- Data: backup → wipe → restore exact for every field; Things JSON and CSV round trips; double import; 7 hostile files; 50,000-item import; damaged storage; quota; 5,000 to-dos (lists open < 120 ms, typing p90 < 60 ms, complete/undo < 500 ms).
+- Menus: every native menu item in en and zh clicked in four states (effect, or greyed in that state); every context-menu item of row, Trash row, sidebar project/area/Trash, heading, project menu.
+
+Not tested: answers of the real Claude; the real installed window (stub only); file exchange with the real Things.
