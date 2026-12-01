@@ -167,3 +167,15 @@ Principle (owner approved): the control keeps the original's position and label;
 - **Excel:** View > New Window deleted; printing as in Word (PDF); comments are single-author notes without reply threads; shapes exported as pictures (known limit); sheet protection without password.
 - **PowerPoint:** Presenter View in the same window as the show; presenter Camera button deleted.
 - **Things:** of the 48 system-integration rows, what an installed desktop app can do (global shortcuts, notifications, menu bar item) is built LOCAL; what it cannot (Reminders import, Calendar events, Shortcuts app, URL scheme from other apps, share sheet) is deleted.
+
+### Photo product (Jellykit image tools): owner decisions (2026-12-01)
+
+1. Lightweight editor on the Jellykit Photo Editor layout; not a Photoshop/Photopea-class product, and the "PS gap" (selections, masks, curves, healing, blend modes…) is NOT closed.
+2. Name: our own generic name in the style of "Photo Editor" (zh "照片编辑器"), like "PDF Editor".
+3. Menu row: design our own (the original has none) to hold the folded-in tools.
+4. Screenshot Studio and the mockups go into Frame & border, not a separate mode.
+5. The original's defects are fixed (transparency loss, no-op defaults, dead controls, Esc, GIF handling, formats).
+6. Camera photo and screen recording are deleted (owner wrote "单调"; read as 删掉, to be confirmed).
+7. Neighbouring tools included: social size presets, colour picker, gradient, opening SVG, EXIF viewer/remover; QR and barcode not included for now.
+8. Projects can be saved locally as a downloadable project file (in addition to recovery in the browser).
+9. Export has a "keep metadata" option (default as the original: strip).
