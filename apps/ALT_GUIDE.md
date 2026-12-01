@@ -122,3 +122,17 @@ Read `apps/TEST_STANDARD.md` (all of it, including 2.6 deep test) and `apps/TEST
 - 2026-11-30: **Build order and which original to study (owner):** Word, Excel, PowerPoint (web versions) -> Things (desktop) -> Figma (desktop) -> Miro (web) -> Acrobat (desktop) -> DeepL (desktop) -> Grammarly (desktop). Step 1 of the workflow (live inventory of the original's controls) runs ahead, asynchronously, for all of them; briefs in the scratch folder `bench/_brief/`.
 - 2026-12-01: **Acrobat AI Alt, DeepL AI Alt and Grammarly AI Alt are dropped from the first batch** (`apps/pdf-chat`, `apps/translator`, `apps/grammar-checker`; keep folders and sources untouched; no work, no tests, no store listing). The first batch is 8 apps: Word, Excel, PowerPoint; Notion; Xmind; Things; Figma, Miro. Build order is now Word, Excel, PowerPoint (web) -> Things (desktop) -> Figma (desktop) -> Miro (web).
 - 2026-11-30: **Two serial lanes (owner).** Research lane: step 1 (live inventory) for one app at a time, in the build order, running ahead. Build lane: steps 2-6 for one app at a time, start to finish (strike networked controls -> quadrant -> build -> independent QA -> after-build steps and publish), starting an app only when its step 1 is done; if the next app's step 1 is not ready, the build lane waits. Never two researches at once, never two builds at once.
+
+## Owner decisions per app (2026-12-01)
+
+**Miro AI Alt**
+1. Integration-only areas are deleted entirely (third-party connectors, marketplace, Google Drive, embed, interactive display, video call / Talktrack, Engage activities and the integration items in the Tools panel).
+2. Timer, Voting, Private mode, Assign status and Save as template are built as LOCAL features (they are paywalled in the original; ours work on this computer).
+3. Translate and "Convert to ..." go to Claude (AI behind the same control).
+4. The recent-tool slot and pin-to-toolbar are NOT built.
+
+**Figma AI Alt**
+1. Build the first two modes only: Draw and Design. Motion and Dev Mode are not built in this version.
+2. Video fill, Shader, Make an image, Build this with code, Add motion, Prototype with Agent: a local replacement where code can do it, otherwise Claude behind the same control.
+3. Present is the in-app Preview overlay, not a separate window.
+4. Context menus keep the older useful items (Select layer, Move to page, Cut ...) in addition to the current ones.
