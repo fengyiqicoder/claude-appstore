@@ -4,7 +4,7 @@ A lightweight photo editor on the original's Photo Editor layout (tool rail · c
 
 ## Counts
 
-Inventory rows accounted for: **2605** (every row of the research inventory: site shell, Photo Editor, the other 98 image pages, 38 neighbour tools). By status: **CODE** 2468 · **OUT OF SCOPE** 112 · **REMOVED** 15 · **LOCAL** 8 · **AI** 2.
+Inventory rows accounted for: **2605** (every row of the research inventory: site shell, Photo Editor, the other 98 image pages, 38 neighbour tools). By status: **CODE** 2469 · **OUT OF SCOPE** 111 · **REMOVED** 15 · **LOCAL** 8 · **AI** 2.
 "Many users + frequent" (quadrant one) rows: 120; all are CODE (QA r1 corrected this: the ⌘K search rows had been marked out of scope; the command search now exists).
 Tool pages repeat shared engines (20 effect pages show the same 21 effects), so one built control accounts for many rows.
 
@@ -25,7 +25,7 @@ Claude features (AI) are listed separately below: they sit behind the controls w
 
 ## Menu row (our own design)
 
-- **File**: Open… ⌘O · Open recent ▸ · New blank image… · New gradient or background… · New placeholder image… · Try a sample photo · Save project ⌘S · Save project as file… ⌘⇧S · Open project file… · Export… ⌘E · Copy image ⌘⇧C · Export as ▸ (Icons… · Tiles… · Base64 data URL… · ASCII art… · Animation frames) · Batch process… · Combine images… · Make an animated GIF… · Photo info (EXIF)… ⌘I · Close image ⌘⇧W
+- **File**: Open… ⌘O · Open recent ▸ · New ▸ (New blank image… · New gradient or background… · New placeholder image…) · Try a sample photo · Save project ⌘S · Save project as file… ⌘⇧S · Open project file… · Export… ⌘E · Copy image ⌘⇧C · Export as ▸ (Icons… · Tiles… · Base64 data URL… · ASCII art… · Animation frames (ZIP, edits applied, frames.json timing)) · Several images ▸ (Batch process… · Combine images… · Make an animated GIF…) · Photo info (EXIF)… ⌘I · Close image ⌘⇧W
 - **Edit**: Undo · Redo · History… · Copy / Paste / Duplicate / Delete layer · Deselect · Reset all edits · Settings… ⌘,
 - **Image**: Crop, rotate & perspective · Rotate · Flip · Resize… ⌘⌥I · Social sizes ▸ (14) · Adjust · Filters & effects · Auto-enhance with Claude… · Remove background… · Background fill… · Watermark… · Frame & border · Colour picker · Palette from image · Gradient…
 - **Layer**: Text · Rectangle · Ellipse · Arrow · Line · Stickers · Brush · Blur & redact · Add image layer… · Add gradient layer… · Meme text · Caption bar · Duplicate · Delete · Rename · Bring to front / Move up / Move down / Send to back · Hide · Lock · Layers
@@ -539,113 +539,113 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | AVIF TO JPG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 9 | Quality | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 10 | Background | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 11 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 12 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 13 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
+| 1 | AVIF TO JPG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 9 | Quality | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 10 | Background | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 11 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 12 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 13 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
 
 ### Tool pages: AVIF TO PNG (/tools/avif-to-png/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | AVIF TO PNG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 9 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 10 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 11 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
+| 1 | AVIF TO PNG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 9 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 10 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 11 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
 
 ### Tool pages: BACKGROUND GENERATOR (/tools/background-generator/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | BACKGROUND GENERATOR: page itself (tool entry) | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 2 | DESIGN | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 3 | JPG | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 4 | PNG | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 5 | Generated background preview | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 6 | STYLE | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 1 | BACKGROUND GENERATOR: page itself (tool entry) | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 2 | DESIGN | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 3 | JPG | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 4 | PNG | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 5 | Generated background preview | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 6 | STYLE | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
 | 7 | Solid Linear gradient Radial gradient Mesh gradient Noise / grain Dots Grid Stripes Diagonal lines Checkerboar | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
-| 8 | Shuffle | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 9 | COLORS | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 10 | Palette 1 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 11 | Palette 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 12 | Palette 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 13 | Palette 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 14 | Palette 5 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 15 | Palette 6 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 16 | Background | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 17 | Remove color 1 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 18 | Color 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 19 | Remove color 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 20 | Color 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 21 | Remove color 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 22 | Color 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 23 | Remove color 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 24 | Add color | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 25 | SIZE | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 26 | Size preset | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 27 | Width | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 28 | Height | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 8 | Shuffle | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 9 | COLORS | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 10 | Palette 1 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 11 | Palette 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 12 | Palette 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 13 | Palette 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 14 | Palette 5 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 15 | Palette 6 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 16 | Background | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 17 | Remove color 1 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 18 | Color 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 19 | Remove color 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 20 | Color 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 21 | Remove color 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 22 | Color 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 23 | Remove color 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 24 | Add color | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 25 | SIZE | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 26 | Size preset | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 27 | Width | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 28 | Height | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
 
 ### Tool pages: BATCH COMPRESSOR (/tools/batch-compress/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | BATCH COMPRESSOR: page itself (tool entry) | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 2 | Add | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 3 | Process N images | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 5 | Same | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 6 | PNG | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 7 | JPEG | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 8 | WebP | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 9 | AVIF | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 10 | Quality | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 11 | Background | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 12 | RESIZE | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 13 | None | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 14 | Max size | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 15 | Percent | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 16 | Exact | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 17 | FILE NAMES | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 18 | Suffix | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 1 | BATCH COMPRESSOR: page itself (tool entry) | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 2 | Add | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 3 | Process N images | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 5 | Same | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 6 | PNG | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 7 | JPEG | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 8 | WebP | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 9 | AVIF | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 10 | Quality | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 11 | Background | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 12 | RESIZE | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 13 | None | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 14 | Max size | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 15 | Percent | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 16 | Exact | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 17 | FILE NAMES | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 18 | Suffix | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
 
 ### Tool pages: BATCH CONVERTER (/tools/batch-convert/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | BATCH CONVERTER: page itself (tool entry) | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 2 | Add | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 3 | Process N images | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 5 | Same | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 6 | PNG | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 7 | JPEG | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 8 | WebP | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 9 | AVIF | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 10 | Quality | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 11 | RESIZE | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 12 | None | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 13 | Max size | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 14 | Percent | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 15 | Exact | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 16 | FILE NAMES | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 17 | Suffix | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 1 | BATCH CONVERTER: page itself (tool entry) | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 2 | Add | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 3 | Process N images | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 5 | Same | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 6 | PNG | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 7 | JPEG | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 8 | WebP | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 9 | AVIF | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 10 | Quality | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 11 | RESIZE | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 12 | None | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 13 | Max size | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 14 | Percent | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 15 | Exact | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 16 | FILE NAMES | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 17 | Suffix | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
 
 ### Tool pages: BATCH CROP TO RATIO (/tools/batch-crop/)
 
@@ -688,50 +688,50 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | BATCH IMAGE PROCESSOR: page itself (tool entry) | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 2 | FILES | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 3 | Add | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 4 | Process N images | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 5 | OUTPUT FORMAT | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 6 | Same | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 7 | PNG | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 8 | JPEG | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 9 | WebP | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 10 | AVIF | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 11 | Quality | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 12 | Background | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 13 | RESIZE | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 14 | None | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 15 | Max size | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 16 | Percent | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 17 | Exact | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 18 | Longest side (px) | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 19 | FILE NAMES | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 20 | Suffix | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 1 | BATCH IMAGE PROCESSOR: page itself (tool entry) | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 2 | FILES | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 3 | Add | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 4 | Process N images | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 5 | OUTPUT FORMAT | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 6 | Same | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 7 | PNG | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 8 | JPEG | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 9 | WebP | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 10 | AVIF | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 11 | Quality | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 12 | Background | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 13 | RESIZE | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 14 | None | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 15 | Max size | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 16 | Percent | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 17 | Exact | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 18 | Longest side (px) | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 19 | FILE NAMES | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 20 | Suffix | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
 
 ### Tool pages: BATCH RESIZE (/tools/batch-resize/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | BATCH RESIZE: page itself (tool entry) | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 2 | Add | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 3 | Process N images | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 5 | Same | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 6 | PNG | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 7 | JPEG | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 8 | WebP | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 9 | AVIF | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 10 | Quality | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 11 | Background | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 12 | RESIZE | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 13 | None | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 14 | Max size | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 15 | Percent | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 16 | Exact | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 17 | Longest side (px) | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 18 | FILE NAMES | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
-| 19 | Suffix | many / occasional | CODE | File > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 1 | BATCH RESIZE: page itself (tool entry) | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 2 | Add | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 3 | Process N images | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 5 | Same | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 6 | PNG | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 7 | JPEG | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 8 | WebP | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 9 | AVIF | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 10 | Quality | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 11 | Background | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 12 | RESIZE | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 13 | None | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 14 | Max size | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 15 | Percent | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 16 | Exact | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 17 | Longest side (px) | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 18 | FILE NAMES | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
+| 19 | Suffix | many / occasional | CODE | File > Several images > Batch process… (format, quality, background, resize, metadata, suffix, ZIP) |
 
 ### Tool pages: BATCH ROTATE (/tools/batch-rotate/)
 
@@ -812,17 +812,17 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | BMP TO PNG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 9 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 10 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 11 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
+| 1 | BMP TO PNG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 9 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 10 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 11 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
 
 ### Tool pages: BROWSER MOCKUP (/tools/browser-mockup/)
 
@@ -986,57 +986,57 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | CONTACT SHEET: page itself (tool entry) | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 2 | Clear | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 3 | Download | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 4 | GRID | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 5 | Columns | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 6 | Cell size | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 7 | Spacing | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 8 | Show file names | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 9 | Title (optional) | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 10 | Background | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 11 | OUTPUT | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 12 | JPEG | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 13 | PNG | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 14 | WebP | few / occasional | CODE | File > Combine images… > Grid with file names |
-| 15 | Add images (N) | few / occasional | CODE | File > Combine images… > Grid with file names |
+| 1 | CONTACT SHEET: page itself (tool entry) | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 2 | Clear | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 3 | Download | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 4 | GRID | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 5 | Columns | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 6 | Cell size | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 7 | Spacing | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 8 | Show file names | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 9 | Title (optional) | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 10 | Background | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 11 | OUTPUT | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 12 | JPEG | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 13 | PNG | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 14 | WebP | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
+| 15 | Add images (N) | few / occasional | CODE | File > Several images > Combine images… > Grid with file names |
 
 ### Tool pages: CSS PATTERN GENERATOR (/tools/css-pattern-generator/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
 | 1 | CSS PATTERN GENERATOR: page itself (tool entry) | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
-| 2 | DESIGN | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 2 | DESIGN | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
 | 3 | Copy CSS | few / occasional | CODE | gradient dialog: Copy CSS |
-| 4 | JPG | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 5 | PNG | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 6 | Generated background preview | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 7 | STYLE | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 4 | JPG | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 5 | PNG | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 6 | Generated background preview | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 7 | STYLE | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
 | 8 | Solid Linear gradient Radial gradient Mesh gradient Noise / grain Dots Grid Stripes Diagonal lines Checkerboar | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
 | 9 | Scale | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
 | 10 | Weight | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
-| 11 | Angle | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 12 | COLORS | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 13 | Palette 1 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 14 | Palette 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 15 | Palette 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 16 | Palette 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 17 | Palette 5 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 18 | Palette 6 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 19 | Background | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 20 | Remove color 1 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 21 | Color 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 22 | Remove color 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 23 | Color 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 24 | Remove color 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 25 | Color 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 26 | Remove color 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 27 | Add color | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 28 | SIZE | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 29 | Size preset | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 30 | Width | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 31 | Height | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 11 | Angle | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 12 | COLORS | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 13 | Palette 1 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 14 | Palette 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 15 | Palette 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 16 | Palette 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 17 | Palette 5 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 18 | Palette 6 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 19 | Background | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 20 | Remove color 1 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 21 | Color 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 22 | Remove color 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 23 | Color 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 24 | Remove color 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 25 | Color 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 26 | Remove color 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 27 | Add color | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 28 | SIZE | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 29 | Size preset | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 30 | Width | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 31 | Height | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
 
 ### Tool pages: DUOTONE EFFECT (/tools/duotone-generator/)
 
@@ -1273,39 +1273,39 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | GIF MAKER: page itself (tool entry) | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 2 | Add frames | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 3 | Make GIF | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 4 | Live preview | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 5 | TIMING | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 6 | Frame duration | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 7 | Loop forever | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 8 | SIZE | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 9 | Width | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 10 | Fit | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 11 | Fill | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 12 | 64 | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 13 | 128 | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 14 | 256 | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 15 | FRAMES · 3 | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 16 | Move up | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
-| 17 | Move down | many / occasional | CODE | File > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 1 | GIF MAKER: page itself (tool entry) | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 2 | Add frames | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 3 | Make GIF | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 4 | Live preview | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 5 | TIMING | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 6 | Frame duration | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 7 | Loop forever | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 8 | SIZE | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 9 | Width | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 10 | Fit | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 11 | Fill | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 12 | 64 | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 13 | 128 | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 14 | 256 | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 15 | FRAMES · 3 | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 16 | Move up | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
+| 17 | Move down | many / occasional | CODE | File > Several images > Make an animated GIF… (frames from files and the open photo, size, delay, loop, fit) |
 
 ### Tool pages: GIF TO PNG (/tools/gif-to-png/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | GIF TO PNG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 9 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 10 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 11 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
+| 1 | GIF TO PNG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 9 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 10 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 11 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
 
 ### Tool pages: GRAYSCALE IMAGE (/tools/grayscale-image/)
 
@@ -1500,27 +1500,27 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | IMAGE COMBINER: page itself (tool entry) | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 2 | Clear | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 3 | Download | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 4 | LAYOUT | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 5 | Side by side | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 6 | Stacked | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 7 | Match heights | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 8 | Top | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 9 | Center | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 10 | Bottom | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 11 | Gap | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 12 | Transparent background | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 13 | Background | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 14 | PNG | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 15 | JPEG | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 16 | WebP | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 17 | ORDER (N) | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 18 | Move up | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 19 | Move down | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 20 | Remove | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
-| 21 | Add images | many / occasional | CODE | File > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 1 | IMAGE COMBINER: page itself (tool entry) | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 2 | Clear | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 3 | Download | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 4 | LAYOUT | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 5 | Side by side | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 6 | Stacked | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 7 | Match heights | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 8 | Top | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 9 | Center | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 10 | Bottom | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 11 | Gap | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 12 | Transparent background | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 13 | Background | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 14 | PNG | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 15 | JPEG | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 16 | WebP | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 17 | ORDER (N) | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 18 | Move up | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 19 | Move down | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 20 | Remove | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
+| 21 | Add images | many / occasional | CODE | File > Several images > Combine images… (side by side / stacked / grid, gap, background, same size) |
 
 ### Tool pages: IMAGE COMPARE (/tools/image-compare/)
 
@@ -1560,18 +1560,18 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | IMAGE CONVERTER: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 9 | Quality | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 10 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 11 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 12 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
+| 1 | IMAGE CONVERTER: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 9 | Quality | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 10 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 11 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 12 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
 
 ### Tool pages: IMAGE CROPPER (/tools/image-crop/)
 
@@ -2161,34 +2161,34 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | JPG TO PNG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 9 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 10 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 11 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
+| 1 | JPG TO PNG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 9 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 10 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 11 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
 
 ### Tool pages: JPG TO WEBP (/tools/jpg-to-webp/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | JPG TO WEBP: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 9 | Quality | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 10 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 11 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 12 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
+| 1 | JPG TO WEBP: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 9 | Quality | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 10 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 11 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 12 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
 
 ### Tool pages: LAPTOP MOCKUP (/tools/laptop-mockup/)
 
@@ -2328,103 +2328,103 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | MESH GRADIENT GENERATOR: page itself (tool entry) | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 2 | DESIGN | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 3 | JPG | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 4 | PNG | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 5 | Generated background preview | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 6 | STYLE | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 1 | MESH GRADIENT GENERATOR: page itself (tool entry) | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 2 | DESIGN | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 3 | JPG | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 4 | PNG | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 5 | Generated background preview | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 6 | STYLE | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
 | 7 | Solid Linear gradient Radial gradient Mesh gradient Noise / grain Dots Grid Stripes Diagonal lines Checkerboar | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
-| 8 | Shuffle | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 9 | COLORS | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 10 | Palette 1 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 11 | Palette 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 12 | Palette 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 13 | Palette 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 14 | Palette 5 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 15 | Palette 6 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 16 | Background | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 17 | Remove color 1 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 18 | Color 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 19 | Remove color 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 20 | Color 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 21 | Remove color 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 22 | Color 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 23 | Remove color 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 24 | Add color | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 25 | SIZE | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 26 | Size preset | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 27 | Width | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 28 | Height | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 8 | Shuffle | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 9 | COLORS | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 10 | Palette 1 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 11 | Palette 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 12 | Palette 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 13 | Palette 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 14 | Palette 5 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 15 | Palette 6 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 16 | Background | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 17 | Remove color 1 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 18 | Color 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 19 | Remove color 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 20 | Color 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 21 | Remove color 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 22 | Color 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 23 | Remove color 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 24 | Add color | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 25 | SIZE | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 26 | Size preset | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 27 | Width | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 28 | Height | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
 
 ### Tool pages: NOISE TEXTURE GENERATOR (/tools/noise-texture-generator/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
 | 1 | NOISE TEXTURE GENERATOR: page itself (tool entry) | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
-| 2 | DESIGN | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 3 | JPG | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 4 | PNG | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 5 | Generated background preview | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 6 | STYLE | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 2 | DESIGN | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 3 | JPG | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 4 | PNG | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 5 | Generated background preview | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 6 | STYLE | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
 | 7 | Solid Linear gradient Radial gradient Mesh gradient Noise / grain Dots Grid Stripes Diagonal lines Checkerboar | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
 | 8 | Weight | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
-| 9 | Shuffle | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 10 | COLORS | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 11 | Palette 1 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 12 | Palette 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 13 | Palette 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 14 | Palette 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 15 | Palette 5 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 16 | Palette 6 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 17 | Background | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 18 | Remove color 1 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 19 | Color 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 20 | Remove color 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 21 | Color 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 22 | Remove color 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 23 | Color 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 24 | Remove color 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 25 | Add color | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 26 | SIZE | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 27 | Size preset | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 28 | Width | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 29 | Height | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 9 | Shuffle | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 10 | COLORS | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 11 | Palette 1 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 12 | Palette 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 13 | Palette 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 14 | Palette 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 15 | Palette 5 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 16 | Palette 6 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 17 | Background | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 18 | Remove color 1 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 19 | Color 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 20 | Remove color 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 21 | Color 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 22 | Remove color 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 23 | Color 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 24 | Remove color 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 25 | Add color | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 26 | SIZE | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 27 | Size preset | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 28 | Width | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 29 | Height | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
 
 ### Tool pages: PATTERN GENERATOR (/tools/pattern-generator/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
 | 1 | PATTERN GENERATOR: page itself (tool entry) | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
-| 2 | DESIGN | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 2 | DESIGN | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
 | 3 | Copy CSS | few / occasional | CODE | gradient dialog: Copy CSS |
-| 4 | JPG | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 5 | PNG | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 6 | Generated background preview | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 7 | STYLE | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 4 | JPG | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 5 | PNG | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 6 | Generated background preview | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 7 | STYLE | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
 | 8 | Solid Linear gradient Radial gradient Mesh gradient Noise / grain Dots Grid Stripes Diagonal lines Checkerboar | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
 | 9 | Scale | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
 | 10 | Weight | few / occasional | OUT OF SCOPE | pattern and noise textures are not built; gradients and mesh are (open QA r1 item, owner asked for the image tools) |
-| 11 | COLORS | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 12 | Palette 1 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 13 | Palette 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 14 | Palette 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 15 | Palette 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 16 | Palette 5 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 17 | Palette 6 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 18 | Background | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 19 | Remove color 1 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 20 | Color 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 21 | Remove color 2 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 22 | Color 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 23 | Remove color 3 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 24 | Color 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 25 | Remove color 4 | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 26 | Add color | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 27 | SIZE | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 28 | Size preset | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 29 | Width | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
-| 30 | Height | few / occasional | CODE | File > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 11 | COLORS | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 12 | Palette 1 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 13 | Palette 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 14 | Palette 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 15 | Palette 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 16 | Palette 5 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 17 | Palette 6 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 18 | Background | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 19 | Remove color 1 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 20 | Color 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 21 | Remove color 2 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 22 | Color 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 23 | Remove color 3 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 24 | Color 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 25 | Remove color 4 | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 26 | Add color | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 27 | SIZE | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 28 | Size preset | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 29 | Width | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
+| 30 | Height | few / occasional | CODE | File > New > New gradient or background… (solid, linear, radial, conic, mesh; presets; up to 8 colours; size presets) |
 
 ### Tool pages: EXTRACT PDF IMAGES (/tools/pdf-images/)
 
@@ -2593,61 +2593,61 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | PLACEHOLDER IMAGE GENERATOR: page itself (tool entry) | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 2 | Download | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 3 | SIZE | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 4 | Custom Open Graph 1200×630 Full HD 1920×1080 Square 1080×1080 Story 1080×1920 Avatar 400×400 Card 800×600 Lead | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 5 | Width | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 6 | Height | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 7 | LOOK | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 8 | Text | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 9 | Background | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 10 | Text | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 11 | None | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 12 | Cross | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 13 | Grid | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 14 | FORMAT | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 15 | PNG | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 16 | JPG | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 17 | WebP | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 18 | SVG | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 19 | Copy SVG | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
-| 20 | Copy data URI | few / occasional | CODE | File > New placeholder image… (size, colours, text) |
+| 1 | PLACEHOLDER IMAGE GENERATOR: page itself (tool entry) | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 2 | Download | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 3 | SIZE | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 4 | Custom Open Graph 1200×630 Full HD 1920×1080 Square 1080×1080 Story 1080×1920 Avatar 400×400 Card 800×600 Lead | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 5 | Width | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 6 | Height | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 7 | LOOK | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 8 | Text | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 9 | Background | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 10 | Text | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 11 | None | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 12 | Cross | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 13 | Grid | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 14 | FORMAT | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 15 | PNG | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 16 | JPG | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 17 | WebP | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 18 | SVG | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 19 | Copy SVG | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
+| 20 | Copy data URI | few / occasional | CODE | File > New > New placeholder image… (size, colours, text) |
 
 ### Tool pages: PNG TO JPG (/tools/png-to-jpg/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | PNG TO JPG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 9 | Quality | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 10 | Background | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 11 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 12 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 13 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
+| 1 | PNG TO JPG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 9 | Quality | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 10 | Background | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 11 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 12 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 13 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
 
 ### Tool pages: PNG TO WEBP (/tools/png-to-webp/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | PNG TO WEBP: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 9 | Quality | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 10 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 11 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 12 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
+| 1 | PNG TO WEBP: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 9 | Quality | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 10 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 11 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 12 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
 
 ### Tool pages: POSTERIZE IMAGE (/tools/posterize-image/)
 
@@ -2783,53 +2783,53 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | STITCH IMAGES (SIDE BY SIDE): page itself (tool entry) | many / occasional | CODE | File > Combine images… > Side by side |
-| 2 | Clear | many / occasional | CODE | File > Combine images… > Side by side |
-| 3 | Download | many / occasional | CODE | File > Combine images… > Side by side |
-| 4 | LAYOUT | many / occasional | CODE | File > Combine images… > Side by side |
-| 5 | Side by side | many / occasional | CODE | File > Combine images… > Side by side |
-| 6 | Stacked | many / occasional | CODE | File > Combine images… > Side by side |
-| 7 | Match heights | many / occasional | CODE | File > Combine images… > Side by side |
-| 8 | Top | many / occasional | CODE | File > Combine images… > Side by side |
-| 9 | Center | many / occasional | CODE | File > Combine images… > Side by side |
-| 10 | Bottom | many / occasional | CODE | File > Combine images… > Side by side |
-| 11 | Gap | many / occasional | CODE | File > Combine images… > Side by side |
-| 12 | Transparent background | many / occasional | CODE | File > Combine images… > Side by side |
-| 13 | Background | many / occasional | CODE | File > Combine images… > Side by side |
-| 14 | PNG | many / occasional | CODE | File > Combine images… > Side by side |
-| 15 | JPEG | many / occasional | CODE | File > Combine images… > Side by side |
-| 16 | WebP | many / occasional | CODE | File > Combine images… > Side by side |
-| 17 | ORDER (N) | many / occasional | CODE | File > Combine images… > Side by side |
-| 18 | Move up | many / occasional | CODE | File > Combine images… > Side by side |
-| 19 | Move down | many / occasional | CODE | File > Combine images… > Side by side |
-| 20 | Remove | many / occasional | CODE | File > Combine images… > Side by side |
-| 21 | Add images | many / occasional | CODE | File > Combine images… > Side by side |
+| 1 | STITCH IMAGES (SIDE BY SIDE): page itself (tool entry) | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 2 | Clear | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 3 | Download | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 4 | LAYOUT | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 5 | Side by side | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 6 | Stacked | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 7 | Match heights | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 8 | Top | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 9 | Center | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 10 | Bottom | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 11 | Gap | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 12 | Transparent background | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 13 | Background | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 14 | PNG | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 15 | JPEG | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 16 | WebP | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 17 | ORDER (N) | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 18 | Move up | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 19 | Move down | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 20 | Remove | many / occasional | CODE | File > Several images > Combine images… > Side by side |
+| 21 | Add images | many / occasional | CODE | File > Several images > Combine images… > Side by side |
 
 ### Tool pages: STITCH SCREENSHOTS (VERTICAL) (/tools/screenshot-stitch-vertical/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | STITCH SCREENSHOTS (VERTICAL): page itself (tool entry) | many / occasional | CODE | File > Combine images… > Stacked |
-| 2 | Clear | many / occasional | CODE | File > Combine images… > Stacked |
-| 3 | Download | many / occasional | CODE | File > Combine images… > Stacked |
-| 4 | LAYOUT | many / occasional | CODE | File > Combine images… > Stacked |
-| 5 | Side by side | many / occasional | CODE | File > Combine images… > Stacked |
-| 6 | Stacked | many / occasional | CODE | File > Combine images… > Stacked |
-| 7 | Match widths | many / occasional | CODE | File > Combine images… > Stacked |
-| 8 | Left | many / occasional | CODE | File > Combine images… > Stacked |
-| 9 | Center | many / occasional | CODE | File > Combine images… > Stacked |
-| 10 | Right | many / occasional | CODE | File > Combine images… > Stacked |
-| 11 | Gap | many / occasional | CODE | File > Combine images… > Stacked |
-| 12 | Transparent background | many / occasional | CODE | File > Combine images… > Stacked |
-| 13 | Background | many / occasional | CODE | File > Combine images… > Stacked |
-| 14 | PNG | many / occasional | CODE | File > Combine images… > Stacked |
-| 15 | JPEG | many / occasional | CODE | File > Combine images… > Stacked |
-| 16 | WebP | many / occasional | CODE | File > Combine images… > Stacked |
-| 17 | ORDER (N) | many / occasional | CODE | File > Combine images… > Stacked |
-| 18 | Move up | many / occasional | CODE | File > Combine images… > Stacked |
-| 19 | Move down | many / occasional | CODE | File > Combine images… > Stacked |
-| 20 | Remove | many / occasional | CODE | File > Combine images… > Stacked |
-| 21 | Add images | many / occasional | CODE | File > Combine images… > Stacked |
+| 1 | STITCH SCREENSHOTS (VERTICAL): page itself (tool entry) | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 2 | Clear | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 3 | Download | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 4 | LAYOUT | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 5 | Side by side | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 6 | Stacked | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 7 | Match widths | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 8 | Left | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 9 | Center | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 10 | Right | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 11 | Gap | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 12 | Transparent background | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 13 | Background | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 14 | PNG | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 15 | JPEG | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 16 | WebP | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 17 | ORDER (N) | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 18 | Move up | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 19 | Move down | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 20 | Remove | many / occasional | CODE | File > Several images > Combine images… > Stacked |
+| 21 | Add images | many / occasional | CODE | File > Several images > Combine images… > Stacked |
 
 ### Tool pages: SCREENSHOT STUDIO (/tools/screenshot-studio/)
 
@@ -3028,22 +3028,22 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | SPRITE SHEET GENERATOR: page itself (tool entry) | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 2 | Clear | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 3 | Download ZIP | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 4 | Sprite sheet preview | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 5 | CSS | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 6 | JSON | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 7 | Copy | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 8 | LAYOUT | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 9 | Uniform grid | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 10 | Packed rows | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 11 | Columns (0 = auto) | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 12 | Padding | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 13 | CSS | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 14 | Class prefix | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 15 | SPRITES (N) | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
-| 16 | Add images | few / occasional | CODE | File > Combine images… > Grid + Copy sprite CSS |
+| 1 | SPRITE SHEET GENERATOR: page itself (tool entry) | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 2 | Clear | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 3 | Download ZIP | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 4 | Sprite sheet preview | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 5 | CSS | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 6 | JSON | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 7 | Copy | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 8 | LAYOUT | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 9 | Uniform grid | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 10 | Packed rows | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 11 | Columns (0 = auto) | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 12 | Padding | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 13 | CSS | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 14 | Class prefix | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 15 | SPRITES (N) | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
+| 16 | Add images | few / occasional | CODE | File > Several images > Combine images… > Grid + Copy sprite CSS |
 
 ### Tool pages: SVG TO PNG (/tools/svg-to-png/)
 
@@ -3087,30 +3087,30 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | LETTER / EMOJI FAVICON: page itself (tool entry) | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 2 | Start over | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 3 | Download ZIP | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 4 | 16 pixel icon | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 5 | 32 pixel icon | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 6 | 48 pixel icon | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 7 | 96 pixel icon | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 8 | 180 pixel icon | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 9 | Copy | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 10 | Manifest | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 11 | SOURCE | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 12 | Image | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 13 | Letter / emoji | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 14 | Text | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 15 | Text colour | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 16 | Weight | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 17 | SHAPE | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 18 | Square | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 19 | Rounded | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 20 | Circle | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 21 | Padding | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 22 | Background | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 23 | WEB APP MANIFEST | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
-| 24 | Site name | few / occasional | CODE | New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 1 | LETTER / EMOJI FAVICON: page itself (tool entry) | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 2 | Start over | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 3 | Download ZIP | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 4 | 16 pixel icon | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 5 | 32 pixel icon | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 6 | 48 pixel icon | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 7 | 96 pixel icon | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 8 | 180 pixel icon | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 9 | Copy | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 10 | Manifest | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 11 | SOURCE | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 12 | Image | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 13 | Letter / emoji | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 14 | Text | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 15 | Text colour | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 16 | Weight | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 17 | SHAPE | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 18 | Square | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 19 | Rounded | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 20 | Circle | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 21 | Padding | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 22 | Background | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 23 | WEB APP MANIFEST | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
+| 24 | Site name | few / occasional | CODE | File > New > New blank image + Text (letters or emoji) + File > Export as > Icons… |
 
 ### Tool pages: BLACK & WHITE THRESHOLD (/tools/threshold-image/)
 
@@ -3208,35 +3208,35 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | WEBP TO JPG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 9 | Quality | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 10 | Background | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 11 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 12 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 13 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
+| 1 | WEBP TO JPG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 9 | Quality | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 10 | Background | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 11 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 12 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 13 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
 
 ### Tool pages: WEBP TO PNG (/tools/webp-to-png/)
 
 | # | control | quadrant | status | in Photo Editor / reason |
 |---|---|---|---|---|
-| 1 | WEBP TO PNG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 9 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 10 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
-| 11 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Batch process |
+| 1 | WEBP TO PNG: page itself (tool entry) | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 2 | Add | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 3 | Convert 1 image | many / frequent | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 4 | OUTPUT FORMAT | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 5 | PNG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 6 | JPEG | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 7 | WebP | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 8 | AVIF | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 9 | RESIZE | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 10 | FILE NAMES | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
+| 11 | Suffix | many / occasional | CODE | Export dialog formats (transparency kept in PNG/WebP) and File > Several images > Batch process |
 
 ### Tool pages: WINDOWS WINDOW FRAME (/tools/windows-window-frame/)
 
@@ -3305,7 +3305,7 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 |---|---|---|---|---|
 | 1 | COLOR PICKER (/tools/color-tools/) | few / occasional | CODE | Colour picker tool (I): eyedropper, HEX/RGB/HSL/HSV, palette |
 | 2 | PALETTE GENERATOR (/tools/palette-generator/) | few / occasional | OUT OF SCOPE | not photo editing (owner's neighbour list does not include it) |
-| 3 | GRADIENT GENERATOR (/tools/gradient-generator/) | few / occasional | CODE | File > New gradient or background…, Layer > Add gradient layer…, Image > Background fill… |
+| 3 | GRADIENT GENERATOR (/tools/gradient-generator/) | few / occasional | CODE | File > New > New gradient or background…, Layer > Add gradient layer…, Image > Background fill… |
 | 4 | SVG VIEWER (/tools/svg-tools/) | few / occasional | CODE | File > Open (SVG at a chosen pixel size, transparency kept) |
 | 5 | SVG OPTIMIZER (/tools/svg-optimizer/) | few / occasional | OUT OF SCOPE | not photo editing (owner's neighbour list does not include it) |
 | 6 | SVG INSPECTOR (/tools/svg-inspector/) | few / occasional | OUT OF SCOPE | not photo editing (owner's neighbour list does not include it) |
@@ -3359,7 +3359,7 @@ Grouped by where it lives in the original. Status: CODE (hand-built), AI (Claude
 | 1 | VIDEO TO GIF (/tools/video-to-gif/) | few / occasional | OUT OF SCOPE | not photo editing (owner's neighbour list does not include it) |
 | 2 | VIDEO FRAME EXTRACTOR (/tools/video-frames/) | few / occasional | OUT OF SCOPE | not photo editing (owner's neighbour list does not include it) |
 | 3 | VIDEO THUMBNAILS (/tools/video-thumbnails/) | few / occasional | OUT OF SCOPE | not photo editing (owner's neighbour list does not include it) |
-| 4 | IMAGES TO GIF (/tools/gif-maker-media/) | few / occasional | OUT OF SCOPE | not photo editing (owner's neighbour list does not include it) |
+| 4 | IMAGES TO GIF (/tools/gif-maker-media/) | few / occasional | CODE | File > Several images > Make an animated GIF… (QA r2: built since QA r1; this row had kept the old reason) |
 
 ### Neighbour categories: Utilities category
 
@@ -3547,7 +3547,7 @@ Fresh-eyes round by a separate agent with its own tests (none of the builder's s
 ### Still open
 
 - P2: Pattern and noise texture generators (13 rows) and the multi-image viewer (7 rows) are not built; they are image tools the owner included. Listed honestly as OUT OF SCOPE with this note.
-- P2: Edits made by hand while a Claude request is running join Claude's undo step.
+- ~~P2: Edits made by hand while a Claude request is running join Claude's undo step.~~ Fixed in QA r2.
 - P3: Reset (crop) and Reset adjustments stay enabled when there is nothing to reset.
 - P3: Palette from image is computed from the preview, so the exact colours can shift slightly with window size; resampling averages in sRGB (same as Pillow, no linear-light option); PNG eXIf orientation is dropped by the remover; a Claude `add_text` with y = 1e9 is accepted (placed off-canvas, harmless).
 
@@ -3567,3 +3567,49 @@ Fresh-eyes round by a separate agent with its own tests (none of the builder's s
 | panels (en, zh) | 326 panel controls, one by one from a fresh state | 299 with an effect; the 27 others explained: already at maximum (Opacity 100 + 7), selecting the selected layer, read-only HEX/RGB/HSL/HSV fields with Copy, palette count applied by Extract, crop X when the box is full width, Reset with nothing to reset (P3: could be disabled) |
 
 Not tested: real Claude answers (stub only, with image input on); Safari/Firefox; HEIC in Safari; real Finder drag (DataTransfer drop); the installed desktop window; file exchange with the original's own site; GIF output in apps other than Chrome and Pillow.
+
+## Independent QA r2 (2026-12-02)
+
+Second fresh-eyes round with its own scripts and fixtures (nothing from r1 or the builder reused as evidence). Aimed where r1 was thin: the 15 tools r1 built in one pass, metadata with adversarial files, redaction strength, long sessions, Claude interleaving. All fixtures generated locally (`gen_fx.py`): JPEG with JFIF + JFXX thumbnails, EXIF with IFD1 thumbnail / MakerNote with a preview / XMP and IPTC inside EXIF / PrintIM / XPTitle / GPS, XMP and extended XMP, IPTC (APP13), ICC, FlashPix (APP2), MPF with a second image carrying its own EXIF + GPS, APP3/APP11 (C2PA-style)/APP15, COM, trailing data after EOI; PNG with tEXt / zTXt / iTXt (XMP + compressed) / eXIf / tIME / prVW / caBX / a private chunk; WebP with EXIF / XMP / a private chunk; a JPEG whose only GPS is in XMP. Every planted string is `QR2_…` and the GPS is searched as text and as raw rationals. Scripts and results: `research/alt-src/photo-editor/qa-r2/` (`runall.sh`); plain review screenshots: `research/alt-src/photo-editor/review/qa-r2/`.
+
+### Found and fixed
+
+| severity | defect | fix |
+|---|---|---|
+| P0 | **Photo info › Remove metadata & download** (lossless remover) left a JFIF thumbnail, a JFXX thumbnail and FlashPix data in JPEGs, PNG private chunks (`prVW` preview, `caBX` C2PA claim with a location) and unknown WebP chunks. | Allow-list instead of deny-list: JPEG keeps only image segments, a bare JFIF header (thumbnail removed), an ICC profile and Adobe's colour flag; PNG keeps only picture chunks (IHDR…IEND, colour, pHYs only with "Keep orientation and DPI", APNG chunks); WebP keeps VP8/VP8L/VP8X/ALPH/ANIM/ANMF/ICCP. Pixels byte-identical, orientation still kept on request. |
+| P0 | **Export as › Animation frames** saved the untouched original frames: a redaction (and every other edit) made in the editor was missing from all frames. | Each frame goes through the document's own pipeline, like Export; the ZIP also has `frames.json` with each frame's time; a notice says when only the first 500 frames were saved. |
+| P0 | Opening another photo promised "your edits are kept as a recovery copy", but the recovery copy was stored under one key per window: the next photo's first autosave overwrote it (same after Combine / New placeholder / New blank, which open a new photo). Edits lost. | One recovery record per document; saving removes only that document's record. Tested: three documents edited in turn, all three listed and recoverable after reload. |
+| P0 (redaction) | Blur and pixelate strength scaled only with the long side of the area, so a word-sized area (170 × 70 over 46 px digits) at the default strength got an 8 px blur and the digits stayed readable. | Strength also scales with the short side (≈ the height of what is hidden); default blur and pixelate now leave no readable text on wide or small areas (checked by eye and by correlation). Below strength 40 the panel warns that text may stay readable and points to Black box. |
+| P1 | Cancelling a running Combine / GIF / Icons / Tiles still saved the file, and Combine still **replaced the open photo** after Cancel. | Each tool stops when its dialog was closed. |
+| P1 | GIF maker kept every frame as RGBA plus the whole file as a JS number array, and decoded all added images at full size at once: large or many frames could run the tab out of memory. | Streaming encoder (one frame in memory, byte buffers), images decoded one at a time; 40 frames of 1600 × 1600 noise encode in ~8 s. Combine stops at about 600 MP of decoded input with a message and frees bitmaps. |
+| P2 (was r1 open) | Manual edits (and Undo) during a Claude request joined Claude's undo step; Claude's own Undo button then removed the user's edit too. | The undo group covers only Claude's own operations; a hand edit in between is its own step; Claude's Undo button refuses when later edits sit on top. |
+| P2 | Brand area: the open file's name sat above "PHOTO EDITOR" in the same caps kicker style, so `exif.jpg` read as "EXIF PHOTO EDITOR". | File name now below the title, normal case, muted, with a tooltip. |
+| P2 | File menu grew to 17 items. | Grouped without removing anything: File › New ▸ (blank, gradient, placeholder) and File › Several images ▸ (batch, combine, GIF); 13 items. |
+| P2 | Dialogs did not keep Tab focus inside (aria-modal); the icon-set and layout buttons were cut off ("App icons (iOS + Andr…") and the ASCII dialog overflowed at 400 px. | Focus trap for every dialog; shorter segment labels (the hint below explains each set); ASCII row wraps. |
+| P2 | Saving a project file did not say it contains the original photo and its metadata. | The confirmation says so and advises sharing exports, not project files. |
+| P2 | Combine drew each image at rounded position and rounded width separately (possible 1 px seams); after Grid, "include the open photo" now pointed at the result itself. | Edges computed from rounded start and end; the option is switched off after Create. |
+| P3 | ⌘K: arrowing past the 60th result moved the highlight to an item that was not shown (Enter ran an invisible command). | Highlight stays within the shown results. |
+| P3 | GIF quantiser treated exactly 256 colours (no transparency) as "too many". | Exact up to 256. |
+| P3 | A cancelled "Add images…" picker left its handler on the shared file input. | Each picker uses its own input. |
+| P3 | Inventory row "IMAGES TO GIF" still OUT OF SCOPE although the GIF maker exists. | Now CODE. |
+
+### Still open
+
+- P2: Photo info does not show a location that exists only in XMP (exports and the remover still drop it).
+- P2: ICC profiles are kept by the lossless remover (colour data, not personal; a crafted profile description would pass through).
+- P3: "Keep metadata" keeps EXIF only (XMP and IPTC are always dropped); the label says "EXIF" so this is stated, not hidden.
+
+### Suites on the final build (QA r2)
+
+| suite | what | result |
+|---|---|---|
+| meta | 4 adversarial fixtures × JPEG/PNG/WebP × strip / keep / keep-without-location, plus the lossless remover with and without "keep orientation" (bytes searched for every planted string and the GPS as text and rationals; remover pixels byte-identical) | 55 / 55 |
+| ori | remover keeps orientation 6 only when asked, never GPS | 2 / 2 |
+| tools (en, zh) | icons: favicon set (ICO 16/32/48 + 9 files), ICO 16–256 (256 stored as 0), 19 app icons, colour background, radius, transparent padding; tiles 3×4 / 1×1 / 20×20 / 2×3 JPEG / 7×1 WebP and clamped input, pixel-exact with remainders; Base64 PNG/JPEG/WebP decoded; ASCII line count, width and charset ×4; animation frames colours, frames.json timing, edits applied; GIF maker exact palette, delay 20/70/10000 ms, loop on/off, transparency (Chrome decode), LZW resets on noise; combine ×3 geometry, colours, no seams, sprite CSS = drawn places; placeholder 1×1 … 8000×8000 and invalid input; ⌘K / Ctrl+K incl. English in Chinese and arrowing past 60; menus by real mouse | 54 / 54 each |
+| redact | blur / pixelate / black box drawn with the mouse over text, wide and word-sized areas, default and minimum strength; text unreadable at default (checked by eye and correlation), nothing outside the area changes, weak setting warned; project-file warning | 33 / 33 |
+| layers | exported layer position exact after crop, resize, rotate, flip; hidden / locked; redaction z-order; copy layer → other photo → paste; emoji, RTL, multi-line Chinese, missing font; corner-handle drag at 50 % and 200 % = one undo step | 20 / 20 |
+| flows | three photos' recovery copies across open / placeholder / reload; save removes only its own; cancel mid-way (combine, GIF, icons); 40 × 1600 px GIF; Claude + hand edit = two steps; undo during a request; 2 adversarial batches (NaN, 1e308, unknown ops, 500 ops → 60) one undo each; image to Claude ≤ 1024 px | 21 / 21 |
+| fuzz | 490 random operations (Claude ops, menu commands, layer edits, the export-only tools, 26 stubbed Claude requests), undo/redo by button and ⌘Z / Ctrl+Z / ⌘⇧Z / Ctrl+Y against a model, reloads with recovery, opening other photos and coming back, renders stable; two tabs; storage full | 8 / 8 (0 mismatches) |
+| layout | the 10 dialogs at 1920 / 1366 / 1024 / 760 / 600 / 400 × light / dark × en / zh: fits, no clipped button, no page scroll, focus inside, Esc; Tab ×40 stays in each dialog; brand area; File menu ≤ 15 items; no QR / barcode / camera / screen recording; disabled items only state-dependent; zero network requests in every suite | 553 / 555, the 2 (ASCII at 400 px, English "Standard" cut) fixed and rechecked 2 / 2 |
+
+Not tested in r2: real Claude answers; Safari/Firefox; real Finder drag; the installed desktop window; GIF output in apps other than Chrome and Pillow; memory ceiling of Combine with dozens of 50 MP photos (only the guard was checked by reading).
