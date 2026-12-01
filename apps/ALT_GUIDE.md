@@ -139,3 +139,13 @@ Read `apps/TEST_STANDARD.md` (all of it, including 2.6 deep test) and `apps/TEST
 
 **Jellykit-based products (owner, 2026-12-01)**
 Two new products are cloned from jellykit.site, each as ONE big app (not a collection of small tools): a PDF processing app (its 61 PDF tools unified in one workspace) and a "PS" image editing app (its Photo Editor plus the image tools). Research first, same method as the other apps; build after the first batch unless the owner says otherwise.
+
+### PDF product: owner decisions (2026-12-01)
+
+1. Name: our own generic name in the style of "PDF Editor" (zh "PDF 编辑器"), not "<Product> AI Alt" and not Acrobat's naming. Layout follows the Jellykit PDF Editor.
+2. Organize view: keep the separate page grid (the Studio grid) next to the Editor's thumbnail column.
+3. The original's defects are FIXED, not copied: page operations keep bookmarks, metadata and links; compression that shrinks images but keeps text; redaction of single words; highlight and ink written as real PDF annotations.
+4. Office / Markdown / HTML to PDF: generate the PDF directly, not through the browser print dialog.
+5. OCR: added, done by Claude.
+6. (Not answered; default) Claude button in the header next to Export PDF; the seven inspector page names survive as launcher search aliases.
+7. Local storage: keep the automatic recovery copy (and recent files).
