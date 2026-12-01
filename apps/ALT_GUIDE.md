@@ -183,3 +183,7 @@ Principle (owner approved): the control keeps the original's position and label;
 ## Lineup change (owner, 2026-12-01)
 
 Miro is dropped from this batch (not built for now). Build order: Word, Excel, PowerPoint, Things, Figma, PDF Editor, Photo Editor, then Notion and Xmind.
+
+## Narrow windows: shrink the way the original does (owner, 2026-12-01)
+
+A toolbar or ribbon never gets a scroll box. At every width the app must reduce itself the way the original does, in the original's order and at the original's breakpoints. For the Office web Classic ribbon that is: small buttons drop their labels, then a group re-flows into three rows, then a whole group becomes one big group button with a chevron that opens the group's controls as a menu; the first groups (Undo, Clipboard) never collapse; tabs that do not fit go into a chevron after the last visible tab; title-bar buttons shrink to icons. Research must capture the original at several widths (1600, 1366, 1280, 1100, 920, 760) and the per-control screenshot test runs at those widths too. A width with no reference prints "no reference"; it is not a pass.
