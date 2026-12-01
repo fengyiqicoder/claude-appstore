@@ -804,6 +804,16 @@ body[data-ribbon="single"] .grp.styles .sgal{grid-auto-rows:28px}
 body.app .top{padding-top:10px}
 /* QA r2 */
 .qaun{display:flex;align-items:center;gap:6px}.qaun input{flex:1;min-width:0}.qaun i{font-style:normal;color:var(--muted);font-size:12px}
+
+/* File exchange r1: vertical metrics as in Word for the web */
+.doc :is(ul,ol):has(+ :is(ul,ol)){margin-bottom:0}
+.doc sub,.doc sup{line-height:0}
+.doc .textbox{padding:1.33px 4px;margin:0 0 10.67px}
+.doc td,.doc th{padding:1.5px 7px}
+.doc .eq.disp,.doc .eq[data-display]{margin:0}
+/* Word for the web shows no number on its Comments button */
+#panelCount{display:none!important}
+.doc ul.checklist{margin-bottom:0}.doc ul.checklist>li{margin-bottom:3pt}
 </style>
 
 <div id="app">
@@ -1660,7 +1670,7 @@ async function docxImport(buf){
     const {html,pb}=paraInner(p,{},relsMap);
     let list=null;const numId=dp.numId??(tag==="p"?st.p.numId:null);if(numId&&numId!=="0"&&tag!=="h1"&&!/^h/.test(tag)){const ilvl=dp.ilvl??st.p.ilvl??0;const f=listFmt(numId,ilvl);list={numId,ilvl,ordered:!/^(bullet|none)$/.test(f.fmt),fmt:f.fmt,start:f.start,txt:f.txt||""};}
     const attrs=[];if(sid&&sid!==normalId)attrs.push(`data-style="${esc(sid)}"`);
-    const css=[];if(dp.jc&&dp.jc!==(st.p.jc||"")){const j={center:"center",right:"right",end:"right",both:"justify",distribute:"justify",left:"left",start:"left"}[dp.jc];if(j)css.push("text-align:"+j);}
+    const css=[];if(dp.jc&&dp.jc!==(st.p.jc||"")){const j=(dp.bidi?{center:"center",right:"left",end:"left",both:"justify",distribute:"justify",left:"right",start:"right"}:{center:"center",right:"right",end:"right",both:"justify",distribute:"justify",left:"left",start:"left"})[dp.jc];if(j)css.push("text-align:"+j);}
     if(!list&&dp.ind&&dp.ind>0&&tag==="p")css.push(`margin-left:${dp.ind}pt`);
     if(dp.bidi)css.push("direction:rtl");if(!list&&dp.first)css.push(`text-indent:${dp.first}pt`);if(!list&&dp.indR>0)css.push(`margin-right:${dp.indR}pt`);if(dp.tabs)attrs.push(`data-tabs="${esc(dp.tabs)}"`);if(dp.kn)attrs.push('data-kn="1"');if(dp.kl)attrs.push('data-kl="1"');if(dp.nowc)attrs.push('data-nowc="1"');if(dp.cs)attrs.push('data-cs="1"');
     if(kid(pPr,"spacing")&&!list){if(dp.line&&Math.abs(dp.line-(st.p.line||defP.line||1.08))>0.04)css.push(`line-height:${+(dp.line*1.15).toFixed(3)}`);if(dp.before!=null&&dp.before!==(st.p.before??defP.before??0))css.push(`margin-top:${dp.before}pt`);if(dp.after!=null&&dp.after!==(st.p.after??defP.after??8))css.push(`margin-bottom:${dp.after}pt`);}
@@ -1668,7 +1678,7 @@ async function docxImport(buf){
     if(css.length)attrs.push(`style="${css.join(";")}"`);
     if(kid(pPr,"pageBreakBefore")&&onOff(kid(pPr,"pageBreakBefore")))out.push({raw:'<hr class="pagebreak">'});
     const bd=kid(pPr,"pBdr");const box=!!(bd&&kid(bd,"top")&&kid(bd,"left")&&kid(bd,"right")&&kid(bd,"bottom"));
-    return{tag,html,attrs:attrs.join(" "),list,pb,sid,toc:isToc,tocHead:isTocHead,box};
+    return{tag,html:/<br>(?:<\/[a-z]+>)*$/.test(html)?html+"<br>":html,attrs:attrs.join(" "),list,pb,sid,toc:isToc,tocHead:isTocHead,box};
   };
   const cellBlocks=(tc,relsMap)=>{let h="";for(const c of tc.children){if(c.localName==="p"){const b=paraBlock(c,relsMap);h+=b.list?`<p>${b.list.ordered?"":"• "}${b.html||"<br>"}</p>`:`<${b.tag}${b.attrs?" "+b.attrs:""}>${b.html||"<br>"}</${b.tag}>`;}else if(c.localName==="tbl")h+=tableHTMLFrom(c,relsMap);else if(c.localName==="sdt")h+=cellBlocks(kid(c,"sdtContent")||c,relsMap);}const only=h.match(/^<p>([\s\S]*)<\/p>$/);return only&&!only[1].includes("<p")?only[1]:h;};
   const tblStyleInfo=id=>{const out={};const seen=new Set();let cur2=id;const chain=[];while(cur2&&styles[cur2]&&!seen.has(cur2)){seen.add(cur2);chain.unshift(styles[cur2]);cur2=styles[cur2].basedOn;}
@@ -1884,7 +1894,7 @@ async function docxExport(root,pkg){
     for(const c of node.childNodes){
       if(c.nodeType===3){let t=c.data.replace(/[\r\n]+/g," ").replace(/​/g,"");if(!t)continue;const tag=f.tc?.type==="del"?"w:delText":"w:t";const parts=t.split("\t");let x="";parts.forEach((p,i)=>{if(i)x+="<w:tab/>";if(p)x+=`<${tag} xml:space="preserve">${xe(p)}</${tag}>`;});items.push({xml:`<w:r>${rPr(f)}${x}</w:r>`,link:f.link,tc:f.tc});continue;}
       if(c.nodeType!==1)continue;const t=c.tagName;
-      if(t==="BR"){items.push({xml:`<w:r>${rPr(f)}<w:br/></w:r>`,link:f.link,tc:f.tc});continue;}
+      if(t==="BR"){if(fxTrailingBr(c))continue;items.push({xml:`<w:r>${rPr(f)}<w:br/></w:r>`,link:f.link,tc:f.tc});continue;}
       if(t==="IMG"){const im=await imgBytes(c);if(!im){const alt=c.getAttribute("alt");if(alt)items.push({xml:`<w:r><w:t xml:space="preserve">[${xe(alt)}]</w:t></w:r>`,tc:f.tc});continue;}const name=`ade_image${++imgN}.${im.ext}`;zip.file("word/media/"+name,im.u8);ctDefaults.add(im.ext);const rid=addRel("image","media/"+name);const cx=im.w*9525,cy=im.h*9525;const id=++docPrN+5000;const alt=xe(c.getAttribute("alt")||"");
         const gfx=`<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="${XMLNS.a}" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="${XMLNS.a}"><a:graphicData uri="${XMLNS.pic}"><pic:pic xmlns:pic="${XMLNS.pic}"><pic:nvPicPr><pic:cNvPr id="${id}" name="${name}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>`;
         const fl=c.classList.contains("wr")?"right":c.classList.contains("wl")?"left":null;
@@ -1921,7 +1931,7 @@ async function docxExport(root,pkg){
     const bm=o.bookmark?{id:++revN+20000,name:o.bookmark}:null;
     return`<w:p>${pPr?`<w:pPr>${pPr}</w:pPr>`:""}${bm?`<w:bookmarkStart w:id="${bm.id}" w:name="${xe(bm.name)}"/>`:""}${groupItems(items)}${bm?`<w:bookmarkEnd w:id="${bm.id}"/>`:""}</w:p>`;
   }
-  const jcOf=el=>{const a=(el.style?.textAlign||el.getAttribute?.("align")||"").toLowerCase();return{center:"center",right:"right",justify:"both",end:"right"}[a]||null;};
+  const jcOf=el=>{const a=(el.style?.textAlign||el.getAttribute?.("align")||"").toLowerCase();if(el.style&&el.style.direction==="rtl")return{center:"center",justify:"both",right:"left",start:null,left:"right",end:"right"}[a]||null;return{center:"center",right:"right",justify:"both",end:"right"}[a]||null;};
   const blockTcOf=el=>el.dataset?.tcb?{type:el.dataset.tcb,by:el.dataset.by||"Claude",at:el.dataset.at||date}:null;
   async function blocks(parent,ctx){
     let x="";let inl=[];
@@ -5662,6 +5672,31 @@ qaZhNav();setTimeout(qaZhNav,0);
 document.addEventListener("mousedown",e=>{try{if(e.button!==0||e.detail>1||docMode==="viewing")return;const t=e.target;if(!(t instanceof Element))return;const sh=t.closest(".sheet");if(!sh||page.contains(t)||t.closest("button,input,select,textarea,a,[contenteditable],.pghf,.pgfnbox,.noteed,.bmflag,.vrl,.imgbar,#imgHandle,.lnlayer,#notes"))return;
   const pr=page.getBoundingClientRect();if(!pr.height)return;const x=Math.min(pr.right-2,Math.max(pr.left+2,e.clientX)),y=Math.min(pr.bottom-2,Math.max(pr.top+2,e.clientY));const r=document.caretRangeFromPoint?document.caretRangeFromPoint(x,y):null;
   if(r&&page.contains(r.startContainer)){e.preventDefault();page.focus({preventScroll:true});const s=getSelection();s.removeAllRanges();s.addRange(r);}}catch{}},true);
+</script>
+
+<script>
+"use strict";
+/* ============ File exchange r1 (real Word for the web, 2026-12-01) ============ */
+/* Line numbers like Word: one number per visual line at that line's own position. Runs of different size on one line
+   (bold, sub/superscript, emoji) are one line; a display equation is one line; the table of contents is numbered
+   (Contents, each entry, and the field-end paragraph Word keeps after it); an empty paragraph is one line; tables are not numbered. */
+function fxLines(el){const r=document.createRange();r.selectNodeContents(el);const rs=[...r.getClientRects()].filter(x=>x.height>=2).sort((a,b)=>a.top-b.top);const L=[];
+  for(const x of rs){const ln=L.find(l=>{const ov=Math.min(l.b,x.bottom)-Math.max(l.t,x.top);return ov>=0.5*Math.min(l.b-l.t,x.height);});if(ln){ln.t=Math.min(ln.t,x.top);ln.b=Math.max(ln.b,x.bottom);}else L.push({t:x.top,b:x.bottom});}
+  L.sort((a,b)=>a.t-b.t);
+  if(!L.length){const b=el.getBoundingClientRect();if(!b.height)return[];const cs=getComputedStyle(el);const lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.2||18;const pt=parseFloat(cs.paddingTop)||0,bt=parseFloat(cs.borderTopWidth)||0;return[{t:b.top+pt+bt,b:b.top+pt+bt+Math.min(lh,b.height)}];}
+  return L;}
+/* the last <br> of a paragraph only holds the line open in the browser; Word would show it as an extra empty line */
+function fxTrailingBr(br){let n=br;while(n&&n!==page){for(let s=n.nextSibling;s;s=s.nextSibling){if(s.nodeType===1)return false;if(s.nodeType===3&&s.data.replace(/[\s\u200b]/g,""))return false;}n=n.parentNode;if(!n||n.nodeType!==1||/^(P|LI|H[1-6]|TD|TH|DIV|BLOCKQUOTE|PRE|FIGCAPTION|BODY)$/.test(n.tagName))break;}return true;}
+renderLineNums=function(){lnLayer.replaceChildren();const ln=cur.pg&&cur.pg.ln;if(!ln||!ln.mode||ln.mode==="none"){lnLayer.hidden=true;return;}lnLayer.hidden=false;
+  const sr=$("sheet").getBoundingClientRect();const z=(sr.height/($("sheet").offsetHeight||1))||1;const pr=page.getBoundingClientRect();const by=Math.max(1,ln.by||1);let n=(ln.start||1)-1;let lastPage=-1;const frag=document.createDocumentFragment();
+  const items=[...leaves().filter(l=>!l.dataset.noln&&!l.closest(".toc,table")),...page.querySelectorAll(".toc")].sort((a,b)=>a===b?0:a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+  for(const el of items){let lines;
+    if(el.classList.contains("toc")){lines=[];for(const c of el.querySelectorAll(".toc-h,.toc-e,h1,h2,h3,h4,p,div:not(:has(*))")){if(c.closest(".toc")!==el)continue;for(const x of fxLines(c))if(!lines.some(l=>Math.abs(l.t-x.t)<3))lines.push(x);}
+      if(!lines.length)lines=fxLines(el);lines.sort((a,b)=>a.t-b.t);const last=lines[lines.length-1];if(last){const h=last.b-last.t;lines.push({t:last.b,b:last.b+h});}}
+    else if(el.querySelector(".eq[data-display]")&&!el.textContent.replace(/\s/g,"").replace((el.querySelector(".eq")?.textContent||"").replace(/\s/g,""),"")){const b=el.getBoundingClientRect();lines=[{t:b.top,b:b.bottom}];}
+    else lines=fxLines(el);
+    for(const{t,b}of lines){const y=(t-sr.top)/z;if(ln.mode==="restart_page"&&paged){const pi=pageAtY(y);if(pi!==lastPage){n=(ln.start||1)-1;lastPage=pi;}}n++;if(n%by)continue;const s=document.createElement("span");s.textContent=n;s.style.top=y+"px";s.style.height=((b-t)/z)+"px";s.style.left=((pr.left-sr.left)/z-28)+"px";frag.append(s);}}
+  lnLayer.append(frag);};
 </script>
 
 <script>
