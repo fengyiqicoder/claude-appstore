@@ -78,3 +78,12 @@ Per app: checks run with counts, P0/P1 found and fixed (one line each), P2/P3 le
 ## P0 gate: side-by-side with the original (owner, 2026-12-01)
 
 Before any publish: screenshots of the app next to the original at the same width / language / theme for the default first screen and every tab's default view, light and dark, and at narrow widths. Any visible difference on the default view is P0. Office apps default to the Classic ribbon. Save the pairs under research/ (never in the public repo). See ALT_GUIDE "What 100% layout means".
+
+### The screenshot comparison is a TEST, not a review step (owner, 2026-12-01)
+
+The comparison with the original's screenshots runs inside the test suite of every build and every QA round, next to the behaviour tests, and a failure fails the build:
+
+- Reference set: the research screenshots of the original (default first screen, each tab's default view, menus, dialogs, panes, context menus), stored in `research/` with width, language, theme and state recorded for each. Research must deliver this set; a view without a reference is listed as "no reference" in the test output, never silently skipped.
+- For each reference the test puts the app in the same state at the same width / language / theme, takes the screenshot, and compares: (1) structure: the same controls at the same positions and sizes within a stated tolerance (bounding boxes of groups, buttons, labels measured from the reference); (2) image: a region-by-region difference score of the chrome areas (title bar, tab row, ribbon, panes, status bar); (3) a saved side-by-side pair with differences marked.
+- A reference over tolerance on the default view is P0; elsewhere it follows the row's quadrant (quadrant one = P1).
+- The test output lists every pair with its score; the main session opens the pairs for the default view before publishing.
