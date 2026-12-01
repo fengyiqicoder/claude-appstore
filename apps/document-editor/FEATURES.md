@@ -21,7 +21,7 @@ Evidence codes: **D** on the default screen · **X** needs a menu, tab switch or
 | T7 | Write with AI | empty line → Draft with Claude → review → Keep it; select a paragraph → ✦ in the margin → Auto rewrite / Visualise as a table; Claude button on Home → chat |
 
 ## Owner rules applied that change Word's own behaviour
-- **⌘J / Ctrl+J opens the Claude chat** (owner rule for every app). In Word ⌘J is Justify; Justify keeps its ribbon button, the mini-toolbar-free path and **⌘⇧J / Ctrl+Shift+J**. ⌘K stays Insert Link, as in Word.
+- **⌘⇧Y / Ctrl+Shift+Y opens the Claude chat** (owner decision 2026-12-02: every shortcut of the original keeps its meaning). **⌘J / Ctrl+J is Justify again**, as in Word. ⌘⇧Y is not in Word's shortcut list (web or desktop) and is the same key as in Excel AI Alt. ⌘K stays Insert Link, as in Word.
 - **Title style in zh is 标题**, not Microsoft's mistranslation 游戏 (it would confuse). Units in zh: 厘米 / 字符 / 行, as Microsoft shows them.
 - Help › Keyboard Shortcuts is 键盘快捷方式 in zh (Microsoft's zh build shows 辅助功能 in that slot).
 
@@ -1779,7 +1779,7 @@ The inventory lists the contents of fly-outs and dialogs; the following controls
 | Picture tab (help pages, **unverified live — QA**) | Picture Styles gallery (No Style, Simple Frame White, Drop Shadow Rectangle, Rounded Diagonal Corner White, Soft Edge Rectangle, Soft Edge Oval) · Picture Effects ▾ (Shadow ▸, Glow ▸, Soft Edges ▸) · Alt Text · Wrap Text ▾ (In Line with Text, Square, Tight, Behind Text, In Front of Text, Top and Bottom) · Position ▾ · Height / Width / Lock Aspect Ratio · Crop · Reset Picture | many | occasional | MO | CODE (pickers, continuous values). Alt Text has "✦ Generate a description" → AI (op images {alt}) |
 | Picture context menu (help pages, **unverified — QA**) | Cut · Copy · Paste… · Alt Text · Wrap Text ▸ · Reset Picture · Translate ▸ · Set Proofing Language · Paragraph Options · Link ▸ · New Comment | many | occasional | MO | CODE |
 | Selection | mini toolbar on right-click as well as after a mouse selection | many | frequent | MF | CODE |
-| Tab row (right) | **✦ Ask Claude** (first-level chat, ⌘J / Ctrl+J) | many | frequent | MF | CODE entry, Claude does the work (owner rule) |
+| Tab row (right) | **✦ Ask Claude** (first-level chat, ⌘⇧Y / Ctrl+Shift+Y) | many | frequent | MF | CODE entry, Claude does the work (owner rule) |
 | Home (right end) | **Claude** button in Copilot's place | many | occasional | MO | CODE entry → chat pane (Copilot's documented place) |
 
 ## Layout map: Word for the web vs Word AI Alt
@@ -1835,7 +1835,7 @@ The owner's account is free, so no Copilot was visible live. The entry points be
 | Copilot button at the right end of the Home tab, opens the Copilot pane (from documentation) | **Claude** button at the right end of Home | opens the chat pane beside the page; knows the document and the selection; can do anything any control can (tools `read_document`, `find_text`, `edit_document`) |
 | "Draft with Copilot" on an empty line / new document; Alt+I (from documentation) | ✦ in the left margin of an empty line, the start page's "Draft with Claude" card, ⌥I / Alt+I | inline prompt bar inside the page → Claude writes at the cursor, tinted as new, Keep / Discard / Regenerate; one undo step |
 | Copilot icon beside a selection: Auto rewrite, Visualize as a table (from documentation) | ✦ in the left margin beside a selection | Auto rewrite, Visualize as a table, Make shorter / longer, Change tone, Ask Claude about this; result shown as tracked changes for review |
-| — (owner rule) | **✦ Ask Claude** in the tab row, ⌘J / Ctrl+J | first-level chat panel, closed by default |
+| — (owner rule) | **✦ Ask Claude** in the tab row, ⌘⇧Y / Ctrl+Shift+Y | first-level chat panel, closed by default |
 | Microsoft Editor / Translator (services) | Editor, Spelling & Grammar, Translate (Review and Home) | Claude in the same slots |
 | every AI row in the table above | the original's control | prepared request through the same tools; dialog first when Word has one; progress with Stop in the status bar and the chat; one undo step; change list from the page's own checks; "No changes were made" when Claude claims a change it did not make; "Claude isn't available" when it is not |
 
@@ -1909,7 +1909,7 @@ Other many+frequent rows and how they are covered: tabs (File … View) and cont
 | t1_smoke | launch = start page, tab order, every visible control hittable and clickable, installed-window drag strip | 36/36 passed |
 | t1_extra | widths 1280/900/600/400 × light/dark × en/zh, no horizontal scroll, File menu on screen | 36/36 passed |
 | t2_i18n | zh-CN: no English left in ribbon, every drop-down and fly-out, File menu, panes, dialogs, toasts | 2/2 passed |
-| t3_ask | Ask Claude long tail through stubbed tool calls, undo, failures, ⌘J, search fall-through | 53/53 passed |
+| t3_ask | Ask Claude long tail through stubbed tool calls, undo, failures, ⌘⇧Y, search fall-through | 53/53 passed |
 | t4_web | Word for the web layout with real mouse/keys (ported to the 2026-11-30 inventory) | 179/179 passed |
 | t5_docx | .docx open by picker / drop / Bring, round trips, hostile and damaged files, two windows | 43/43 passed 0 |
 | t6_ai_edge | Editor, Draft with Claude (empty line), margin ✦ rewrite, Translator pane, Claude button, boundaries | 21/21 passed |
@@ -2193,3 +2193,36 @@ Real Word for the web found 3 defects. All three are fixed in the sources (`fx1_
   The fit is tight: about 6 px to spare. Footnotes and endnotes: the app reserves 52 px for them at the page foot, but Word for the web's page view does not show the note text on the page (Word's screenshots show the reference marks 1 and i and no note text). On a document that nearly fills a page, the two can therefore still disagree by one page.
 - **Comments button.** The number on it was by design: open comments plus tracked changes, here 1 + 2 = 3. Word for the web shows no number on its Comments button, so the number is now hidden. The Comments pane header still gives the counts.
 - **Tests.** fx_rtl 11/11 · fx_ln 12/12 · every earlier suite green on the final build (t1–t9, click_all en/zh, ai_rows en/zh 19/19, removed_check, docx_features, q1 283/283 and 274/274, r2_check 41/41, r2b_check 34/34, presence_full 717 rows, 0 not found). `research/filetest/word/from-alt.docx` was refreshed from the fixed build; it is well-formed with 0 schema problems.
+
+## Round 3 (2026-12-02): narrow windows, Classic ribbon look, shortcuts
+
+- **The ribbon never scrolls.** It shrinks the way Word for the web does (bench/office-narrow/word, checked by eye). As the window narrows, the steps are:
+  1. Cut / Copy / Format Painter drop their captions, and the Styles gallery shows one style.
+  2. Paragraph collapses into one big group button.
+  3. Font re-flows to three rows: name and size; B I U ab x₂ x²; then Change Case, highlight, colour, grow, shrink and clear.
+  4. Font collapses.
+  5. The remaining groups collapse from the right. Undo and Clipboard collapse last.
+  6. Below Word's narrowest reference (760), the group buttons drop their captions.
+  The steps are applied by measured fit, not fixed breakpoints, so a step only happens when the ribbon no longer fits. Other tabs collapse from the right in the same way.
+- **A collapsed group** keeps its caption and launcher. Its button (icon, name, chevron) opens the group's own controls in a flyout under it, as 段落 at 920 in Word. Every control works there as in the row.
+- **No "⋯" in Classic.** Single Line keeps its "⋯" menu, and its row is clipped instead of scrolled.
+- **Tabs that do not fit** move into a chevron after the last visible tab; the active tab always stays visible.
+- **Title-row buttons**, in Word's order: Comments · Ask Claude (in Catch up's place) · Editing ▾ · Share ▾. They keep their captions down to 820 px; below that Ask Claude shows only its icon, and below 640 they all do.
+- **Classic ribbon at Word's measures (1920 px):**
+  - The card is 100 px tall and the rows sit on a 28 px pitch.
+  - The font-name and size boxes are joined (127 + 57 px).
+  - The Styles gallery has three 120 px tiles in a framed strip with its chevron.
+  - Chevrons are thin, as Word draws them.
+  - Icons have colour accents like Word's (own drawings): the orange Paste clipboard and Format Painter, the pink Clear Formatting eraser, blue numbering digits, the blue and purple Replace icon, and the blue Editor pen.
+- **Big buttons as in Word:** Layout's Breaks and Line Numbers; Review's Previous / Next Comment, Delete, and Previous / Next change; View's Ruler, Navigation (zh 导航), Header & Footer, Footnotes and Endnotes.
+- **Shortcuts (owner decision):** ⌘J / Ctrl+J is Justify again. Ask Claude moves to **⌘⇧Y / Ctrl+Shift+Y**, which Word does not use. This is reflected in the tooltips, the Keyboard Shortcuts dialog, the Help text (en and zh) and the tests.
+- **Owner principle check:**
+  - Print shows a message and an Export PDF button.
+  - There is no ODT export.
+  - Editor checks spelling and grammar with Claude.
+  - Dictate is deleted, because BUILD_GUIDE lists no speech or microphone capability.
+  - Add-ins are deleted.
+- **Fixed on the way:**
+  - Font Size on text that was already bold, italic or underlined set 36 pt instead of the chosen size, an older bug the matrix found.
+  - The page now remembers its selection when it loses focus, so a ribbon box used right after selecting (Indent, Spacing, Font Size) always acts on that selection.
+- **Tests:** fix-word-ribbon/wmatrix.mjs, mirrored to research/alt-src/word/qa-r3. It covers widths 1920–400 × all tabs (including Table Design and Table Layout) × en/zh × light/dark × Classic/Single Line. It also checks Ask Claude open during a live resize, hit-tests every control in every collapsed group's flyout, uses Bold / Justify / Font size / Bullets ▾ / Heading 1 from wherever they are, opens hidden tabs from the chevron, and checks the shortcuts.
