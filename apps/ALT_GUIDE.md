@@ -136,3 +136,6 @@ Read `apps/TEST_STANDARD.md` (all of it, including 2.6 deep test) and `apps/TEST
 2. Video fill, Shader, Make an image, Build this with code, Add motion, Prototype with Agent: a local replacement where code can do it, otherwise Claude behind the same control.
 3. Present is the in-app Preview overlay, not a separate window.
 4. Context menus keep the older useful items (Select layer, Move to page, Cut ...) in addition to the current ones.
+
+**Jellykit-based products (owner, 2026-12-01)**
+Two new products are cloned from jellykit.site, each as ONE big app (not a collection of small tools): a PDF processing app (its 61 PDF tools unified in one workspace) and a "PS" image editing app (its Photo Editor plus the image tools). Research first, same method as the other apps; build after the first batch unless the owner says otherwise.
