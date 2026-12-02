@@ -2,7 +2,7 @@
 
 Inventory: `bench/figma/FIGMA_INVENTORY.md` (605 rows: desktop shell, navigation bar, panels, menus, toolbar, dialogs, behaviours). Each row below says how this app covers it.
 
-**Counts:** CODE 407, AI 19, LOCAL 53, REMOVED 126 (total 605). CODE rows **not built yet: 32**; rows built only partly: 57. Quadrant-one (many users × frequent) rows: 176 — fully built 175, partly 1, not built 0.
+**Counts:** CODE 406, AI 19, LOCAL 53, REMOVED 127 (total 605). CODE rows **not built yet: 32**; rows built only partly: 57. Quadrant-one (many users × frequent) rows: 176 — fully built 175, partly 1, not built 0.
 
 Legend: **CODE** hand-built like the original · **AI** the control runs a prepared Claude request through the app's own operations (preview, Apply, one undo step) · **LOCAL** the networked feature's local equivalent in the same slot · **REMOVED** deleted from the interface (reason given). Quadrant: Q1 = many users + frequent (code), Q2 = many + occasional, Q3 = few + frequent, Q4 = few + occasional. Built: yes / partial / no.
 
@@ -18,7 +18,7 @@ Legend: **CODE** hand-built like the original · **AI** the control runs a prepa
 
 ## Files
 - Native: local files in IndexedDB (autosave), **Save local copy…** writes a lossless `.json` (`format: figma-ai-alt`, document + images as base64); opening it restores everything.
-- **.fig (read only):** zip or bare `canvas.fig`, kiwi schema decoded in the app (no eval), zstd/deflate via fflate/fzstd from jsDelivr. Read: pages (internal canvas skipped), frames, groups, sections, components and component sets, instances (rebuilt from their main component; text, fill and visibility overrides are applied when the override's layer path matches — only lightly checked on the sample files), rectangles/ellipses (arcs and donuts kept and drawn since QA r2)/lines/stars/polygons, vectors and boolean groups (from stored fill/stroke geometry, flattened), text (characters, font family/style/size, line height, letter spacing, alignment, auto-resize, decoration, case), fills (solid, gradients, images), strokes, effects (shadows, blurs), corner radii, auto layout (direction, gap, padding, alignment, hug/fixed), layout grids, constraints. **Dropped and reported after opening:** comments, version history, variables, component properties, prototype interactions and settings, mixed styles inside one text layer (base style kept), video/pattern paints, unsupported effects, vectors without stored geometry, instances of components from other files (kept as frames). Writing .fig is not offered. Tested on 4 public sample files (demo 371 nodes, plus 3 small files) and a broken file.
+- **.fig: removed for now** (disabled for now: real-file instances not reliable). The reader is kept in the sources behind the build flag `FIG_IMPORT` (off): it is not in the shipped file, no fflate/fzstd is loaded, the file picker does not offer .fig, and dropping a .fig shows "Opening Figma files is not available in this version. Use SVG or images." Real-file test 2026-12-02 (10 public .fig files): instances of library components (main component on Figma's hidden internal canvas) imported as empty frames, 0 px in auto layout.
 - Import: SVG (paths, shapes, text, groups, transforms, linear and radial gradients since QA r2), PNG/JPG/GIF/WebP, variables JSON. Export: PNG/JPG at 0.5–4× or 512w/512h (pixel-exact sizes), SVG (vector incl. gradients, images, shadows/blur filters, clip and masks), PDF (one page per layer/frame, 2× lossless raster image — text is not selectable), several files as a .zip.
 
 ## Known limits (honest)
@@ -26,7 +26,7 @@ Legend: **CODE** hand-built like the original · **AI** the control runs a prepa
 - Vector networks are stored as paths (a point joins at most two segments).
 - Not built (see rows marked NOT BUILT): variable width strokes, shape builder, text on path, brush styles, 3D/perspective/Glass effects, OpenType details, variable font axes, component boolean/text/instance-swap/slot properties, restore main component, slots, smart selection handles, on-canvas padding handles and crop handles, reverse path, rasterize, colour profiles, interface scale, tabs.
 - Claude: tested with a stub only (plan → Apply → one undo step; garbage JSON, not granted, rate limited, refused, truncated, Stop mid-stream, no double send). **Real Claude answers are untested.**
-- File exchange with the real Figma (opening our files in Figma, .fig round trip) is not tested; this app reads .fig only.
+- File exchange with the real Figma is not available: .fig import is switched off for now (disabled for now: real-file instances not reliable; real-file test 2026-12-02: instances of library components imported as empty frames). Dropping a .fig shows: "Opening Figma files is not available in this version. Use SVG or images."
 
 ## Controls that cannot work for a non-network reason (owner to decide)
 Rows 1, 4, 5, 7–12, 33–38, 45–49, 70–72, 75–81, 83–85, 89: native menu bar, OS window commands, tray icon, trackpad haptics, interface scale, desktop tab strip. Removed for now; the menu-bar (tray) item and interface scale could be built if wanted.
@@ -410,7 +410,7 @@ Behaviour suites in `research/alt-src/figma/qa-build/` (Playwright, real mouse a
 | 337 | Top | Actions… (search field) | CODE | Q1 | yes | Actions… |
 | 338 | File | New design file | CODE | Q2 | yes | File ▸ New design file |
 | 339 | File | New FigJam / Slides / Make / Sites / Buzz file | REMOVED | Q4 | - | FigJam/Slides/Make/Sites/Buzz (other cloud products) |
-| 340 | File | New from Sketch file… | CODE | Q4 | no | NOT BUILT: import from Sketch (.sketch); File ▸ New ▸ Import file… opens .fig/.json/.svg/images |
+| 340 | File | New from Sketch file… | CODE | Q4 | no | NOT BUILT: import from Sketch (.sketch); File ▸ New ▸ Import file… opens .json/.svg/images (.fig: disabled for now: real-file instances not reliable) |
 | 341 | File | Place image/video… | CODE | Q2 | yes | Place image… ⇧⌘K |
 | 342 | File | Import… | LOCAL | Q3 | yes | File ▸ New ▸ Import file…; Home ▸ Import; drag and drop |
 | 343 | File | Save local copy… | CODE | Q2 | yes | save local copy / export / export frames to PDF |
@@ -622,7 +622,7 @@ Behaviour suites in `research/alt-src/figma/qa-build/` (Playwright, real mouse a
 | 529 | Missing fonts | Replace fonts dialog (from notifications) | CODE | Q4 | no | NOT BUILT: missing-fonts and colour-profile dialogs (missing fonts fall back to Inter/system) |
 | 530 | Color profile | sRGB / Display P3 + convert | CODE | Q4 | no | NOT BUILT: missing-fonts and colour-profile dialogs (missing fonts fall back to Inter/system) |
 | 531 | Export progress / Export dialog | Exporting N layers, saves to Downloads/zip | CODE | Q2 | yes | dialogs: create style, rename layers ($& $n), nudge amount, interaction details, font picker, export, import, frame presets, prototype settings, actions |
-| 532 | Import (drag .fig/.sketch/images) | Import progress; .fig creates a new file | CODE | Q2 | yes | dialogs: create style, rename layers ($& $n), nudge amount, interaction details, font picker, export, import, frame presets, prototype settings, actions |
+| 532 | Import (drag .fig/.sketch/images) | Import progress; .fig creates a new file | REMOVED | Q2 | - | disabled for now: real-file instances not reliable (.fig import is off in this version; dropping a .fig says so; SVG, images and the app's .json still import) |
 | 533 | Plugins manage / plugin run window | Plugin UI iframe window | LOCAL | Q3 | yes | plugin windows → Claude actions run through Ask Claude |
 | 534 | Frame presets list | Phone, Tablet, Desktop, Presentation, Watch, Paper, Social media, Figma Community, Archive | CODE | Q2 | yes | dialogs: create style, rename layers ($& $n), nudge amount, interaction details, font picker, export, import, frame presets, prototype settings, actions |
 | 535 | Variables modal / edit variable | Name, type, value per mode, scoping, code syntax | CODE | Q3 | partial | variables edited in the table; scoping/code syntax NOT BUILT |
