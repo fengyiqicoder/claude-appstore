@@ -1574,7 +1574,10 @@
   "Close pane": "关闭窗格",
   "Ask Claude about this document (⌘⇧Y)": "向 Claude 询问此文档 (⌘⇧Y)",
   "Ask Claude about this document (Ctrl+Shift+Y)": "向 Claude 询问此文档 (Ctrl+Shift+Y)",
-  "Clear Formatting (⌘\\)": "清除格式 (⌘\\)"
+  "Clear Formatting (⌘\\)": "清除格式 (⌘\\)",
+  "Download as Web Page (.html)": "下载为网页 (.html)",
+  "Download as Plain Text (.txt)": "下载为纯文本 (.txt)",
+  "Insert:": "插入："
  },
  "patterns": [
   [
