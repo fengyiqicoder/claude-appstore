@@ -187,7 +187,8 @@
    "replaces": "Copilot in Word, WPS AI",
    "batch": 1,
    "target": "Word",
-   "rank": 1
+   "rank": 1,
+   "shots": 3
   },
   {
    "id": "spreadsheet",
@@ -208,7 +209,8 @@
    "replaces": "Copilot in Excel, GPT for Sheets, Formula Bot",
    "batch": 1,
    "target": "Excel",
-   "rank": 2
+   "rank": 2,
+   "shots": 3
   },
   {
    "id": "slide-maker",
@@ -229,7 +231,8 @@
    "replaces": "Copilot in PowerPoint, Gamma, Beautiful.ai",
    "batch": 1,
    "target": "PowerPoint",
-   "rank": 3
+   "rank": 3,
+   "shots": 3
   },
   {
    "id": "mind-map",
@@ -250,7 +253,8 @@
    "replaces": "Xmind Pro",
    "batch": 1,
    "target": "Xmind",
-   "rank": 27
+   "rank": 27,
+   "shots": 3
   },
   {
    "id": "image-to-text",
@@ -637,7 +641,8 @@
    "replaces": "Miro, Whimsical",
    "batch": 3,
    "target": "Miro",
-   "rank": 19
+   "rank": 19,
+   "shots": 3
   },
   {
    "id": "fitness-coach",
@@ -858,7 +863,8 @@
    "rank": 6,
    "perms": [
     "Claude"
-   ]
+   ],
+   "shots": 3
   },
   {
    "id": "alt-things",
@@ -881,14 +887,15 @@
     "Menu bar",
     "Notifications",
     "Shortcut"
-   ]
+   ],
+   "shots": 3
   },
   {
    "id": "alt-figma",
    "name": "Figma AI Alt",
    "subtitle": "Figma's layout, files on your computer",
    "category": "work",
-   "desc": "Figma's editor layout and shortcuts with files kept on this computer and no account: frames, shapes, text, pen and vector editing, auto layout, components and variants, styles and variables, prototypes and export to PNG, JPG, SVG and PDF. It opens .fig files to read. Claude is built in: describe a screen and it builds the layers, tidies a selection into auto layout, renames layers or writes the copy, and you review every change before it is applied.",
+   "desc": "Figma's editor layout and shortcuts with files kept on this computer and no account: frames, shapes, text, pen and vector editing, auto layout, components and variants, styles and variables, prototypes and export to PNG, JPG, SVG and PDF. Claude is built in: describe a screen and it builds the layers, tidies a selection into auto layout, renames layers or writes the copy, and you review every change before it is applied.",
    "author": "",
    "maker": "Claude AppStore",
    "post": "https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/alt-figma",
@@ -901,7 +908,8 @@
    "rank": 8,
    "perms": [
     "Claude"
-   ]
+   ],
+   "shots": 3
   },
   {
    "id": "menhera-girlfriend-test",
@@ -1113,7 +1121,8 @@
    "rank": 4,
    "perms": [
     "Claude (reads images)"
-   ]
+   ],
+   "shots": 3
   },
   {
    "id": "photo-editor",
@@ -1133,7 +1142,8 @@
    "rank": 9,
    "perms": [
     "Claude (reads images)"
-   ]
+   ],
+   "shots": 3
   }
  ],
  "official": [
