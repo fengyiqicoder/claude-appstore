@@ -888,18 +888,20 @@
    "name": "Figma AI Alt",
    "subtitle": "Figma's layout, files on your computer",
    "category": "work",
-   "desc": "A free AI alternative to Figma that runs on your Claude plan, with files kept on your computer. Planned; not available yet.",
+   "desc": "Figma's editor layout and shortcuts with files kept on this computer and no account: frames, shapes, text, pen and vector editing, auto layout, components and variants, styles and variables, prototypes and export to PNG, JPG, SVG and PDF. It opens .fig files to read. Claude is built in: describe a screen and it builds the layers, tidies a selection into auto layout, renames layers or writes the copy, and you review every change before it is applied.",
    "author": "",
    "maker": "Claude AppStore",
-   "post": "https://github.com/fengyiqicoder/claude-appstore",
-   "artifact": "",
+   "post": "https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/alt-figma",
+   "artifact": "https://claude.ai/artifact/4Azcw8stHjB2QYoLWGjNvX",
    "lang": "",
-   "added": "2026-11-30",
+   "added": "2026-12-02",
    "ai": true,
    "replaces": "Figma",
    "target": "Figma",
-   "soon": true,
-   "rank": 12.5
+   "rank": 8,
+   "perms": [
+    "Claude"
+   ]
   },
   {
    "id": "menhera-girlfriend-test",
@@ -1092,6 +1094,46 @@
    "artifact": "https://claude.ai/artifact/Pbs2VwnJN4Z7atESoFsSdT",
    "lang": "",
    "added": "2026-12-02"
+  },
+  {
+   "id": "pdf-editor",
+   "name": "PDF Editor",
+   "subtitle": "Edit, sign, redact and convert PDFs",
+   "category": "work",
+   "desc": "A complete PDF editor that runs on your computer: annotate, fill and create forms, sign, really redact single words, organize, merge, split, compress, protect and convert. Bookmarks, links and metadata survive every change. Claude answers with page references, fills forms, finds personal data to redact and reads scanned pages.",
+   "author": "",
+   "maker": "Claude AppStore",
+   "post": "https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/pdf-editor",
+   "artifact": "https://claude.ai/artifact/NPw1o3ZCBGpLh48FyhmXXq",
+   "lang": "",
+   "added": "2026-12-02",
+   "ai": true,
+   "replaces": "Adobe Acrobat, Smallpdf, iLovePDF",
+   "target": "Acrobat",
+   "rank": 4,
+   "perms": [
+    "Claude (reads images)"
+   ]
+  },
+  {
+   "id": "photo-editor",
+   "name": "Photo Editor",
+   "subtitle": "Edit photos, Claude built in",
+   "category": "work",
+   "desc": "A lightweight photo editor: crop, rotate and straighten, adjust light and colour, filters and effects, text, shapes, stickers, drawing, blur and redact, frames and screenshot mockups. Export PNG, JPEG or WebP at any size, with or without metadata, batch-process folders, and save editable projects on your computer. Ask Claude to make edits in plain words, suggest a crop or write alt text.",
+   "author": "",
+   "maker": "Claude AppStore",
+   "post": "https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/photo-editor",
+   "artifact": "https://claude.ai/artifact/QmN1KhbhqcCMtu3hfpbngU",
+   "lang": "",
+   "added": "2026-12-02",
+   "ai": true,
+   "replaces": "Photo editors, Pixlr, Fotor",
+   "target": "Photo editors",
+   "rank": 9,
+   "perms": [
+    "Claude (reads images)"
+   ]
   }
  ],
  "official": [

@@ -272,7 +272,7 @@
    "name": "Figma AI 替代",
    "subtitle": "Figma 的界面，文件存在本机",
    "replaces": "Figma",
-   "desc": "Figma 的免费 AI 替代，跑在你自己的 Claude 套餐上，文件存在你的电脑上。已列入计划，还不能用。"
+   "desc": "照 Figma 编辑器的界面和快捷键做，文件存在这台电脑上，不用账号：画框、形状、文字、钢笔和矢量编辑、自动布局、组件和变体、样式和变量、原型，可导出 PNG、JPG、SVG 和 PDF，也能打开 .fig 文件查看。内置 Claude：描述一个界面它来搭图层，把选中的内容整理成自动布局、给图层改名或写文案，每次改动都先给你看再应用。"
   },
   "menhera-girlfriend-test": {
    "subtitle": "哄好闹情绪的女友",
@@ -337,6 +337,18 @@
   "fake-agent-doing-my-job": {
    "subtitle": "你不在时假装很忙",
    "desc": "一个假装在替你干活的 AI Agent 画面，会一直“工作”下去。全屏打开，然后去吃午饭。"
+  },
+  "pdf-editor": {
+   "name": "PDF 编辑器",
+   "subtitle": "编辑、签名、打码和转换 PDF",
+   "replaces": "Adobe Acrobat、Smallpdf、iLovePDF",
+   "desc": "在本机运行的完整 PDF 编辑器：批注、填写和创建表单、签名、真正删除单个词的打码、整理、合并、拆分、压缩、加密和转换。每次修改都保留书签、链接和元数据。Claude 能带页码回答问题、填写表单、查找要打码的个人信息，并识别扫描页的文字。"
+  },
+  "photo-editor": {
+   "name": "照片编辑器",
+   "subtitle": "内置 Claude 的照片编辑",
+   "replaces": "各类修图工具、Pixlr、Fotor",
+   "desc": "轻量照片编辑：裁剪、旋转、拉直，调整光感与颜色，滤镜与效果，文字、形状、贴纸、画笔、模糊打码、相框与截图样机。可按任意尺寸导出 PNG、JPEG 或 WebP，可选保留元数据，支持批量处理，并能把可继续编辑的项目保存在本机。用大白话让 Claude 修图、建议裁剪或写替代文字。"
   }
  },
  "official": {
