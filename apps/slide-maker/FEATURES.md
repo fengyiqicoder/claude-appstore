@@ -4055,3 +4055,31 @@ Review screenshots (plain): `research/alt-src/powerpoint-web/review/` (refreshed
 
 ### Not tested
 Real Claude answers (stub only); the installed-app window; real (hardware) Chinese IME; Windows Ctrl text shortcuts handled by the browser itself (Ctrl+B / I / U in text); a deck made from scratch in PowerPoint with Morph, picture crop and SmartArt (only the round trip of our own file through PowerPoint); PowerPoint desktop. The flaky font-name check reported by the QA r1 fixer could not be reproduced (24 typed / picked font changes in en and zh, applied within 500 ms every time): a timing race in that test, not an app bug.
+
+## Independent QA r3 (regression, 2026-12-02; stopped early by the owner)
+
+Own scripts and results: `research/alt-src/powerpoint-web/qa-r3/` (Playwright, headless Chrome, localhost, real mouse and keyboard, CDP IME, python-pptx). The round was stopped by the owner before the long 400-step run, the PowerPoint for the web exchange, the dead-control crawl and the Things part.
+
+### Found and fixed (sources: `pw/pw_r3.js` (new, added to mk.sh), `pw/pw_more.js`; rebuilt with mk.sh)
+| # | class | finding | fix |
+|---|---|---|---|
+| 1 | P1 | Changing the layout of a slide whose placeholders had become objects, then Undo: the moved / resized / filled placeholders did not come back (the slide was un-converted before the undo step was taken) | the undo step holds the deck as it was before the change |
+| 2 | P1 | A single click in a table cell only selected the table; typing needed a second click (PowerPoint puts the caret in the cell) | single click puts the caret in the cell; the outer 4 px still select / move the table |
+| 3 | P2 (owner asked to fix) | The .pptx had one empty layout "DEFAULT" | 16 real slide layouts (Office Theme names: Title Slide, Title and Content, Section Header, Two Content, Comparison, Title Only, Blank, Content with Caption, Picture with Caption; then Timeline, Cards, Quote, Number Large, Chart, Table, Conclusion) with PowerPoint placeholder types / idx, the app's positions, fonts, sizes, colours and custom prompts; every slide references its own layout |
+| 4 | P2 (owner asked to fix) | Empty placeholders were not written | written (empty title / subtitle / content placeholders, also empty converted ones); a placeholder the person deleted stays deleted |
+| 5 | P2 | In an opened PowerPoint file, slides added from the file's layouts (and rebuilt slides) were saved with plain text boxes, empty placeholders dropped | saved with the file layout's placeholder type / idx, empty ones included |
+| 6 | P2 | Start page › More actions › Rename stored the name HTML-escaped ("R&D" shown as "R&amp;D" in the list and the title box) | stored as typed |
+
+### Still open
+| class | issue |
+|---|---|
+| P2 | Home › Layout in an opened PowerPoint file lists only the app's layouts, not the file's own (New Slide lists both) |
+| P2 | A picture placeholder of a file layout (Picture with Caption) is not shown on a new slide made from it |
+| P2 | Bullets / Numbering / list level do nothing in a table cell (toast "Click in the text…"); PowerPoint supports lists in cells |
+| P3 | Formatting clicks within 0.9 s of each other while editing text are one undo step |
+| P3 | Start page zh column header "姓名" for Name (PowerPoint: 名称); "Download a copy" from the list opens the deck first |
+
+### Suites on the final build
+ph3 (placeholder conversion: 16 layouts × Office / Ion v4 / Facet v2 × Latin / CJK (IME) / RTL, with link, notes, transition, animation; frame click, frame drag, layout change + undo, edit, ⌘D, copy/paste, theme, undo to bottom / redo to top) 16:9: 579/579 (4:3 and custom size not re-run on the final build) · ex1 (.pptx layouts / placeholders, 16:9 and 4:3, re-open, New Slide from every file layout, re-save) 114/114 · ex2 (New Slide from every layout of a python-pptx Office deck and a PowerPoint for the web file, ⌘M, save, python-pptx) 25/28 (the 3 fails are the open P2 rows above) · lv1 (Tab / Shift+Tab, Increase / Decrease List Level, Bullets / Numbering toggles in layout placeholder, converted placeholder, text box, shape, table; single-click caret; undo / redo every step) en 57/57 · start50 (50 decks, filter with IME, favourites, rename, delete dialog, download, reload) en + zh 36/36 · long (60-step smoke of the random-operation suite + storage blocked / full) 21/21.
+
+Not done (stopped by the owner): 400-step long session, file exchange with PowerPoint for the web of the new file (nothing uploaded to OneDrive in this round), dead-control crawl, Things AI Alt (unchanged).
