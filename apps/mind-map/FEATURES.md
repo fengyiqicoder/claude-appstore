@@ -433,3 +433,29 @@ Window frame (dark or light) with a rounded white canvas card and a rounded pane
 f1 41/41 (Windows run 39/41, clipboard host limit), f1b 6/6, f1d 21/21, f1e 19/19, f2 50/50 en-light and zh-dark, f3 widths 447/452 (the 5 misses: the canvas "+" handle of a selected topic partly outside the visible canvas, P3), f4 3/3, f6 49/49 + compare 384/384, f7 84/84 (floating toolbar off by default, then Settings opt-in), f8 30/30, f9 6/6, f9b 5/5, f10 8/8, f11 60/60 Mac and Windows, f12 8/8 + export decode 27/27, f14 2/2; menu crawl 330 leaves en and zh, 0 dead; dead-control sweep of the top bar, the bottom groups and every panel tab (154 controls, en and zh): 0 dead, after one bug found and fixed (Style › Branch › Color threw because its row moved; fixed before this run). The sweep's two sheet-bar misses are a harness race (the sheet bar re-renders during the click); both work in f1/f8. Side-by-side comparisons with the reference are kept in the scratch folder only (they contain the owner's screenshots).
 
 OPEN P0/P1: 0
+
+## Independent QA r2 (stopped early, 2026-12-02)
+
+Stopped by the owner before every suite was done. Patches `research/alt-src/xmind/src/p29_qa2.py` and `p30_bars_keys.py`; own scripts and logs in `research/alt-src/xmind/qa-r2/`. `research/filetest/xmind/from-alt.xmind` was rebuilt through the UI, because the writer changed.
+
+Reachability audit: compared the visible controls (14 states) and every menu of the builds before the re-check, before the interface pass, and now, at 1480 / 920 / 600, in a browser tab and with the system menu. No command lost its last visible path. The command bar (⇧⌘K) is listed only in Keyboard Shortcuts (and in Tools when AI is available).
+
+### Fixed
+| Sev | Problem | Fix |
+|---|---|---|
+| P1 | Saving to .xmind dropped border pattern, width, font, size, underline, text case, alignment, branch line / pattern / end / width, side, and the map's line shape, line width, font, spacing, Colored Branch off, CJK font and canvas switches. The central topic's fill, colour and shape were not read back | written as Xmind style properties (customWidth, border-line-pattern, fo:*, line-*, arrow-end-class) plus `mindmap:fmt` / `mindmap:map`, and read back |
+| P1 | Relationship label drawn behind the central topic in the real Xmind (no control points written) | relationships carry Xmind's `controlPoints` (offsets from each end topic's centre) in JSON and XML, also for sheets not on screen; control points that came from Xmind are kept |
+| P1 | Installed app: Edit › Undo / Redo / Select All were menu roles that never reach the map's own undo (no mouse path to undo once the buttons were gone) | they call the map's undo / redo / select all (text fields keep their own) |
+| P1 | ⇧⌘Y did nothing while a dialog was open (keyboard shortcuts, templates, command bar, save dialog) | the dialog closes and Ask Claude opens |
+| P1 | The Find & Replace bar (Previous, Next, Replace, Close), the relationship-mode Cancel and the AI status chip sat under the floating top bar; the generating bar's Stop sat under the bottom groups on narrow windows | moved below the top bar / above the bottom groups, above both in z-order; every button clickable at 1480 / 920 / 600 |
+| P1 | Find › Replace All replaced only every other matching topic (global regex `lastIndex` carried between topics) | the test restarts for every topic; checked with 7 matching topics (one with the word three times): all replaced, count 7, one undo restores all. Find counting and Next / Previous never used the regex |
+| P1 | Enter / Space / Tab on a keyboard-focused panel control (colour well, swatch, segmented tab) added or edited a topic | a control reached by keyboard gets the key; Esc closes an open colour popover (focus back to its well) or returns focus to the canvas; a toolbar button clicked with the mouse still leaves Enter / Tab to the map |
+
+### Open
+- P2: at ≤ 820 px the open panel drawer covers the bottom-right group and the add-sheet button.
+- P3: legacy XML files: the summary topic's id changes (title kept). A new sheet opens with the central topic already in text editing.
+- Not done: Claude suite, 5,000-topic performance, dead-control crawl, by-eye comparison with the reference screenshots, privacy/licence check, Windows clipboard keys (Ctrl+C / Ctrl+X cannot be produced headless on a Mac), opening the new from-alt.xmind in the real Xmind.
+
+Last run (final build except the last keyboard-focus refinement, which was re-checked with the panel suite and the fix check): panel 631/631, shortcuts 77/77 (Mac), files 39/42 (legacy summary id P3 + one wrong check in my script), core editing 58/59 on the final build (the one miss is an Insert ▾ › Note step that passes on its own), fix check 50/50 + 1/1, Replace All check 7/7.
+
+OPEN P0/P1: 0
