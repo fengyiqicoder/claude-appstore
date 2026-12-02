@@ -4063,3 +4063,56 @@ Real Excel opening `from-alt.xlsx` and real Excel files coming in (owner's last 
 
 ### Test-side mistakes (counted apart from app bugs)
 14: Playwright `type("\t")` inserts a tab character instead of pressing Tab; the twin driver matched an element by the first word of its label ("Format" hit "Format As Table"); the dumper skipped the children of any element with a role (tabpanel) and of `display:contents` rows; wrong selectors for the formula bar, autocomplete, sheet tabs, Name Box in zh, and English labels used in the zh run; expected SUM over a column holding #N/A to be a number and miscounted COUNT; `rowHidden()` returns null, not false; a strict JSON snapshot that compared sparse arrays; Data Validation filled without the required values; menu text with "›" matched with ^…$; regexes for the not-granted / no-Claude messages missed the app's (correct) wording; the range picker tested with click + shift-click instead of a drag; clicking a header after Go To had scrolled row 1 away.
+
+
+## Independent QA r5 (after ribbon rework) (2026-12-02)
+
+Fresh suites written for this round (none of the earlier scripts or results used as evidence), headless Chrome through Playwright with real mouse and keyboard, Claude stubbed. Scripts and results: `research/alt-src/excel/qa-r5/` (review screenshots in `qa-r5/review/`).
+
+### Fixed in this round
+| sev | what was wrong | fix (sources) |
+|---|---|---|
+| P1 | Home > Format > Row Height / Column Width (and the header menus) on a row or column whose size was never set showed the display grid's 13.5 pt / 9.57 characters (the rework's 18 / 72 px); OK wrote them to the .xlsx as custom sizes | the dialog shows Excel's defaults (15 pt / 8.43, 20 / 64 px with Pixels); OK with the default unchanged sets nothing (x5/x5k.js, QA r5 block 2) |
+| P1 | Title bar at 760 / 600 / 400 px: the search box (fixed 452 px, centred) lay over the workbook name, the save-state icon and, at 400, Settings, so clicks there went into the search box | the box shrinks between the name and Settings while 120 px are free, below that it is a magnifier button that opens the box over the title bar while focused (x5k.js block 6, x5k.css) |
+| P1 | Keyboard: with focus on a ribbon, tab-row, title-bar, pane, sheet-tab or status-bar control, Tab, Enter, Space and the arrows went to the grid's key handler (Tab never left the Home tab, Enter on a focused ▾ did nothing) (pre-existing) | these keys stay with the focused control (x5k.js block 5) |
+| P1 | An .xlsx whose default font is Arial 10 was saved back as Arial 11 (the default font size was never written) (pre-existing) | the writer writes the default size (build/rg1_patch.py) |
+| P1 | ⌘-click / Open link handed `javascript:` and `data:` links (typed with ⌘K or coming from a file) to window.open, which runs them in a page of this app's origin (pre-existing) | only http(s), mailto, tel, ftp and in-workbook (#) links open; others say they can't be opened (x5k.js block 4) |
+| P2 | ⇧⌘> / ⇧⌘< (Ctrl+Shift+> / <) did not grow / shrink the font; on a Mac ⌘T did not cycle $ references while editing a formula | added (x5k.js block 1) |
+| P2 | Windows Alt+F opened an older, different File menu | Alt+F opens the File tab's menu |
+| P2 | Rows grew taller (and wrote an `ht`) for a font smaller than the default or a single wrapped line (made worse by the 18 px rows) | auto height scales with the font and grows only for larger fonts or more than one wrapped line (x5k.js block 3) |
+| P2 | Home's collapsed group buttons used the first control's icon ($€ for Number, red CF for Styles, Σ for Editing…) | Excel's group pictures, own drawings: A over a bar, centred lines, ABC/123, table + brush, cells + brush, A-Z + funnel (x5/icons_x5k.py, gbtn in x5k.js) |
+| P2 | Collapsed group buttons with two-word names ("Function Library", "Formula Auditing") had their caption wider than the button with the ▾ glued to the text; in the opened group menus the ▾ of AutoSum sat above its row and the category ▾ were glued to the text | captions stay on one line with ▾ under them and the button fits them; menu ▾ sit at the right edge on the row's centre line (labels() in x5k.js, x5k.css) |
+
+Checked and not changed: ⇧⌘V already pastes values through the browser's paste event (headless Chrome does not fire it for ⇧⌘V; the test sends it); the greyed states all have a state reason (below).
+
+### Results on the final build
+| suite (qa-r5/) | what | result |
+|---|---|---|
+| hit.mjs | every visible ribbon / tab-row control (incl. Table Design, Chart, PivotTable, Draw) at the centre of its ink and of its box: 1920 1600 1366 1280 1100 920 760 600 400 × Classic / Single Line × en / zh × light / dark (936 views, 21,602 controls) | 0 misrouted, 0 off screen, 0 scroll boxes; 16 P3 "caption 6–11 px wider than its box" (PivotTable Refresh All, zh Field List) |
+| click.mjs | real mouse click on every control, inside every collapsed-group menu and Single Line "…", with the command / menu that ran recorded (all widths and both layouts across the rounds; final build: 8 configurations, 1,282 clicks) | 0 misrouted, every ▾ / haspopup opened its menu, every drop-down on screen, 0 page errors |
+| chev.mjs | tab chevron: every hidden tab listed and opens, menu on screen, Esc (en/zh × 1100–400 × both layouts) | 134 / 134 |
+| title.mjs | title bar, tab-row buttons, status bar reachable at all widths, en / zh | 18 / 18 (was 12 / 18) |
+| grey.mjs (en, zh) | every greyed command enabled exactly when the state allows and working (comments, protection, sheet view, filter incl. table filter, Merge in table, Slicer, Breaks, Refresh, Show Details); nothing else greyed | 49 / 49 each |
+| keys.mjs (mac, win) | 70+ shortcuts with model checks, ⌘⇧Y / Ctrl+Shift+Y from grid, cell edit, formula bar, dialog, Name Box; ⌘J / Ctrl+J not Claude; tooltips use the platform's keys | mac 74 / 76 (left: Alt+↓ pick list not built; Flash Fill with its example in row 1); win 71 / 76 (also Ctrl+C / Ctrl+V, which a Mac Chrome does not turn into copy / paste) |
+| kb.mjs | Windows Alt+letter tabs, Alt+F, Tab / Enter / arrows / Esc in the ribbon and in a collapsed-group menu | 18 / 18 (was 14 / 18) |
+| work.mjs (en, zh) | quadrant-one session: formulas (relative / absolute / cross-sheet / spill / errors), fill handle, external paste, Paste ▾ Formatting, number formats, borders, merge, wrap, align, insert / delete rows, hide / unhide, sort, table + AutoExpansion + structured refs, CF, DV, chart, freeze, find / replace, note, link, rename sheet (formula follows), print preview, autosave reload, two tabs, storage blocked, 100,000 cells (SUM, paging, insert row, undo, save) | 52 / 52 each |
+| work2.mjs | colour filter, AutoFit column width, hide row from the header menu, file check | 6 / 6 |
+| undo.mjs | 330 + 330 (zh, IME) + 200 (Windows keys) random operations against an own model with reloads; undo to the bottom, redo to the top | 0 + 1 + 0 differences; the one (bold + IME typing undone together right after a reload) did not reproduce in a direct re-run |
+| file.mjs + chkx.py | new workbook, Calibri file, Arial-10-default file, Excel's own file, orders.xlsx: open → save → open → save, openpyxl | 13 / 13: unset widths / heights not written, Aptos Narrow 11 default, second save byte-identical |
+| imp.mjs | .xls, Chinese-named .csv, damaged / random / .docx files, hostile .xlsx (script and img markup in cells, sheet name, note; javascript: / data: links; absurd widths), 5,000-row CSV with formula injection | 15 / 15 |
+| ai.mjs (en, zh) | Claude stub that runs the app's own tools: entry button, one undo step, redo, 7 failure codes, truncated, Stop, no double send, adversarial tool inputs, every AI row (26 through X5.ai; filterBy / sortTop / fltSpecial need their menu context), no-Claude message | 21 / 21 each |
+| crawl.mjs (en, zh) | every item of every ribbon menu and submenu, File menu, cell / row / column / sheet-tab menus, Editing, Share, all-sheets, zoom, status bar, Name Box, Ribbon Display Options | 745 items each, 0 dead |
+| existing regressions (copied to qa-r5/reg, own output paths) | fix-excel-ribbon/verify.mjs width matrix · r2-ribbon · r2-final | 798 / 0 · 16 / 0 · 107 / 0 |
+
+### Left open
+| sev | item |
+|---|---|
+| P2 | The rework draws unset columns 72 px wide (measured on a reference whose default font is SimSun, digit width 8) while the app writes Aptos Narrow (digit width 7), so Excel shows the same file's columns at 64 px: content 64–72 px wide fits here but is clipped or shows #### in Excel, and typing a date or number that needs 64–72 px no longer widens the column. Needs the owner's decision (72 px look vs. file fidelity). |
+| P2 | Filter drop-down ▸ Filter By Color ▸ Cell Color / Font Color filters by the active cell's colour instead of listing the column's colours as Excel does. |
+| P2 | Cells with a HYPERLINK() formula cannot be opened (⌘-click does nothing; Excel opens them). |
+| P2 | Formulas at 760 px: all four groups collapse to group buttons; Excel keeps Function Library expanded (and scrolls the rest, which the owner rule forbids). |
+| P3 | PivotTable Refresh All and zh 字段列表 captions are 6–11 px wider than their click box after the no-overlap pass (the overhang does not respond). |
+| P3 | zh mixes 上一条评论 / 下一条评论 with 新建批注 / 删除批注; dialog titles "Insert function", "Replace all" (Excel: Insert Function, Replace All); the collapsed Number menu also lists Percentage / Comma and shows Accounting's ▾ instead of ›; CF ▸ Greater Than pane: value box not focused, Enter does not apply, native selects unstyled, "Custom Format" clipped; Flash Fill with its only example in row 1 asks for examples; retyping the same value makes no undo step (Excel makes one); PivotTable labels stay English in zh (Row Labels, Sum of …); Data > Clear is enabled whenever filter buttons exist; Alt+↓ pick-from-list not built. |
+
+### Not tested
+Real Claude answers (stub only); real Windows (platform emulated: Ctrl+C / Ctrl+V cannot reach a Mac Chrome, so clipboard shortcuts were tested with ⌘ only); the browser's real paste event for ⇧⌘V; real Excel opening the files (owner's last gate); the installed app window; real input methods (CDP IME only); screen readers; printing to paper.
