@@ -863,7 +863,8 @@
   "Help and resources": "帮助和资源",
   "Edit style": "编辑样式",
   "Absolute position": "绝对位置",
-  "The shape library could not load (offline?), so this boolean shows the shapes combined until it can load.": "形状库未能加载（离线？），在能加载之前布尔运算只显示合并后的形状。"
+  "The shape library could not load (offline?), so this boolean shows the shapes combined until it can load.": "形状库未能加载（离线？），在能加载之前布尔运算只显示合并后的形状。",
+  "Flow 1": "流程 1"
  },
  "patterns": [],
  "skip": ".ln, .pn, .pname, #ted, .msg, .nm, #fileName, .ctxchip, #varsView td, #layers, #pages"
