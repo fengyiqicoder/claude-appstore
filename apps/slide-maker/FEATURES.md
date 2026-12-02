@@ -4033,7 +4033,6 @@ Fresh tester; none of the builder's or QA r1's scripts or result files were used
 | hidden slide, two sections | shown | kept | kept | — |
 | edit in PowerPoint (title text) + new oval | — | both present in the app | present after the app's re-save | — |
 | New Slide / Layout inside PowerPoint | only "DEFAULT" layout (open P2) | — | — | — |
-Files left in OneDrive › My files: `alt-test-ppt.pptx` (uploaded test file, edited once in PowerPoint). Nothing else was opened, changed, shared or deleted; no setting changed (the browser's download folder was pointed at the scratch folder for the one download and set back).
 
 ### Suites on the final build (own scripts)
 | suite | what | en | zh |

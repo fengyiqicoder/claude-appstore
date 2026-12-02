@@ -17,15 +17,15 @@ Each app below is made by this project; the source link is next to it. Open one 
 
 ## Apps
 
-- **[Word AI Alt](https://claude.ai/artifact/NfDBTqMg5uTBSpbvMvf4Zw)** - Instead of Word: Edit .docx files with Claude. ([source](https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/document-editor))
-- **[Excel AI Alt](https://claude.ai/artifact/4SB49FbrDt6LG1HrKbowmG)** - Instead of Excel: Excel files, Claude built in. ([source](https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/spreadsheet))
-- **[PowerPoint AI Alt](https://claude.ai/artifact/CKCAhZfduiQF7XHuseNrtb)** - Instead of PowerPoint: Decks from a topic or your .pptx. ([source](https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/slide-maker))
-- **[PDF Editor](https://claude.ai/artifact/NPw1o3ZCBGpLh48FyhmXXq)** - Instead of Acrobat: Edit, sign, redact and convert PDFs. ([source](https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/pdf-editor))
+- **[Word AI Alt](https://claude.ai/artifact/NfDBTqMg5uTBSpbvMvf4Zw)** - Instead of Word: Edit .docx files with Claude. ([source](https://github.com/fengyiqicoder/word-claude-app))
+- **[Excel AI Alt](https://claude.ai/artifact/4SB49FbrDt6LG1HrKbowmG)** - Instead of Excel: Excel files, Claude built in. ([source](https://github.com/fengyiqicoder/excel-claude-app))
+- **[PowerPoint AI Alt](https://claude.ai/artifact/CKCAhZfduiQF7XHuseNrtb)** - Instead of PowerPoint: Decks from a topic or your .pptx. ([source](https://github.com/fengyiqicoder/powerpoint-claude-app))
+- **[PDF Editor](https://claude.ai/artifact/NPw1o3ZCBGpLh48FyhmXXq)** - Instead of Acrobat: Edit, sign, redact and convert PDFs. ([source](https://github.com/fengyiqicoder/pdf-editor-claude-app))
 - **[Notion AI Alt](https://claude.ai/artifact/YEiRpvVF5CF2rVZrBeiWrq)** - Instead of Notion: Notion's layout, on your computer. ([source](https://github.com/fengyiqicoder/notion-claude-app))
-- **[Things AI Alt](https://claude.ai/artifact/Dd46hUfnQourf3iqXdC7s6)** - Instead of Things: Things' layout, on your computer. ([source](https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/alt-things))
-- **[Figma AI Alt](https://claude.ai/artifact/4Azcw8stHjB2QYoLWGjNvX)** - Instead of Figma: Figma's layout, files on your computer. ([source](https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/alt-figma))
-- **[Photo Editor](https://claude.ai/artifact/QmN1KhbhqcCMtu3hfpbngU)** - Instead of photo editors: Edit photos, Claude built in. ([source](https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/photo-editor))
-- **[Miro AI Alt](https://claude.ai/artifact/247Vg3t1VFBMQMKgkhbN95)** - Instead of Miro: Sketch, diagram, explain with Claude. ([source](https://github.com/fengyiqicoder/claude-appstore/tree/main/apps/whiteboard))
+- **[Things AI Alt](https://claude.ai/artifact/Dd46hUfnQourf3iqXdC7s6)** - Instead of Things: Things' layout, on your computer. ([source](https://github.com/fengyiqicoder/things-claude-app))
+- **[Figma AI Alt](https://claude.ai/artifact/4Azcw8stHjB2QYoLWGjNvX)** - Instead of Figma: Figma's layout, files on your computer. ([source](https://github.com/fengyiqicoder/figma-claude-app))
+- **[Photo Editor](https://claude.ai/artifact/QmN1KhbhqcCMtu3hfpbngU)** - Instead of photo editors: Edit photos, Claude built in. ([source](https://github.com/fengyiqicoder/photo-editor-claude-app))
+- **[Miro AI Alt](https://claude.ai/artifact/247Vg3t1VFBMQMKgkhbN95)** - Instead of Miro: Sketch, diagram, explain with Claude. ([source](https://github.com/fengyiqicoder/miro-claude-app))
 - **[Xmind AI Alt](https://claude.ai/artifact/2Yo7wHmHtEqnGfvP1rpcxN)** - Instead of Xmind: Opens and saves your .xmind files. ([source](https://github.com/fengyiqicoder/xmind-claude-app))
 
 ## How to install
