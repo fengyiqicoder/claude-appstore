@@ -2550,3 +2550,63 @@ Rows: 244; mapped: 244; not mapped: 0.
 | Tool pages: PDF Viewer (/tools/pdf-viewer/) | PDF Viewer: page itself (tool entry) | open, scroll, zoom, recent/recovery | CSP/sandbox, recovery after crash | covered | pass (t_runtime, t_layout, t_misc, t_persist) | — |
 | Tool pages: PDF Viewer (/tools/pdf-viewer/) | Capture | open, scroll, zoom, recent/recovery | CSP/sandbox, recovery after crash | covered | pass (t_runtime, t_layout, t_misc, t_persist) | — |
 | Tool pages: PDF Viewer (/tools/pdf-viewer/) | Close | open, scroll, zoom, recent/recovery | CSP/sandbox, recovery after crash | covered | pass (t_runtime, t_layout, t_misc, t_persist) | — |
+
+## Independent QA r2 (2026-12-02)
+
+Second fresh-eyes round, aimed at r1's fixes and at what r1 covered thinly. Own fixtures only (`qa-r2/make_fx.py`, `make_fx2.py`): rotated pages with offset MediaBox and CropBox, /UserUnit, inherited MediaBox/Resources/Rotate through an intermediate Pages node, one Resources dict shared by four pages, object streams + xref stream, linearized, a hand-built hybrid-reference file, PDF 2.0, AES-256 R6 + object streams (owner-only and a Unicode user password), Type 3 font, vertical CJK (UniGB-UCS2-V, non-embedded), Arabic/Hebrew, an XFA stub, 1,530 outline items + 600 named destinations in a name tree with Kids, optional content with a hidden layer, embedded files in a Kids name tree + a FileAttachment annotation, page labels, OutputIntent + XMP, a structure tree with ParentTree, a font used only in a form XObject and one only in an annotation appearance, three-revision incremental files (PyMuPDF `saveIncr`, classic and object-stream base) that delete an annotation, a page, a field, an attachment and the old title, deep forms (hierarchy with partial names, one field with widgets on two pages, comb, hidden/read-only/required, rich text, calculate/format JavaScript), a 500-page file and a 148 MB image-heavy file; producers pikepdf, PyMuPDF, reportlab, fpdf2 and hand-written bytes. Real mouse and keyboard, CDP IME for Chinese. Every export re-read by qpdf (pikepdf), MuPDF, pdfminer.six and poppler `pdftotext`; page content compared as MuPDF renders. Scripts and results: `research/alt-src/pdf-editor/qa-r2/`; plain review screenshots: `research/alt-src/pdf-editor/review/qa-r2/`.
+
+**Build hygiene.** The literal U+FFFD characters in `22-convert-to.js`, `23-convert-from.js` and `30-cs.js` are now `�` escapes (the xmlSafe range is written fully escaped, `\x20-퟿-�`); behaviour checked (decoder fallback count and xmlSafe output unchanged). `mk.sh` refuses to finish when the built file contains a literal U+FFFD.
+
+### Bugs found and fixed in this round
+
+| sev | what was wrong | fix (source) | proved by |
+|---|---|---|---|
+| P1 | **Page panel edited the wrong page.** After clicking or scrolling to another page, the right-hand page panel (crop, rotation, size) kept showing the page that was current when it was drawn; typing a crop value cropped that page, then the panel jumped to the other page. | `05-inspector.js` + `10-shell.js`: the panel follows the current page (not while an object is selected or a panel field has focus); `03-view.js`/`06-pages.js`: a rebuild does not move the current page for 0.5 s | `t2_geom2` "panel shows the clicked page" + crop stored on that page, 4 files |
+| P1 | **View > Rotate view misplaced new objects.** Added text landed half a box away from the click (about 25 % of the page); stamps and inserted images/signatures were squashed (width and height swapped) in the export. | `04-tools.js` `rotBox`: the screen box is sized for the view turn and anchored at the click | `t2_geom` case view-rotated 90°: 25/25 marks at the clicked spot |
+| P1 | **OCR text layer lost on /Rotate 90/270 pages.** The invisible text was drawn unrotated, sized from the long side of the line box, and ended up off the page: nothing extractable or searchable. | `07-export.js` lays each line out in its reading frame; `09-ai.js` stores the frame's rotation | `t2_ai` OCR on f01 page 1 (Rotate 90 + CropBox offset): words extractable, start at the recognised box, read left-to-right |
+| P1 | **Merging dropped the tags** (structure tree) of the merged file. | `40-struct.js` importDoc: the merged file's tree is appended under the result's StructTreeRoot, ParentTree keys and /StructParents shifted, RoleMap/ClassMap merged | `t2_merge` f19 merged into another file: StructTreeRoot, MarkInfo, /StructParents, /Pg to the right page |
+| P1 | **Redacted text stayed in this browser's recovery copy** (r1 recorded it as by design). | `02-model.js` + `07-export.js` + `10-shell.js`: when the first redaction box is drawn a notice says the recovery copy still holds the original text, with **Delete recovery copy now**; after an export with redactions the recovery copy is deleted and none is kept for that document unless the user presses **Keep a recovery copy**; the status bar says "No recovery copy for this document"; the close prompt no longer promises a copy that does not exist | `t2_persist` A, B1, B2 (IndexedDB inspected: no session, no source blob) |
+| P2 | Owner-password-only files opened silently (r1 P2). | `02-model.js`: notice on open listing what the owner password restricts, with **Protect…** | `t2_crypto` |
+| P2 | A highlight drag next to text that runs top-to-bottom (rotated pages, vertical CJK) snapped onto text far away. | `04-tools.js`: the snap follows the text's own direction and thickness | `t2_geom` f01 page 3 (Rotate 270) |
+| P2 | Modal dialogs had no focus trap: Tab walked into the page behind. | `01-core.js`: Tab/Shift+Tab wrap inside the top dialog | `t2_ui` 12 dialogs × 4 sizes |
+| P2 | Hidden form widgets (flag 2) were shown as fillable boxes; a field with widgets on two pages showed the old value on the other page until a redraw. | `04-tools.js` | `t2_forms` |
+| P2 | Protect accepted passwords over 127 bytes (AES-256 limit), then the export failed. | `08-dialogs.js`: refused in the dialog with the reason | `t2_crypto` |
+| P2 | Document properties dialog 6 px wider than a 400 px window. | `style.css` `.dlg` min-width 0 / max-width 100 % | `t2_ui` 400×600 |
+| P3 | Claude's `read_pages` failed when `to` was past the last page instead of stopping there. | `09-ai.js` | `t2_ai` |
+| P3 | Thumbnail observer threw "Cannot read properties of undefined" after pages were removed. | `06-pages.js` | `t2_struct` page-error checks |
+
+### Open after this round
+
+| sev | item |
+|---|---|
+| P2 | **Main-thread rendering stalls.** BUILD_GUIDE says workers fetched at runtime fail in the artifact frame, so pdf.js runs its "fake worker" on the main thread there. With a worker blocked (`worker-src 'none'`), each page holding a 3200×2400 JPEG freezes the UI for 1.6–2.0 s while it decodes (40 wheel steps through 12 such pages: 30 s instead of 2 s); with a worker allowed: 0 ms. Ordinary text pages (500-page file): 0 ms either way. Lazier scheduling (smaller render margin, render only after scrolling pauses) was built, measured, gave no gain and was reverted. The real fix is pdf.js 4.x (native ImageDecoder for JPEG), not a cheap change. |
+| P2 | Added Chinese/Japanese/other non-WinAnsi text is drawn with Type 3 bitmap glyphs (128 px, 1-bit). Verified: extractable, searchable and copyable in MuPDF, pdfminer and poppler; clean at 800 % in MuPDF; ~0.6 KB per distinct glyph. Graded P2 for a zh user (correct text, slightly rough edges at very high zoom or print resolution, some viewers do not smooth Type 3 masks). Better within the constraints: embed a subset of a real CJK font loaded from jsdelivr (e.g. a Noto Sans SC unicode-range slice + fontkit); not cheap, not done. |
+| P2 | Named destinations of a merged (second) file are not added to the result's name tree (links inside it are converted and work; external `file.pdf#name` links break). |
+| P2 | "Edit existing text" defaults to cover-and-redraw: the old words stay in the file (extractable) unless "Also erase the original" is pressed (stated in the panel; same default as the original). |
+| P3 | AES-256 passwords are SASLprep-normalized as the standard says; qpdf and MuPDF do not normalize, so a password typed with compatibility characters (ligatures, full-width Latin) opens there only in its normalized spelling. Poppler 26.04 refused a 113-byte password that qpdf and MuPDF accept. |
+| P3 | /UserUnit pages are shown and measured in user units (like pdf.js): the panel's "pt" values are off by the UserUnit factor. Placement on such pages is correct. |
+| P3 | A character no system font has (e.g. U+20000) is drawn as a box and kept in the text (not dropped), without a warning. |
+| — | Recovery copies made before this build (r1 behaviour) are not cleaned retroactively. |
+
+### Not tested in this round
+
+Real Claude answers (all Claude paths ran on a stubbed `sample` with tools and images); the real artifact frame (CSP emulated as `worker-src 'none'` plus CDN-only scripts); Acrobat and macOS Preview (SASLprep, Type 3 glyph smoothing, tags after merge are therefore unverified there); radio groups from other producers (the PyMuPDF radio fixture had no on-state, so radios were not re-tested beyond r1); physical touch hardware (grid tap checked with emulated touch; drag-reorder by touch relies on HTML5 drag-and-drop, the grid's Move buttons/menu are the touch path).
+
+### QA r2 suites on the final build
+
+| suite | script | checks | failed |
+|---|---|---|---|
+| Structure + render equality + old revisions, 31 fixtures × (plain, duplicate/insert/merge/delete/reorder with text on new pages, undo-all/redo-all) | t2_struct.mjs | 600 | 0 |
+| Merge a structure-heavy file into another | t2_merge.mjs | 64 | 1: named destinations of the merged file not in the name tree (open P2) |
+| Placement geometry: 12 tools × rotated/offset/cropped/UserUnit/inherited/mixed pages, zoom 25–800 %, continuous/two-page/single, view rotated | t2_geom.mjs | 238 | 0 |
+| Crop, redaction exactness, page numbers/header/watermark on the same pages | t2_geom2.mjs | 134 | 0 |
+| Text honesty (IME CJK, RTL, emoji, Ext-B, unassigned, CID subset edit + erase) | t2_text.mjs | 21 | 0 |
+| Forms deep | t2_forms.mjs | 44 | 0 |
+| Inspector option by option, read back from the export | t2_insp.mjs | 25 | 0 |
+| Protect / unlock | t2_crypto.mjs | 24 | 0 |
+| Recovery privacy, crash at random points, two tabs, storage full | t2_persist.mjs | 29 | 0 |
+| Claude (stub): adversarial tools, 2,500 redactions, citations, Stop, failures, OCR on rotated pages | t2_ai.mjs | 39 | 0 |
+| Dialogs × 4 sizes/themes/locales, focus trap, Esc, toolbars, launcher aliases, grid by touch | t2_ui.mjs | 214 | 0 |
+| Workers allowed vs blocked | t2_perf.mjs | 8 | 1: 3200×2400 JPEG pages freeze 1.6–2.0 s each with workers blocked (open P2) |
+| 500 random operations, export re-read every 50 steps (seeds 7 and 31) | t2_long.mjs | 42 | 0 |
+| **total** | | **1,482** | **2** (both open P2 above) |
