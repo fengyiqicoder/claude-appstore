@@ -90,6 +90,14 @@ def otter(k): return k.sh(R(190,160,220,400,110,k.F)+S("M110 440a190 190 0 0 0 3
 def duo(k):
     star=" ".join(f"{512+(150 if i%2==0 else 66)*math.sin(math.radians(i*36)):.0f},{460-(150 if i%2==0 else 66)*math.cos(math.radians(i*36)):.0f}" for i in range(10))
     return bubble(k,f'<polygon points="{star}" fill="{k.A}" stroke="url(#{k.p}ac)" stroke-width="34" stroke-linejoin="round"/>')
+def pdfedit(k):
+    page=P("M322 196h270l170 170v398a72 72 0 0 1-72 72H322a72 72 0 0 1-72-72V268a72 72 0 0 1 72-72z",k.F)+P("M592 196l170 170H664a72 72 0 0 1-72-72z",k.lt)
+    lines=R(322,420,220,56,28,k.lt)+R(310,512,330,80,26,"#FFD84D")+R(322,628,180,56,28,k.lt)
+    pen=k.sh(f'<g transform="rotate(42 720 700)">'+R(676,470,88,330,26,k.A,'stroke="#fff" stroke-width="12"')+P("M676 800h88l-44 84z",k.dark)+R(676,470,88,70,26,k.lt2)+'</g>')
+    return f'<g transform="rotate(8 512 540)">{R(300,200,470,620,72,k.G)}</g>'+k.sh(page+lines)+pen
+def photo(k):
+    hills=P("M206 716L392 470a34 34 0 0 1 54 0l120 158 74-90a34 34 0 0 1 52 0l126 178z",k.A)
+    return f'<g transform="translate(46 -46)">{R(170,270,684,484,84,k.G)}</g>'+k.sh(R(150,250,724,524,90,k.F)+E(150,250,724,524,90)+C(690,400,62,"#FFD43B")+hills)
 SPEC=[("document-editor",word,"#57A6FF","#1B55C4"),("alt-pages",pages,"#FFC046","#F07A0A"),("spreadsheet",excel,"#46D184","#0B7A3F"),("alt-numbers",numbers,"#6BE677","#17A035"),
 ("slide-maker",ppt,"#FF8A5C","#C6361A"),("alt-keynote",keynote,"#5CBBFF","#126BE0"),("pdf-chat",acrobat,"#FF6259","#B5120E"),("grammar-checker",grammarly,"#3BE0B0","#07946F"),("rewriter",quill,"#7CCB7E","#2F8545"),
 ("mind-map",xmind,"#FF8559","#DE331C"),("alt-mindnode",mindnode,"#BE96FF","#6442DC"),("image-to-text",sniper,"#9A88FF","#4633D2"),("translator",deepl,"#3A6EA8","#0C2540"),("speaking-coach",elsa,"#9A78FF","#4527CC"),
@@ -100,7 +108,8 @@ SPEC=[("document-editor",word,"#57A6FF","#1B55C4"),("alt-pages",pages,"#FFC046",
 ("fitness-coach",fitbod,"#FF6C88","#D61944"),("alt-myfitnesspal",mfp,"#4DA6FF","#0652DC"),("alt-notion",notion,"#FFFFFF","#E6E6E3",dict(acA="#4A4A4A",acB="#141414",dark="#8C8C86")),("alt-evernote",evernote,"#4AD768","#06942A"),
 ("alt-bear",bear,"#FF7A75","#C42A2A"),("alt-todoist",todoist,"#FF705E","#CE2B1B"),("alt-things",things,"#68B4FF","#1A64E4"),("alt-trello",trello,"#4AA8F0","#075CAA"),
 ("alt-fantastical",fantastical,"#FF7A7A","#D12436"),("alt-day-one",dayone,"#6AD8FF","#1894E4"),("alt-paste",paste,"#D08AFF","#7334DC"),("alt-raycast",raycast,"#FF7A7A","#861818"),
-("alt-magnet",magnet,"#7A9AFF","#2944CC"),("alt-otter",otter,"#5C9AFF","#1052D2"),("alt-duolingo",duo,"#8BE62F","#3E9A00")]
+("alt-magnet",magnet,"#7A9AFF","#2944CC"),("alt-otter",otter,"#5C9AFF","#1052D2"),("alt-duolingo",duo,"#8BE62F","#3E9A00"),
+("pdf-editor",pdfedit,"#FF6259","#B5120E"),("photo-editor",photo,"#3FD6E8","#0B7FB0")]
 out=pathlib.Path(sys.argv[1]); out.mkdir(exist_ok=True)
 for i,s in enumerate(SPEC):
     kw=s[4] if len(s)>4 else {}
