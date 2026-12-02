@@ -5035,7 +5035,7 @@ function decodeText(x) {
   if (b[0] === 0xFE && b[1] === 0xFF) return new TextDecoder('utf-16be').decode(b.subarray(2));
   let s = new TextDecoder('utf-8').decode(b);
   if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
-  if ((s.match(/�/g) || []).length > Math.max(8, s.length / 50)) { try { s = new TextDecoder('gb18030').decode(b); } catch (e) {} }
+  if ((s.match(/\uFFFD/g) || []).length > Math.max(8, s.length / 50)) { try { s = new TextDecoder('gb18030').decode(b); } catch (e) {} }
   return s;
 }
 
@@ -6465,7 +6465,7 @@ async function toHTML(doc, opts) {
 }
 
 // ---- DOCX -------------------------------------------------------------------------------------------------------
-const xmlSafe = (s) => String(s).replace(/[^\x09\x0A\x0D\x20-퟿-�\u{10000}-\u{10FFFF}]/gu, '');
+const xmlSafe = (s) => String(s).replace(/[^\x09\x0A\x0D\x20-퟿-\uFFFD\u{10000}-\u{10FFFF}]/gu, '');
 const xesc = (s) => xmlSafe(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 function wRuns(parts) {
   return runsOf(parts).map(r => {
@@ -7272,10 +7272,10 @@ function buildFont(doc, dict) {
     const uni = (code, len) => {
       const t = tuGet(code); if (t !== undefined && t !== '') return t;
       const key = code * 8 + len; if (uniCache.has(key)) return uniCache.get(key);
-      let r = '�';
+      let r = '\uFFFD';
       if (uniKind === 'ucs2') r = String.fromCharCode(code);
       else if (uniKind === 'utf16') r = len === 4 ? String.fromCharCode(code >>> 16, code & 0xffff) : String.fromCharCode(code);
-      else if (dec) { const bb = new Uint8Array(len); for (let k = len - 1, v = code; k >= 0; k--, v = Math.floor(v / 256)) bb[k] = (v & 255) | (uniKind === 'jis' ? 0x80 : 0); try { r = dec.decode(bb); } catch (e) { r = '�'; } }
+      else if (dec) { const bb = new Uint8Array(len); for (let k = len - 1, v = code; k >= 0; k--, v = Math.floor(v / 256)) bb[k] = (v & 255) | (uniKind === 'jis' ? 0x80 : 0); try { r = dec.decode(bb); } catch (e) { r = '\uFFFD'; } }
       if (uniCache.size < 100000) uniCache.set(key, r);
       return r;
     };
