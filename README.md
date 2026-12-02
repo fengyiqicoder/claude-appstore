@@ -53,6 +53,7 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - **[ゴミの日だけはわかる](https://claude.ai/artifact/DMBjMF5AbUmSANusqkVBVf)** - A short game about how time feels faster with age: a year takes about 13 seconds in your twenties and 1.5 seconds after seventy, while you try to keep up with a garbage collection day that keeps changing. Ends with a title you can copy to share. Japanese. ([post](https://x.com/kureakurea01/status/2127383311974912468) by [@kureakurea01](https://x.com/kureakurea01))
 - **[PAWNSTORM](https://claude.ai/artifact/RsgHUSktyNcJufdViE3F8J)** - A tiny chess game where you are a lone king and white has infinite pawns marching up the board in waves. The goal is to survive as many turns as you can. ([post](https://x.com/6romi9/status/2126886618825146419) by [@6romi9](https://x.com/6romi9))
 - **[螺旋と旋律](https://claude.ai/artifact/CbfbDYLMVCvg3wQPknGc5n)** - Plots each number n on a spiral at distance n and angle n, and plays a note only on primes, with pitch set by the remainder after dividing by 7. You can change the divisor and scale, twin primes become chords, and the result exports as MIDI or WAV. Japanese. ([post](https://x.com/kureakurea01/status/2127580045128667173) by [@kureakurea01](https://x.com/kureakurea01))
+- **[Fake Agent at Work](https://claude.ai/artifact/Pbs2VwnJN4Z7atESoFsSdT)** - A fake AI Agent screen that keeps pretending to do your job. Put it in full screen and go to lunch. ([post](https://x.com/jayypatel18/status/2127815825398845562) by [@jayypatel18](https://x.com/jayypatel18))
 
 ## Learn
 
@@ -100,6 +101,7 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - **Figma AI Alt** - Figma's layout, files on your computer. Planned, not available yet.
 - **[NOVA](https://claude.ai/artifact/CgvRsFLDahnLBdgHqQB1pM)** - An interactive stock portfolio dashboard with an AI companion that explains what is going on in your holdings. Built as day 6 of a 100-day challenge. ([post](https://x.com/dasSagnik1999/status/2126921063020081647) by [@dasSagnik1999](https://x.com/dasSagnik1999))
 - **[モーション素材ライブラリ](https://claude.ai/artifact/DAW7Q6bh8XRQi8CBkcYn4h)** - A library of 16 small UI motions such as button press, toast and shake, each stored with a name and numeric settings. Adjust the values and it gives you a request you can paste to an AI plus HTML/CSS/JS, React or Tailwind code. Japanese. ([post](https://x.com/kureakurea01/status/2127553657755557910) by [@kureakurea01](https://x.com/kureakurea01))
+- **[PINAR HQ](https://claude.ai/artifact/1oJvUL9KMdVj68fdBn3J9B)** - A live 3D office for Claude Code Agents, built with Three.js and an MCP server: each Agent walks to its room when it takes a task, joins meetings and takes breaks. The artifact is the 3D demo; the code is open source. Turkish. ([post](https://x.com/pinariisko/status/2127471490962764026) by [@pinariisko](https://x.com/pinariisko))
 
 ## Life
 
@@ -133,6 +135,7 @@ Every entry links to the creator's own post. Entries with a linked name are publ
 - [Six installed apps and how each was built (16-minute video)](https://x.com/petergyang/status/2127455967097077821) - Peter Yang walks through building six artifacts and installing them on his Mac: a recipe app, 3D pinball, minesweeper, a fish tank, a pressure-wash game that cleans the Downloads folder, and a kart racer.
 - [A non-developer's first Mac app: a menu bar countdown](https://x.com/erdyai/status/2126831254049878218) - Built in one chat and installed with one click: it counts down in the menu bar to the hours when US-based accounts are awake and sends a notification 10 minutes before each window.
 - [Install in four steps, and what installed apps can do](https://x.com/eeelistar/status/2127757386173854206) - A short checklist with screenshots: update Claude Desktop, build the tool, Share then Install as app. Also covers notifications, built-in Claude with no API key, live team sharing, auto-updates and connectors.
+- [Four things to know before building desktop apps](https://x.com/petergyang/status/2127830757557338305) - Apps come from artifacts via Share then Install as app; they need you online and signed in to Claude; they have no file or web access by default, and you can grant it only for your own apps; and Claude is built in, so the app itself can ask Claude to add things.
 
 ## Good to know
 

@@ -1068,6 +1068,30 @@
    "artifact": "https://claude.ai/artifact/VwW7VYMkqdSxhFHa9mZVAx",
    "lang": "",
    "added": "2026-12-01"
+  },
+  {
+   "id": "pinar-hq-agent-office",
+   "name": "PINAR HQ",
+   "subtitle": "3D office for Claude Code Agents",
+   "category": "work",
+   "desc": "A live 3D office for Claude Code Agents, built with Three.js and an MCP server: each Agent walks to its room when it takes a task, joins meetings and takes breaks. The artifact is the 3D demo; the code is open source.",
+   "author": "pinariisko",
+   "post": "https://x.com/pinariisko/status/2127471490962764026",
+   "artifact": "https://claude.ai/artifact/1oJvUL9KMdVj68fdBn3J9B",
+   "lang": "Turkish",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "fake-agent-doing-my-job",
+   "name": "Fake Agent at Work",
+   "subtitle": "Looks busy while you're away",
+   "category": "play",
+   "desc": "A fake AI Agent screen that keeps pretending to do your job. Put it in full screen and go to lunch.",
+   "author": "jayypatel18",
+   "post": "https://x.com/jayypatel18/status/2127815825398845562",
+   "artifact": "https://claude.ai/artifact/Pbs2VwnJN4Z7atESoFsSdT",
+   "lang": "",
+   "added": "2026-12-02"
   }
  ],
  "official": [
@@ -1174,6 +1198,11 @@
    "title": "Install in four steps, and what installed apps can do",
    "url": "https://x.com/eeelistar/status/2127757386173854206",
    "note": "A short checklist with screenshots: update Claude Desktop, build the tool, Share then Install as app. Also covers notifications, built-in Claude with no API key, live team sharing, auto-updates and connectors."
+  },
+  {
+   "title": "Four things to know before building desktop apps",
+   "url": "https://x.com/petergyang/status/2127830757557338305",
+   "note": "Apps come from artifacts via Share then Install as app; they need you online and signed in to Claude; they have no file or web access by default, and you can grant it only for your own apps; and Claude is built in, so the app itself can ask Claude to add things."
   }
  ]
 }
