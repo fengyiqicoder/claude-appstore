@@ -394,4 +394,42 @@ Sources: `research/alt-src/xmind/src/` (identical to `scratchpad/alt-xmind/src/`
 - The installed window (native menu, drag strip) beyond the stubbed desktop API.
 - P3: export file names turn "file: Sheet" into a double space; a branch folded in Xmind has no fold badge in image exports; .xmind files nested more than a few hundred levels are refused with a message.
 
+## Interface pass 2026-12-02 (default view rebuilt from the six reference screenshots)
+
+Patch `research/alt-src/xmind/src/p28_xmlayout.py` (+ `p28_xmlayout.css`, `p28_xmlayout.js`). Every control keeps its id and handler; the panel's drop-downs, colour wells and switches drive the same controls the panel had before, so behaviour, undo and the file format are unchanged.
+
+### What moved where
+
+| Before | Now | Where it still is |
+|---|---|---|
+| In-window menu row (Xmind AI Alt, File … Help) | gone from the editor bar | ≡ button at the far left (opens the same menus: Xmind AI Alt, File, Edit, Insert, Tools, View, Window, Help); in the installed app the system menu bar (the ≡ button hides there); Home keeps its ☰ button |
+| Undo / Redo buttons | gone (Xmind shows none) | ⌘Z / ⇧⌘Z (Ctrl+Y on Windows), Edit › Undo / Redo |
+| Search-commands button (magnifier) | gone | ⇧⌘K, ⌘F (Find), Edit › Find & Replace, AI › Ask AI… |
+| AI button left of the panel toggle | right end of the top bar, after the panel toggle | also ⇧⌘Y |
+| Floating toolbar over the selected topic (Grow Ideas, relationship, marker, image, note, to-do, format painter) | off by default | Settings › Editor › Show Floating Toolbar turns it back on; Grow Ideas / AI Work Breakdown in the topic context menu; relationship, to-do, + (note, image …) in the centre toolbar; marker on the smiley button; Format Painter in the topic context menu and Edit |
+| Style tab: level colour row | gone | colour wells (Fill, Border, Text) open the same swatches + custom colour |
+| Style tab: Quick Style chips | gone from the panel | topic context menu › Quick Style and Edit › Quick Style (⇧⌥1/2/3/0) |
+| Style tab: Side (Auto / Left / Right) | the direction drop-down under Structure | same |
+| Panel close × | gone | the panel toggle in the top bar, ⌥⌘I, View › Format Panel |
+| Pitch tab: Present button | gone from the panel | ▶ in the bottom-right group, ⌥⌘P, View › Pitch Mode |
+| Full-width status bar with "?" and "Outliner" | floating groups inside the canvas card | sheets pill bottom-left; bottom-right: topic count, 100% ▾, shortcuts (keyboard icon), outline / map icon, ZEN, pitch |
+
+### Default view now
+
+Window frame (dark or light) with a rounded white canvas card and a rounded panel card; top bar on the canvas: ≡, Home pill, file name with "已编辑 / Edited" under it, centre floating toolbar (relationship, summary, boundary, callout, label, to-do, + ▾), right pill (smiley, panel toggle, AI). Default map: white central topic with a thin dark outline, 30 px extra bold; main topics solid pastel (salmon, orange, sage, teal) with dark 18 px text and matching branch curves; clockwise; blue selection outline and blue + handle; no floating toolbar. Panel: 样式 / 演说 / 画布 segmented control; Style = 形状 (header drop-down; 填充 none/solid + well; 边框 pattern + well), 宽度 (PX field + 适应), 文本 (font + size, weight + colour, B I S U Aa, three alignment buttons), 结构 (drop-down + direction), 分支 (shape drop-down; 线条 / 终点; thickness; 彩虹分支 switch; 颜色), 编号, 重设样式. Canvas and Pitch tabs follow references 03 and 04 with drop-downs and switches. Outline view per reference 05 (light, title bar on the central topic, large bullets).
+
+### Differences that remain (and why)
+
+- ≡ menu button left of Home, and the AI button: Xmind has the macOS menu bar and its own (vendor, networked) AI; the browser tab needs the menu button, and the AI entry is required by the owner.
+- File name: ours shows the map's name (Central Topic until renamed) where Xmind shows 未命名 for an unsaved file; our maps are saved locally from the first second.
+- 形状 has no border line-width drop-down (the model has no border width); 分支 for the central topic shows the line shape only (the map-wide line width is in 画布 › 分支线粗细).
+- Font list is system fonts (Default / Serif / Monospace / Rounded / Handwriting), not Xmind's NeverMind; sizes are four steps shown in px (e.g. 28 / 30 / 34 / 39 for the central topic) instead of a free size list; weight is Regular / Bold.
+- Canvas tab: 统一同级主题长度 is an AI action (button), not a switch; the six theme cards are six themes, not six variants of one palette; the skeleton card glyph is our own drawing.
+- Pitch tab: 列表幻灯片 has one option (Auto); 演说方式 offers On the Map / Full Screen instead of Xmind's animation styles.
+- No canvas scrollbars. Home keeps the first-run "Bring your Xmind files" banner (migration rule) and the ☰ menu button.
+
+### Suites on the interface build
+
+f1 41/41 (Windows run 39/41, clipboard host limit), f1b 6/6, f1d 21/21, f1e 19/19, f2 50/50 en-light and zh-dark, f3 widths 447/452 (the 5 misses: the canvas "+" handle of a selected topic partly outside the visible canvas, P3), f4 3/3, f6 49/49 + compare 384/384, f7 84/84 (floating toolbar off by default, then Settings opt-in), f8 30/30, f9 6/6, f9b 5/5, f10 8/8, f11 60/60 Mac and Windows, f12 8/8 + export decode 27/27, f14 2/2; menu crawl 330 leaves en and zh, 0 dead; dead-control sweep of the top bar, the bottom groups and every panel tab (154 controls, en and zh): 0 dead, after one bug found and fixed (Style › Branch › Color threw because its row moved; fixed before this run). The sweep's two sheet-bar misses are a harness race (the sheet bar re-renders during the click); both work in f1/f8. Side-by-side comparisons with the reference are kept in the scratch folder only (they contain the owner's screenshots).
+
 OPEN P0/P1: 0
