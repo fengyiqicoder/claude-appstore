@@ -319,27 +319,30 @@ function guides(){
     [t("Your browser asks to open Claude: allow it.","浏览器会问要不要打开 Claude，选允许。"),
      t("In Chrome, choose Open Claude. If you are already inside Claude Desktop, the app opens directly.","在 Chrome 里选「Open Claude」。如果你已经在 Claude 桌面端里，app 会直接打开。"),
      img(3,t("Step 3: Chrome asks “Open Claude?” with Cancel and Open Claude","第 3 步：Chrome 弹出“Open Claude?”，有 Cancel 和 Open Claude 两个按钮"))],
-    [t("The app opens in Claude. Click Install as app, then confirm.","app 在 Claude 里打开后，点「安装为 app」并确认。"),
+    [t("The app opens in Claude. Make your own copy first.","app 在 Claude 里打开后，先创建一份自己的副本。"),
+     t("Click Share at the top right, then create a copy. Ask Claude only works in a copy that belongs to you; in the shared original it is switched off.","点右上角的「分享」，再选「创建副本」。只有属于你自己的副本才能用 Ask Claude，在别人分享的原件里它是关着的。"),
+     `<div class="gplat" aria-hidden="true"><span>${t("Share","分享")}</span><span>${t("Create a copy","创建副本")}</span></div>`],
+    [t("In your copy, click Install as app, then confirm.","在你的副本里点「安装为 app」并确认。"),
      t("Use Install as app at the top right, or Install in the prompt that appears.","可以用右上角的「Install as app」，也可以点弹出提示里的「Install」。"),
-     img(4,t("Step 4: Claude asks to install the app, with Install and Not now","第 4 步：Claude 询问是否安装为 app，有 Install 和 Not now"))],
+     img(4,t("Step 5: Claude asks to install the app, with Install and Not now","第 5 步：Claude 询问是否安装为 app，有 Install 和 Not now"))],
     [t("It is now a real app.","现在它是一个真正的 app 了。"),
      t("Find it in the Dock or Launchpad on a Mac, or in the Start menu on Windows, and open it like any other app.","在 Mac 的程序坞或启动台、Windows 的开始菜单里找到它，像别的 app 一样打开。"),
-     img(5,t("Step 5: the app in its own window, with its icon in the Dock","第 5 步：app 在自己的窗口里打开，程序坞里有它的图标"))]];
-  return `<div><h1>${t("How to install","安装指南")}</h1><p class="lede">${t("Five steps from this store to an app on your Mac or Windows computer.","从这个商店到你 Mac 或 Windows 上的 app，一共五步。")}</p></div>
+     img(5,t("Step 6: the app in its own window, with its icon in the Dock","第 6 步：app 在自己的窗口里打开，程序坞里有它的图标"))]];
+  return `<div><h1>${t("How to install","安装指南")}</h1><p class="lede">${t("Six steps from this store to an app on your Mac or Windows computer.","从这个商店到你 Mac 或 Windows 上的 app，一共六步。")}</p></div>
   <ol class="gsteps">${steps.map(([h,d,pic],i)=>`<li class="gstep"><div class="gtext"><span class="gnum" aria-hidden="true">${i+1}</span><div><h2>${h}</h2><p>${d}</p></div></div><div class="gpic">${pic}</div></li>`).join("")}</ol>
   <section class="sec"><div class="sec-head"><h2>${t("Update and remove","更新和卸载")}</h2></div><ul class="steps">${(ZH?[
-    "作者编辑工件后，你装好的 app 会跟着更新，不用重新安装。",
+    "你装的是自己的副本，不会跟着商店里的新版本自动更新。想要新版本，回到商店重新获取、创建副本再安装。",
     `卸载的方法见 Anthropic 的<a href="https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app" target="_blank" rel="noopener">帮助文章</a>。`]:[
-    "When the maker edits the artifact, your installed app updates with it. There is nothing to reinstall.",
+    "You install your own copy, so it does not update when the store version changes. For a new version, get the app from the store again, make a copy and install it.",
     `To uninstall, follow Anthropic's <a href="https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app" target="_blank" rel="noopener">help article</a>.`]).map(x=>`<li>${x}</li>`).join("")}</ul></section>
   <section class="sec"><div class="sec-head"><h2>${t("Good to know","注意事项")}</h2></div><ul class="steps">${(ZH?[
     "需要 Claude for Mac 或 Windows 6.28899.0 及以上版本。Free、Pro、Max、Ultra、Team 和 Enterprise 都能用（测试版）；Enterprise 需要所有者开启。",
     "打开装好的 app 时必须联网并登录 Claude 桌面端，它向 Claude 发的请求计入你套餐的用量。",
-    "编辑工件会同步更新装好的 app。app 在使用通知、快捷键、浮动窗口、文件或完整电脑访问前都会先问你。",
+    "编辑你的副本会同步更新装好的 app。app 在使用通知、快捷键、浮动窗口、文件或完整电脑访问前都会先问你。",
     "Docs、Slides 和 Sheets 类型的工件不能安装。"]:[
     "Needs Claude for Mac or Windows 6.28899.0 or later. Beta on Free, Pro, Max, Ultra, Team and Enterprise; Enterprise owners must turn it on.",
     "You must be online and signed in to Claude Desktop to open an installed app, and its requests to Claude count toward your plan's usage limits.",
-    "Editing the artifact updates the installed app. Apps ask before using notifications, keyboard shortcuts, floating windows, files or full computer access.",
+    "Editing your copy updates the installed app. Apps ask before using notifications, keyboard shortcuts, floating windows, files or full computer access.",
     "Docs, Slides and Sheets artifacts can't be installed."]).map(x=>`<li>${x}</li>`).join("")}</ul></section>
   <section class="sec"><div class="sec-head"><h2>${t("More from Anthropic","Anthropic 官方资料")}</h2></div><div class="list">${DATA.official.map(x=>li(x,"official")).join("")}</div></section>`;
 }
@@ -355,7 +358,7 @@ function detail(id){
   <section class="sec"><h2>${t("About","简介")}</h2><p class="prose">${esc(L(a,"desc"))}</p>${a.soon?"":`<p class="prose"><a href="${esc(a.post)}" target="_blank" rel="noopener">${a.maker?t("View the source on GitHub ›","在 GitHub 上看源码 ›"):t(`See the creator's post on ${postSite(a)} ›`,`看作者在 ${postSite(a)} 上的帖子 ›`)}</a></p>`}</section>
   ${a.perms?`<section class="sec"><h2>${t("Permissions","权限")}</h2><p class="prose">${ZH?`使用前会先征得你同意：${a.perms.map(p=>esc(PERM_ZH[p]||p)).join("、")}。它只打开你选的文件，从不运行程序。${a.ai?"向 Claude 发的请求计入你自己套餐的用量，和聊天一样。":""}`:`It asks before it uses: ${a.perms.map(esc).join(", ")}. It only opens files you pick and never runs programs.${a.ai?" Requests to Claude count toward your own plan's usage, the same as chatting.":""}`}</p></section>`:""}
   <section class="sec"><h2>${a.artifact?t("How to install","怎么安装"):t("Getting it","怎么获取")}</h2>${a.artifact
-    ?(ZH?`<ol class="steps"><li>点<b>获取</b>，会直接在 Claude for Mac 或 Windows 里打开；还没装 Claude 桌面版的话，会提示你先下载。</li><li>按提示登录。</li><li>在工件标题菜单或<b>分享</b>里选<b>安装为 app</b>，它就有了自己的图标和窗口。</li></ol>`:`<ol class="steps"><li>Click <b>Get</b>. It opens right in Claude for Mac or Windows; if you don\u2019t have Claude for desktop yet, you\u2019ll be asked to download it first.</li><li>Sign in if asked.</li><li>Choose <b>Install as app</b> from the artifact's title menu or <b>Share</b>. It gets its own icon and window.</li></ol>`)
+    ?(ZH?`<ol class="steps"><li>点<b>获取</b>，会直接在 Claude for Mac 或 Windows 里打开；还没装 Claude 桌面版的话，会提示你先下载。</li><li>按提示登录。</li><li>点右上角的<b>分享</b>，选<b>创建副本</b>。只有你自己的副本才能用 Ask Claude。</li><li>在副本的标题菜单或<b>分享</b>里选<b>安装为 app</b>，它就有了自己的图标和窗口。</li></ol>`:`<ol class="steps"><li>Click <b>Get</b>. It opens right in Claude for Mac or Windows; if you don\u2019t have Claude for desktop yet, you\u2019ll be asked to download it first.</li><li>Sign in if asked.</li><li>Click <b>Share</b> at the top right and create a copy. Ask Claude only works in a copy that is yours.</li><li>In your copy, choose <b>Install as app</b> from the title menu or <b>Share</b>. It gets its own icon and window.</li></ol>`)
     :a.soon?`<p class="note">${t("This one is planned and not available yet. Check back soon.","这个还在计划中，暂时不能用，过段时间再来看。")}</p>`:`<p class="note">${t("The creator hasn't shared a public link yet. The post shows the app; ask them for the artifact, or ask Claude to build something like it.","作者还没公开链接。帖子里能看到这个 app；可以找作者要工件，或者让 Claude 做一个类似的。")}</p>`}</section>`;
 }
 const PERM_ZH={"Claude":"Claude","Read aloud":"朗读","Floating window":"浮动窗口","Shortcut":"快捷键","Claude (reads images)":"Claude（读取图片）","Voice":"语音","Dictation":"听写","Menu bar":"菜单栏","Notifications":"通知"};
