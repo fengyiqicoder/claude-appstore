@@ -545,6 +545,15 @@ body.x5eye #scroller{cursor:copy}
 .x5hero{border-radius:12px;padding:22px 24px;background:linear-gradient(120deg,#E8F5EE,#F6FBF8);color:#1b1f26;display:flex;flex-direction:column;gap:12px}
 .x5hero h1{margin:0;font-size:26px}.x5herob{display:flex;gap:10px;flex-wrap:wrap}.x5big{height:38px;padding:0 18px;font-size:14px}
 #x5start h2{font-size:17px;margin:10px 0 0}
+/* start page contrast (owner report 2026-12-03): the hero band is light-green in light and a dark-green tint in dark; its text and both
+   buttons follow it (the secondary button used to inherit the hero's near-black text on the dark-theme button surface); hints and
+   placeholders reach 4.5:1; the green primary uses Excel's darker green under white text in dark */
+.x5hero .btn:not(.pri){color:var(--fg)}
+.x5hero .x5hint{color:#4b5563}
+#x5start .x5hint{color:#5c6370}
+#x5start .inp::placeholder,#vhName::placeholder{color:#5c6370;opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .x5hero{background:linear-gradient(120deg,#173a2b,#1c2723);color:var(--fg)}:root:not([data-theme="light"]) .x5hero .x5hint,:root:not([data-theme="light"]) #x5start .x5hint,:root:not([data-theme="light"]) #x5start .inp::placeholder,:root:not([data-theme="light"]) #vhName::placeholder{color:#a9b0bb}:root:not([data-theme="light"]) #x5start .btn.pri,:root:not([data-theme="light"]) #x5start .x5chipb.on{background:#107c41;border-color:#107c41;color:#fff}}
+:root[data-theme="dark"] .x5hero{background:linear-gradient(120deg,#173a2b,#1c2723);color:var(--fg)}:root[data-theme="dark"] .x5hero .x5hint,:root[data-theme="dark"] #x5start .x5hint,:root[data-theme="dark"] #x5start .inp::placeholder,:root[data-theme="dark"] #vhName::placeholder{color:#a9b0bb}:root[data-theme="dark"] #x5start .btn.pri,:root[data-theme="dark"] #x5start .x5chipb.on{background:#107c41;border-color:#107c41;color:#fff}
 .x5chips2{display:flex;gap:6px;flex-wrap:wrap;flex:1}
 .x5carousel{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px;position:relative;scroll-snap-type:x mandatory}
 .x5tpl{flex:none;width:168px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);padding:10px;cursor:pointer;font:inherit;font-size:12.5px;scroll-snap-align:start}
@@ -4411,9 +4420,11 @@ function onSelForPanels(force){
 }
 /* ---------- Claude: shared ---------- */
 const ERRMSG={images_unavailable:"Claude can't see images here. Remove the images and ask again.",image_rejected:"Claude couldn't use one of the images. Remove it or try a different file.",rate_limited:"Claude is busy or you've reached your usage limit. Try again in a bit.",not_granted:"Claude isn't allowed for this app.",sampling_disabled:"Claude isn't available on this account.",refused:"Claude declined this request. Try rephrasing it.",session_expired:"Sign in to Claude again, then retry.",prompt_too_large:"That's too much data for one request. Select fewer rows or columns.",empty_completion:"Claude returned nothing. Try asking differently.",invalid_json:"Claude's answer couldn't be read. Try again.",tools_unavailable:"This view can't let Claude use the sheet directly.",upstream_error:"The connection to Claude dropped. Try again."};
-const errText=e=>ERRMSG[e?.code]||(/^(offline|network|network_error|fetch_failed)$/i.test(String(e?.code||""))||(typeof navigator!=="undefined"&&navigator.onLine===false)||/failed to fetch|network|offline/i.test(String(e?.message||""))?"You're offline. Check your internet connection and try again.":"Something went wrong. Try again.");
-function needClaude(){if(sample)return true;toast("Open this app in Claude to use AI features.");return false}
-function aiGone(e){if(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(e?.code)){sample=null;setAIAvailable(false)}}
+const errText=e=>(e?.code==="not_granted"&&window.claude?CLAUDE_OFF_MSG():ERRMSG[e?.code])||(/^(offline|network|network_error|fetch_failed)$/i.test(String(e?.code||""))||(typeof navigator!=="undefined"&&navigator.onLine===false)||/failed to fetch|network|offline/i.test(String(e?.message||""))?"You're offline. Check your internet connection and try again.":"Something went wrong. Try again.");
+const CLAUDE_OFF_MSG=()=>window.__ZH?"这是别人分享的副本，里面的 Claude 是关着的。点右上角的「分享」，再选「创建副本」，在你自己的副本里就能用 Ask Claude。":"Claude is switched off in this shared copy. Click Share at the top right, then Create a copy. Ask Claude works in your own copy.";
+function claudeOff(sink,old){const m=window.claude?CLAUDE_OFF_MSG():(old||"Open this app in Claude to use AI features.");if(window.claude&&window.AppStoreCopyPrompt)try{AppStoreCopyPrompt.show()}catch{}if(sink)sink(m);else toast(m)}
+function needClaude(sink){if(sample)return true;claudeOff(sink);return false}
+function aiGone(e){if(e?.code==="not_granted"&&window.claude&&window.AppStoreCopyPrompt)try{AppStoreCopyPrompt.show()}catch{}if(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(e?.code)){sample=null;setAIAvailable(false)}}
 /* ---------- Claude: tools ---------- */
 function resolveSheet(name){if(name==null||name==="")return SI();const i=sheetIndexByName(String(name));if(i<0)throw new Error(`No sheet named "${name}". Sheets: ${BOOK.sheets.map(s=>s.name).join(", ")}`);return i}
 function resolveCol(sh,col,h){if(col==null)throw new Error("Column is required");const s=String(col).trim();if(/^[A-Za-z]{1,3}$/.test(s)&&colIndex(s)<=MAXC){const hc=[...range(0,sh.ncols-1)].find(c=>headerText(sh,c,h).toLowerCase()===s.toLowerCase());return hc!=null&&s.length>2?hc:colIndex(s)}
@@ -4576,7 +4587,7 @@ The user reads Simplified Chinese: write every explanation and answer in Simplif
 }
 function excerpt(){const sh=S();const lines=[];let size=0;for(let r=0;r<sh.nrows&&size<80000;r++){const v=[];for(let c=0;c<Math.min(sh.ncols,30);c++){const x=getCell(sh,r,c);v.push(x?fmtValue(x.f!=null?x.val:x.v,x.z):"")}const l=(r+1)+"\t"+v.join("\t");size+=l.length;lines.push(l)}return lines.join("\n")}
 async function askClaude(q,fromPanel){
-  q=String(q||"").trim();const AA=!!(fromPanel&&ASKATT&&ASKATT.count());if(!q&&!AA)return;if(!needClaude())return;
+  q=String(q||"").trim();const AA=!!(fromPanel&&ASKATT&&ASKATT.count());if(!q&&!AA)return;if(!needClaude(m=>{openPanel("ask");const b=addMsg("ai","");b.append(Object.assign(document.createElement("div"),{className:"note err claude-off",textContent:m}));scrollChat()}))return;
   if(AA&&ASKATT.busy()){ASKATT.note(ASKATT.T("waitRead"));return}
   openPanel("ask");if(askCtl)askCtl.abort();
   if(EDIT&&!commitEdit())return;
@@ -4923,7 +4934,7 @@ let fillCtl=null;
 function fillRows(sh,si,mode,cols,h){const out=[];if(mode==="sel"){for(let r=Math.max(SEL.r1,h+1);r<=Math.min(SEL.r2,sh.nrows-1);r++)out.push(r)}else for(let r=h+1;r<sh.nrows;r++){if(mode==="vis"&&rowHidden(r))continue;out.push(r)}
   return out.filter(r=>cols.some(c=>{const v=getValue(si,r,c);return v!=null&&v!==""}))}
 async function runFill(preview){
-  if(!needClaude())return;if(fillCtl){fillCtl.abort();return}
+  if(!needClaude(m=>{$("fillSt").textContent=m}))return;if(fillCtl){fillCtl.abort();return}
   const sh=S(),si=SI();const h=headerRow(sh);const cols=[...$("fillCols").querySelectorAll("input:checked")].map(i=>+i.value);
   if(!cols.length){$("fillOutBox").innerHTML='<div class="note err">Pick at least one column to read from.</div>';return}
   const task=$("fillTask").value,param=$("fillParam").value.trim();if(task==="classify"&&!param){$("fillOutBox").innerHTML='<div class="note err">List the categories to choose from.</div>';return}
@@ -5010,7 +5021,7 @@ document.querySelectorAll("[data-clean]").forEach(b=>b.onclick=()=>{
 });
 $("splitBy").onchange=()=>$("splitCustom").hidden=$("splitBy").value!=="custom";
 $("cleanAI").onclick=async()=>{
-  if(!needClaude())return;const T=cleanTarget();if(!T){toast("Select a column first.");return}if(T.c1!==T.c2){toast("Select one column to standardize.");return}
+  if(!needClaude(m=>{$("cleanOut").innerHTML=`<div class="note err">${escHtml(m)}</div>`}))return;const T=cleanTarget();if(!T){toast("Select a column first.");return}if(T.c1!==T.c2){toast("Select one column to standardize.");return}
   const sh=S();const c=T.c1;const cnt=new Map();for(let r=T.r1;r<=T.r2;r++){const v=getCell(sh,r,c)?.v;if(typeof v==="string"&&v.trim())cnt.set(v,(cnt.get(v)||0)+1)}
   if(cnt.size<2){$("cleanOut").innerHTML='<div class="note">This column has fewer than two different text values.</div>';return}
   const vals=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).slice(0,400);
@@ -6595,7 +6606,7 @@ document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e
 function setAIAvailable(on){if(typeof ASKATT!=="undefined"&&ASKATT){ASKATT.el.clip.hidden=!on;if(on)ASKATT.refresh()}
   document.querySelectorAll('.ai-b').forEach(el=>{const b=el.closest("button");if(b&&b.id!=="aiB"&&b.dataset.panel==="fill")b.hidden=!on});
   document.querySelectorAll("[data-ai]").forEach(el=>el.hidden=!on);$("hGenWrap").hidden=!on;$("chAskGo").disabled=!on;$("cfAskGo").disabled=!on;$("cleanAI").disabled=!on;
-  if(!on){$("askEmpty").querySelector(".hint").textContent="Open this app in the Claude app to ask questions about your data. Everything else here works without it.";$("chips").replaceChildren();$("askGo").disabled=true;$("askIn").disabled=true;$("fillGo").disabled=true;$("fillPrev").disabled=true}
+  if(!on){const sc=!!window.claude;$("askEmpty").querySelector(".hint").textContent=sc?CLAUDE_OFF_MSG():"Open this app in the Claude app to ask questions about your data. Everything else here works without it.";$("chips").replaceChildren();$("askGo").disabled=!sc;$("askIn").disabled=!sc;$("fillGo").disabled=true;$("fillPrev").disabled=true}
   else{$("askGo").disabled=false;$("askIn").disabled=false;$("fillGo").disabled=false;$("fillPrev").disabled=false;renderChips()}
 }
 /* ---------- boot ---------- */
@@ -7990,7 +8001,7 @@ for(const[k,en,zh]of[["pvShowNone","as plain values","显示为普通值"],["pvS
 AIP.filterBy=x=>x.value!=null?ZZ(`Filter the data on this sheet to show only rows where column ${x.col} equals "${x.value}" (filter operation).`,`筛选此工作表中的数据，只显示 ${x.col} 列等于“${x.value}”的行(filter 操作)。`):ZZ(`Filter the data on this sheet to show only rows where the cell in column ${x.col} has the ${x.color==="icon"?"same conditional formatting icon":"color "+x.color} as the selected cell (filter or hide operations).`,`筛选此工作表中的数据，只显示 ${x.col} 列中与所选单元格具有相同${x.color==="icon"?"条件格式图标":"颜色 "+x.color}的行(filter 或 hide 操作)。`);
 AIP.sortTop=x=>ZZ(`Sort the data on this sheet so rows whose cell in column ${x.col} has the ${x.what==="icon"?"same conditional formatting icon":(x.what==="bg"?"fill":"font")+" color "+(x.color||"automatic")} as the selected cell come first; keep the header row in place (sort or copy operations).`,`对此工作表中的数据排序，使 ${x.col} 列中与所选单元格具有相同${x.what==="icon"?"条件格式图标":(x.what==="bg"?"填充":"字体")+"颜色 "+(x.color||"自动")}的行排在最前；标题行保持不动(sort 或 copy 操作)。`);
 for(const n of X5.AICHART)AIP["chart:"+n]=[`Make a ${n} chart from the selected data. This app draws column, bar, line, area, pie, doughnut, scatter, combo, waterfall and funnel charts, so build the closest one: compute any helper table it needs next to the data with formulas (for example bins with FREQUENCY for a histogram, quartiles for box and whisker, a sorted cumulative % column for Pareto), insert the chart with the chart operation, and say in one sentence how it differs from Excel's ${n} chart.`,`用所选数据制作${n}图。此应用可以绘制柱形图、条形图、折线图、面积图、饼图、圆环图、散点图、组合图、瀑布图和漏斗图，所以请做最接近的一种：在数据旁用公式计算所需的辅助表(例如直方图用 FREQUENCY 分组、箱形图用四分位数、排列图用排序后的累计百分比列)，用 chart 操作插入图表，并用一句话说明它与 Excel 的${n}图有何不同。`];
-{const _ai=X5.ai;X5.ai=function(key,it,extra){const p=AIP[key];if(typeof p==="function"&&extra){if(typeof VIEWONLY!=="undefined"&&VIEWONLY){viewBlocked();return}if(!sample){toast(ZZ("This command is done by Claude. Open this app in Claude to use it.","这个命令由 Claude 完成。请在 Claude 里打开这个 app 再用。"));return}if(typeof askCtl!=="undefined"&&askCtl){toast(ZZ("Claude is still working on the last request. Stop it first.","Claude 还在处理上一个请求，请先停止。"));return}askClaude(p(extra));return}return _ai(key,it,extra)}}
+{const _ai=X5.ai;X5.ai=function(key,it,extra){const p=AIP[key];if(typeof p==="function"&&extra){if(typeof VIEWONLY!=="undefined"&&VIEWONLY){viewBlocked();return}if(!sample){if(typeof claudeOff==="function")claudeOff(null,ZZ("This command is done by Claude. Open this app in Claude to use it.","这个命令由 Claude 完成。请在 Claude 里打开这个 app 再用。"));else toast(ZZ("This command is done by Claude. Open this app in Claude to use it.","这个命令由 Claude 完成。请在 Claude 里打开这个 app 再用。"));return}if(typeof askCtl!=="undefined"&&askCtl){toast(ZZ("Claude is still working on the last request. Stop it first.","Claude 还在处理上一个请求，请先停止。"));return}askClaude(p(extra));return}return _ai(key,it,extra)}}
 /* --- regional format: how typed dates are read --- */
 X5.applyRegion=()=>{const r=BOOK&&BOOK.region||X5ST.get("region","");if(!r)return;try{DMY=!/^en-US|^zh|^ja/.test(r)}catch{}};
 /* --- launch: Excel for the web opens a new workbook in Single Line ribbon; view-only workbooks open in Viewing --- */
@@ -8525,20 +8536,19 @@ setTimeout(()=>X.fit(),0);
 </script>
 <script>
 /*INSTALL_PROMPT*/
-/* When this artifact is open in Claude Desktop: not installed yet => invite the person to install it;
-   already installed => tell them to open the installed app (the platform has no call to launch it). Shows once per session; the install itself is Claude's own dialog, started from
-   the person's click (install.request() needs a click). Silent in browsers, on mobile and inside the
-   installed app. */
+/* When this artifact is open in Claude Desktop:
+   - it is someone else's shared artifact (Claude is switched off for it: claude.use("sample") is null)
+     => tell the person to make their own copy first (Share > Create a copy); only a copy can use Claude;
+   - not installed yet => invite the person to install it;
+   - already installed => tell them to open the installed app.
+   Shows once per session; the install itself is Claude's own dialog, started from the person's click.
+   Silent in browsers, on mobile and inside the installed app.
+   window.AppStoreCopyPrompt.show() opens the "make a copy" dialog on demand: apps call it when the
+   person uses a Claude feature and Claude is unavailable in a Claude window (any time, any surface). */
 (async()=>{
   if(!window.claude||!claude.use)return;
-  try{if(sessionStorage.getItem("appstore.installAsked"))return}catch{}
-  const d=await claude.use("desktop").catch(()=>null);
-  if(!d||d.fs||!d.install)return;                       // d.fs exists only inside the installed app
-  const st=await d.install.state().catch(()=>"unavailable");
-  if(st!=="available"&&st!=="installed")return;
-  const inst=st==="installed";                          // already installed: invite the person to use the app instead
-  await new Promise(r=>setTimeout(r,900));
-  if(document.querySelector(".aspi"))return;
+  let d=null,copy=false,inst=false;
+  const build=()=>{
   const zh=window.__ZH??/^zh/i.test(navigator.language||"");
   const T=(en,c)=>zh?c:en;
   const name=(document.title||"").trim()||T("this app","这个 app");
@@ -8556,9 +8566,9 @@ setTimeout(()=>X.fit(),0);
 .aspi .y{background:var(--ac);color:var(--on)}.aspi .n{background:var(--pill);color:var(--fg)}`;
   const m=document.createElement("div");m.className="aspi";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("data-no-i18n","");
   m.innerHTML=`<div class="b"><div class="ic">${icon}</div>
-    <h3>${esc(inst?T(`${name} is installed on this computer`,`「${name}」已经安装在这台电脑上`):T(`Install ${name} as an app?`,`把「${name}」安装为 app？`))}</h3>
-    <p>${esc(inst?T("Open it from your Dock, Launchpad or Start menu to use it in its own window. You can also keep going here.","从 Dock、启动台或开始菜单打开它，就能在独立窗口里使用。也可以继续在这里用。"):T("It gets its own window and Dock icon, opens like any other app, and keeps working on your Claude plan.","装好后有自己的窗口和 Dock 图标，像普通 app 一样打开，继续用你的 Claude 套餐。"))}</p>
-    <div class="row">${inst?`<button class="n" autofocus>${esc(T("Got it","知道了"))}</button>`:`<button class="y">${esc(T("Install","安装"))}</button><button class="n">${esc(T("Not now","以后再说"))}</button>`}</div></div>`;
+    <h3>${esc(copy?T("Make your own copy first","先创建一份自己的副本"):inst?T(`${name} is installed on this computer`,`「${name}」已经安装在这台电脑上`):T(`Install ${name} as an app?`,`把「${name}」安装为 app？`))}</h3>
+    <p>${esc(copy?T(`This is a shared copy of ${name}, and Claude is switched off in it. Click Share at the top right, then Create a copy. Ask Claude works in your copy, and you can install that copy as an app.`,`这是别人分享的「${name}」，里面的 Claude 是关着的。点右上角的「分享」，再选「创建副本」。在你自己的副本里就能用 Ask Claude，也可以把副本安装为 app。`):inst?T("Open it from your Dock, Launchpad or Start menu to use it in its own window. You can also keep going here.","从 Dock、启动台或开始菜单打开它，就能在独立窗口里使用。也可以继续在这里用。"):T("It gets its own window and Dock icon, opens like any other app, and keeps working on your Claude plan.","装好后有自己的窗口和 Dock 图标，像普通 app 一样打开，继续用你的 Claude 套餐。"))}</p>
+    <div class="row">${copy||inst?`<button class="n" autofocus>${esc(T("Got it","知道了"))}</button>`:`<button class="y">${esc(T("Install","安装"))}</button><button class="n">${esc(T("Not now","以后再说"))}</button>`}</div></div>`;
   const close=()=>{m.remove();st2.remove();try{sessionStorage.setItem("appstore.installAsked","1")}catch{}};
   m.addEventListener("click",async e=>{
     if(e.target===m||e.target.closest(".n"))return close();
@@ -8568,6 +8578,18 @@ setTimeout(()=>X.fit(),0);
   document.addEventListener("keydown",function k(e){if(e.key==="Escape"&&m.isConnected){close();document.removeEventListener("keydown",k)}});
   document.head?document.head.appendChild(st2):document.body.appendChild(st2);document.body.appendChild(m);
   (m.querySelector(".y")||m.querySelector(".n")).focus();
+  };
+  window.AppStoreCopyPrompt={show(){if(document.querySelector(".aspi"))return;copy=true;inst=false;build()}};
+  try{if(sessionStorage.getItem("appstore.installAsked"))return}catch{}
+  d=await claude.use("desktop").catch(()=>null);
+  if(!d||d.fs||!d.install)return;                       // d.fs exists only inside the installed app
+  const st=await d.install.state().catch(()=>"unavailable");
+  if(st!=="available"&&st!=="installed")return;
+  copy=!(await claude.use("sample").catch(()=>null));   // null: someone else's artifact, Claude is off here
+  inst=!copy&&st==="installed";                         // already installed: invite the person to use the app instead
+  await new Promise(r=>setTimeout(r,900));
+  if(document.querySelector(".aspi"))return;
+  build();
 })();
 /*END_INSTALL_PROMPT*/
 </script>
