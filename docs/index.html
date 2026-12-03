@@ -39,7 +39,7 @@ a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 .app{display:grid;grid-template-columns:232px minmax(0,1fr);height:100%}
 .side{background:var(--side);border-right:1px solid var(--line);padding-block:18px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:14px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
-.brand{display:flex;align-items:center;gap:9px;font:500 17px/1 var(--display);letter-spacing:-.01em;padding:0 6px}
+.brand{color:inherit;text-decoration:none;display:flex;align-items:center;gap:9px;font:500 17px/1 var(--display);letter-spacing:-.01em;padding:0 6px}
 .brand svg,.brandic{flex:none}.brandic{width:24px;height:24px;display:inline-block}.brandic svg{width:24px;height:24px;display:block}
 .search{position:relative}
 .search input{width:100%;font:inherit;padding:6px 10px 6px 28px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
@@ -224,7 +224,7 @@ h2{font:500 22px/1.2 var(--display);margin:0;letter-spacing:-.01em}
 
 <div class="app">
   <aside class="side">
-    <div class="brand"><span class="brandic" aria-hidden="true"></span>Claude AppStore</div>
+    <a class="brand" href="https://github.com/fengyiqicoder/claude-appstore" target="_blank" rel="noopener" title="GitHub"><span class="brandic" aria-hidden="true"></span>Claude AppStore</a>
     <label class="search"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search apps"></label>
     <nav id="nav"></nav>
     <a id="selfinstall" class="inst" hidden href="#" rel="noopener"><span class="instic" aria-hidden="true"></span><span class="insttx"><b></b><small></small></span></a>
