@@ -498,7 +498,8 @@
   "Go to another list (⇧⌘O)": "前往其他列表（⇧⌘O）",
   "Claude can't see images in this view. Remove the images and ask again.": "这里 Claude 看不了图片。移除图片后再问一次。",
   "Claude couldn't take one of the attached images. Remove it and ask again.": "Claude 接收不了其中一张附加的图片。移除它后再问一次。",
-  "Reading the attached files": "正在读取附加的文件"
+  "Reading the attached files": "正在读取附加的文件",
+  "Claude is switched off in this shared copy. Click Share at the top right, then Create a copy. Ask Claude works in your own copy.": "这是别人分享的副本，里面的 Claude 是关着的。点右上角的「分享」，再选「创建副本」，在你自己的副本里就能用 Ask Claude。"
  },
  "patterns": [],
  "skip": ".uc, #askLog .msg.me"

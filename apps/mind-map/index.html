@@ -1949,7 +1949,7 @@ function renderPalette(){const q=$("palq").value.trim();const ql=q.toLowerCase()
   $("pall").innerHTML=list.map(x=>{if(x.head)return `<div class="ph">${esc(x.head)}</div>`;const k=i++;if(x.ask)return `<button class="ask${k===palIdx?" on":""}" data-pi="${k}">${aiOK?`<span>${x.typed?"Ask AI to:":"✦"}</span> <span data-no-i18n>${esc(x.ask)}</span>`:`<span>Claude isn't available here. Open the app in Claude to ask for:</span> <span data-no-i18n>${esc(x.ask)}</span>`}</button>`;
     return `<button class="${k===palIdx?"on":""}" data-pi="${k}">${x.parts.map(p=>`<span>${esc(p)}</span>`).join(" › ")}<span class="g">${esc(x.g)}</span>${x.kbd?`<kbd>${esc(K(x.kbd))}</kbd>`:""}</button>`}).join("");
   $("pall").querySelectorAll("[data-pi]").forEach(b=>{b.onclick=()=>runPalette(+b.dataset.pi);b.onpointermove=()=>{if(palIdx!==+b.dataset.pi){palIdx=+b.dataset.pi;$("pall").querySelectorAll("[data-pi]").forEach(o=>o.classList.toggle("on",o===b))}}})}
-function runPalette(i){const x=palList[i];if(!x)return;closePalette();if(x.ask){if(!aiOK)return toast("Claude isn't available here. Open the app in Claude to use Ask Claude.");askClaude(x.ask)}else x.fn()}
+function runPalette(i){const x=palList[i];if(!x)return;closePalette();if(x.ask){if(!aiOK)return toast(noClaude("Claude isn't available here. Open the app in Claude to use Ask Claude."));askClaude(x.ask)}else x.fn()}
 $("palq").addEventListener("input",()=>{palIdx=0;renderPalette()});
 $("palq").addEventListener("keydown",e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();palIdx=clamp(palIdx+(e.key==="ArrowDown"?1:-1),0,Math.max(0,palList.length-1));renderPalette();$("pall").querySelector(".on")?.scrollIntoView({block:"nearest"})}else if(e.key==="Enter"){e.preventDefault();runPalette(palIdx)}else if(e.key==="Escape"||(mod(e)&&kc(e,"KeyK"))){e.preventDefault();closePalette();if(M&&view==="map")stage.focus()}});
 $("pal").addEventListener("pointerdown",e=>{if(e.target.id==="pal")closePalette()});
@@ -2686,6 +2686,10 @@ async function doExport(kind,list){if(!M)return;if(GH)ghostDiscard();const nm=sa
 /* ---------- Claude ---------- */
 let sample=null,downloads=null,desktop=null,aiOK=false,aiCtl=null;
 const AI={status:"",out:"",kind:null,review:null,busy:false,src:null,draft:store.get("aidraft","")};
+/* Claude off inside a Claude window = someone else's shared copy: open the "make a copy" dialog and say how */
+function copyMsg(){return tz("Claude is switched off in this shared copy. Click Share at the top right, then Create a copy. Ask Claude works in your own copy.","这是别人分享的副本，里面的 Claude 是关着的。点右上角的「分享」，再选「创建副本」，在你自己的副本里就能用 Ask Claude。")}
+function noClaude(old){if(!window.claude)return old;window.AppStoreCopyPrompt&&AppStoreCopyPrompt.show();return copyMsg()}
+const errOf=c=>c==="not_granted"?noClaude(AIERR.not_granted):AIERR[c];
 const AIERR={rate_limited:"Claude is busy or you've hit your usage limit. Try again in a bit.",not_granted:"Claude isn't allowed for this app.",sampling_disabled:"Claude isn't available on this account.",refused:"Claude declined this request. Try rewording it.",session_expired:"Sign in to Claude again, then retry.",prompt_too_large:"That's too much text at once. Try a shorter piece or a smaller branch.",invalid_json:"Claude's answer came back in the wrong shape. Try again."};
 function mapContext(max=9000){let s="";walk(M.root,(n,d)=>{s+="  ".repeat(d)+"- "+(n.text||"(empty)")+(n.note?` [note: ${n.note.replace(/\s+/g," ").slice(0,160)}]`:"")+"\n"});return s.length>max?s.slice(0,max)+"\n…(map continues)":s}
 function branchText(n,max=60000){let s="";walk(n,(x,d)=>{s+="  ".repeat(d)+"- "+(x.text||"(empty)")+"\n";if(x.note)s+="  ".repeat(d+1)+"Note: "+x.note.replace(/\n+/g," ")+"\n"});return s.length>max?s.slice(0,max)+"\n…":s}
@@ -2693,7 +2697,7 @@ const TREE_SHAPE=`{"title":"Central idea","children":[{"title":"Main branch","no
 function jsonToNodes(o,depth=0){if(!o||depth>6)return null;const t=typeof o==="string"?o:(o.title??o.text??o.label??"");const n=N(String(t).trim().slice(0,300));if(o.note&&typeof o.note==="string"&&o.note.trim())n.note=o.note.trim();const ch=Array.isArray(o.children)?o.children:[];for(const c of ch.slice(0,40)){const k=jsonToNodes(c,depth+1);if(k&&k.text)n.children.push(k)}return n}
 function aiStart(kind){aiCtl?.abort();aiCtl=new AbortController();if(typeof syncAskBar==="function")setTimeout(syncAskBar,0);Object.assign(AI,{status:"Thinking…",out:"",kind,review:null,busy:true});renderAIIfOpen();return aiCtl}
 function aiDone(my,status){if(aiCtl!==my)return false;AI.busy=false;AI.status=status;aiCtl=null;renderAIIfOpen();return true}
-function aiFail(my,e){if(aiCtl!==my)return;AI.busy=false;aiCtl=null;if(e?.code==="cancelled"){AI.status="Stopped";if(e.text)AI.out=e.text}else{if(e?.text&&(AI.kind==="summary"||AI.kind==="convert"))AI.out=e.text;AI.status=AIERR[e?.code]||"Something went wrong. Try again.";if(e?.code==="not_granted"||e?.code==="sampling_disabled"){aiOK=false;applyAIVisibility();toast(AI.status)}}renderAIIfOpen()}
+function aiFail(my,e){if(aiCtl!==my)return;AI.busy=false;aiCtl=null;if(e?.code==="cancelled"){AI.status="Stopped";if(e.text)AI.out=e.text}else{if(e?.text&&(AI.kind==="summary"||AI.kind==="convert"))AI.out=e.text;AI.status=errOf(e?.code)||"Something went wrong. Try again.";if(e?.code==="not_granted"||e?.code==="sampling_disabled"){aiOK=false;applyAIVisibility();toast(AI.status)}}renderAIIfOpen()}
 const renderAIIfOpen=()=>{if(insTab==="ai"&&!inspHidden())renderAI()};
 function stream(my){return ({text})=>{if(aiCtl!==my)return;AI.out=text;AI.status="Writing…";const o=$("aiout");if(o){o.hidden=false;o.textContent=text;o.scrollTop=o.scrollHeight}const s=$("aist");if(s)s.textContent="Writing…"}}
 async function aiExpand(deep=false,instr=""){const n=primary();if(!n){toast("Select a topic to expand.");return}if(!aiOK)return;const my=aiStart("expand");if(insTab!=="ai")openInsp("ai");
@@ -2846,7 +2850,7 @@ function askTools(tx,mapId){return [
   {name:"apply_operations",description:"Applies a batch of operations to the open mind map, in order. Returns an array with one result per operation: {ok:true,id?,count?} or {ok:false,error}. Use it for every change to the map.",inputSchema:{type:"object",properties:{operations:{type:"array",items:{type:"object"},description:"Operation objects as described in the prompt"}},required:["operations"]},execute:async(input,ctx)=>{if(ctx?.signal?.aborted)throw new Error("stopped");let ops=input?.operations;if(typeof ops==="string"){try{ops=JSON.parse(ops)}catch{throw new Error("operations must be a JSON array")}}return applyOps(ops,tx,mapId)}},
   {name:"read_map",description:"Returns the current outline of the map or of one branch as text lines: id, depth, title, [details]. Use it only when the outline in the prompt was cut off or after large changes.",inputSchema:{type:"object",properties:{root_id:{type:"string",description:"Topic id to start from; omit for the whole map"},max_depth:{type:"number"}}},execute:async input=>{if(!M||M.id!==mapId)throw new Error("The map is no longer open.");reindex();const r=input?.root_id?BY.get(String(input.root_id))||(String(input.root_id)==="root"?M.root:null):M.root;if(!r)throw new Error("topic not found");const md=Number(input?.max_depth)||99;let s="";walk(r,(n,d)=>{if(d>md||s.length>28000)return false;s+=`${n.id}\t${d}\t${(n.text||"").replace(/\s+/g," ").slice(0,200)}${n.note?"\t[note: "+n.note.replace(/\s+/g," ").slice(0,300)+"]":""}\n`});return s}},
   {name:"find_topics",description:"Searches topic titles, notes and labels (case-insensitive substring). Returns up to 50 matches as {id,title,path,depth}.",inputSchema:{type:"object",properties:{query:{type:"string"}},required:["query"]},execute:async input=>{if(!M||M.id!==mapId)throw new Error("The map is no longer open.");reindex();const q=String(input?.query||"").toLowerCase();const out=[];walkAll(M,n=>{if(out.length<50&&q&&((n.text||"").toLowerCase().includes(q)||(n.note||"").toLowerCase().includes(q)||(n.labels||[]).some(l=>l.toLowerCase().includes(q))))out.push({id:n.id,title:(n.text||"").slice(0,120),path:pathOf(n).slice(0,-1).map(x=>(x.text||"").slice(0,30)).join(" > "),depth:DEPTH.get(n.id)})});return out}}]}
-async function askClaude(text,ao){text=String(text||"").trim();const withFiles=!!(ao&&ao.files&&window.__att&&__att.count());if(!text&&!withFiles&&!(ao&&ao.att))return;if(!M)return toast("Open a map first.");if(!aiOK||!sample)return toast("Claude isn't available here. Open the app in Claude to use Ask Claude.");if(AI.busy)return toast("Claude is still working. Wait for it to finish or press Stop.");
+async function askClaude(text,ao){text=String(text||"").trim();const withFiles=!!(ao&&ao.files&&window.__att&&__att.count());if(!text&&!withFiles&&!(ao&&ao.att))return;if(!M)return toast("Open a map first.");if(!aiOK||!sample)return toast(noClaude("Claude isn't available here. Open the app in Claude to use Ask Claude."));if(AI.busy)return toast("Claude is still working. Wait for it to finish or press Stop.");
   let att=ao&&ao.att||null;if(withFiles){window.__attTaking=true;try{att=await __att.take()}finally{window.__attTaking=false}if(!text&&!(att&&att.count)){CHAT.push({role:"a",text:"",err:tz("None of the attached files could be read, so nothing was sent.","附加的文件都没能读取，所以没有发送。")});renderAIIfOpen();return}}if(att&&!att.count)att=null;if(!text)text=__att.defaultQuestion();
   if(GH)ghostDiscard();finishEdit();closePop();closeAiMenu();const before=snap(),mapId=M.id;const prompt0=text;const my=aiStart("ask");AI.status="";const msg={role:"a",text:"",busy:true,mapId};msg.ask=text;CHAT.push({role:"u",text,files:att?att.names:null,attBlock:att?att.historyBlock:"",att},msg);if(CHAT.length>60)CHAT.splice(0,CHAT.length-60);chipMsg=msg;renderChip();renderAIIfOpen();
   const tx={n:0,pushed:false};let err=null,reply="",trunc=false;
@@ -2858,7 +2862,7 @@ async function askClaude(text,ao){text=String(text||"").trim();const withFiles=!
   const same=M&&M.id===mapId;const after=same?snap():null;const d=same?diffMaps(before,after):{total:0};
   if(same&&tx.pushed&&!d.total){const U=undoOf();if(U.u[U.u.length-1]===before)U.u.pop();updateUndoBtns()}
   msg.busy=false;msg.d=d;msg.chg=d.total?diffText(d):"";msg.before=before;msg.after=after;msg.fail=tx.fail||0;
-  if(err){if(err.code==="cancelled"){msg.text=(err.text||msg.text||"").trim();msg.note=tz("Stopped.","已停止。")}else{msg.text=(err.text||msg.text||"").trim();msg.err=AIERR[err.code]||(err.code==="tools_unavailable"?"Claude can't edit the map from this window. Try again in the Claude app.":"Something went wrong. Try again.");if(err.code==="not_granted"||err.code==="sampling_disabled"){aiOK=false;applyAIVisibility();toast(msg.err)}}}
+  if(err){if(err.code==="cancelled"){msg.text=(err.text||msg.text||"").trim();msg.note=tz("Stopped.","已停止。")}else{msg.text=(err.text||msg.text||"").trim();msg.err=errOf(err.code)||(err.code==="tools_unavailable"?"Claude can't edit the map from this window. Try again in the Claude app.":"Something went wrong. Try again.");if(err.code==="not_granted"||err.code==="sampling_disabled"){aiOK=false;applyAIVisibility();toast(msg.err)}}}
   else{msg.text=String(reply||"").trim();if(trunc)msg.note=tz("The answer was cut short.","回答被截断了。")}
   if(aiCtl===my){AI.busy=false;aiCtl=null;AI.status=""}renderAIIfOpen();syncAskBar();
   if(chipMsg===msg)renderChip()}
@@ -2877,7 +2881,7 @@ function renderAI(){syncAskBar();if(!aiOK){ibody.innerHTML=`<p class="muted">Ask
   if(AI.review){h+=`<div id="airev">${AI.review.map((r,i)=>`<label class="rv"><input type="checkbox" data-rv="${i}" ${r.on?"checked":""}><span><del>${esc(r.old)}</del><br>${esc(r.text)}</span></label>`).join("")}</div><div class="rowb" style="margin-top:8px"><button class="btn pri" id="rvok">Apply changes</button><button class="btn" id="rvno">Discard</button></div>`}
   h+=`<div id="aiout" ${AI.out?"":"hidden"}>${esc(AI.out)}</div>`;
   if(AI.out&&!AI.busy){h+=`<div class="rowb" style="margin-top:8px"><button class="btn" id="aicopy">Copy</button><button class="btn" id="aisave">Save .md</button>${AI.kind==="summary"&&AI.src&&BY.get(AI.src)?`<button class="btn" id="ainote">Add to note</button><button class="btn" id="aichild">Add as subtopic</button>`:""}${AI.kind==="convert"?`<button class="btn" id="aimap">Open as new map</button>`:""}</div>`}
-  h+=`<div class="chat" id="chat">${CHAT.length?"":`<p class="small muted" style="margin:6px 0 0;line-height:1.6">Tell Claude what to do with the map in your own words, for example “make every main topic blue and number them”, “move the risks under Planning”, “add three pros and cons to each option”. Each request is one undo step.</p>`}${CHAT.map((m,i)=>m.role==="u"?`<div class="cm u" data-no-i18n data-ci="${i}">${esc(m.text)}</div>`:`<div class="cm a${m.busy?" live":""}${m.err&&!m.text?" err":""}"><div class="ct" data-no-i18n>${esc(m.text)}</div>${m.busy?`<span class="small muted"><span class="dots">●</span> <span>Working…</span></span>`:""}${m.err?`<div class="${m.text?"small":""}" style="color:var(--danger)">${esc(m.err)}</div>`:""}${m.note?`<div class="small muted" data-no-i18n>${esc(m.note)}</div>`:""}${m.busy?"":`<div class="chg">${m.chg?`<b>${m.reverted?"Reverted":"Changed"}:</b> <span data-no-i18n>${esc(m.chg)}</span>`:(m.err?"":"<span>No changes were made to the map.</span>")}${m.fail?` <span data-no-i18n>· ${m.fail} ${tz("operation(s) could not be applied","个操作未能执行")}</span>`:""}</div><div class="acts">${m.chg&&!m.reverted?`<button class="btn" data-rev="${i}">Revert</button>`:""}${m.text?`<button class="btn" data-cp="${i}">Copy</button>`:""}${m.text&&m.text.length>240?`<button class="btn" data-sv="${i}">Save .md</button><button class="btn" data-nm="${i}">Open as new map</button>`:""}${m.err&&m.err!==AIERR.not_granted?`<button class="btn" data-rt="${i}">Try again</button>`:""}</div>`}</div>`).join("")}</div>`;
+  h+=`<div class="chat" id="chat">${CHAT.length?"":`<p class="small muted" style="margin:6px 0 0;line-height:1.6">Tell Claude what to do with the map in your own words, for example “make every main topic blue and number them”, “move the risks under Planning”, “add three pros and cons to each option”. Each request is one undo step.</p>`}${CHAT.map((m,i)=>m.role==="u"?`<div class="cm u" data-no-i18n data-ci="${i}">${esc(m.text)}</div>`:`<div class="cm a${m.busy?" live":""}${m.err&&!m.text?" err":""}"><div class="ct" data-no-i18n>${esc(m.text)}</div>${m.busy?`<span class="small muted"><span class="dots">●</span> <span>Working…</span></span>`:""}${m.err?`<div class="${m.text?"small":""}" style="color:var(--danger)">${esc(m.err)}</div>`:""}${m.note?`<div class="small muted" data-no-i18n>${esc(m.note)}</div>`:""}${m.busy?"":`<div class="chg">${m.chg?`<b>${m.reverted?"Reverted":"Changed"}:</b> <span data-no-i18n>${esc(m.chg)}</span>`:(m.err?"":"<span>No changes were made to the map.</span>")}${m.fail?` <span data-no-i18n>· ${m.fail} ${tz("operation(s) could not be applied","个操作未能执行")}</span>`:""}</div><div class="acts">${m.chg&&!m.reverted?`<button class="btn" data-rev="${i}">Revert</button>`:""}${m.text?`<button class="btn" data-cp="${i}">Copy</button>`:""}${m.text&&m.text.length>240?`<button class="btn" data-sv="${i}">Save .md</button><button class="btn" data-nm="${i}">Open as new map</button>`:""}${m.err&&m.err!==AIERR.not_granted&&m.err!==copyMsg()?`<button class="btn" data-rt="${i}">Try again</button>`:""}</div>`}</div>`).join("")}</div>`;
   ibody.innerHTML=h;if(window.__att)ibody.querySelectorAll(".cm.u[data-ci]").forEach(d=>{const m=CHAT[+d.dataset.ci];if(m&&m.files)d.append(__att.msgChips(m.files))});
   if(n){$("aiexp").onclick=()=>runTopicAI("grow");$("aideep").onclick=()=>runTopicAI("grow",{instr:"Brainstorm broadly: cover different angles (causes, options, risks, people, examples, next steps); give children where useful."});$("aisum").onclick=()=>runTopicAI("summary");$("airw").onclick=()=>runTopicAI("rephrase")}
   ibody.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>askClaude(b.dataset.ask));
@@ -3169,7 +3173,7 @@ Input:
 ${src.slice(0,120000)}`}
 async function genStart(){if(GEN)return;const typed=$("genin").value.trim();const src=[typed,genFile?`${typed?"\n\n":""}${genFile.text}`:""].join("").trim();
   if(!src){$("generr").textContent=tz("Type a topic, paste some text or attach a file first.","请先输入主题、粘贴文字或添加文件。");$("genin").focus();return}
-  if(!aiOK||!sample){$("generr").textContent=tz("Claude isn't available here. Open this app in Claude to create maps with AI.","这里用不了 Claude。请在 Claude 里打开这个 app 再用 AI 生成。");return}
+  if(!aiOK||!sample){$("generr").textContent=noClaude(tz("Claude isn't available here. Open this app in Claude to create maps with AI.","这里用不了 Claude。请在 Claude 里打开这个 app 再用 AI 生成。"));return}
   if(AI.busy){$("generr").textContent=tz("AI is still working on something else. Wait for it or press Stop.","AI 还在处理别的请求，请稍候或先停止。");return}
   closeGen();const layoutK=$("genstruct").value==="auto"?"map":$("genstruct").value;const ctl=new AbortController();
   const m=newMap(tz("Generating…","生成中…"));m.layout=layoutK;m.named=false;maps.push(m);openMap(m.id);toggleHome(false);if(view!=="map")setView("map");
@@ -3196,7 +3200,7 @@ $("genstop").onclick=()=>GEN?.ctl.abort();
 var AIACTS=[["grow","Grow Ideas"],["breakdown","AI Work Breakdown"],["todo","Turn into To-Dos"],["summary","Summarize Branch"],["rephrase","Rephrase"],["translate","Translate"],["explain","Explain"]];
 var LANGS=[["English","English"],["简体中文","Simplified Chinese"],["日本語","Japanese"],["Español","Spanish"],["Français","French"],["Deutsch","German"],["한국어","Korean"]];
 var aiMenuFor=null;
-function aiTopicMenu(n,at){if(!M||!n)return;if(!aiOK){toast("Claude isn't available here. Open the app in Claude to use AI.");return}if(GH)ghostDiscard();if(view!=="map")setView("map");closeMenu();closePop();if(editing)finishEdit();
+function aiTopicMenu(n,at){if(!M||!n)return;if(!aiOK){toast(noClaude("Claude isn't available here. Open the app in Claude to use AI."));return}if(GH)ghostDiscard();if(view!=="map")setView("map");closeMenu();closePop();if(editing)finishEdit();
   const el=$("aimenu");aiMenuFor=n.id;el.innerHTML=`<div class="aimq">${ic("sparkle")}<input id="aimin" placeholder="Ask AI to do anything with this topic…" autocomplete="off"></div>`+AIACTS.map(([k,l])=>k==="translate"?`<button data-ak="translate"><span>${esc(l)}</span><span class="r">›</span></button><div class="aisub" id="ailangs" hidden>${LANGS.map(([nm,en])=>`<button data-lang="${esc(en)}"><span data-no-i18n>${esc(nm)}</span></button>`).join("")}</div>`:`<button data-ak="${k}"><span>${esc(l)}</span></button>`).join("")+`<hr><button data-ak="bar"><span>Ask AI About the Map…</span><kbd>${esc(K("Mod+Shift+K"))}</kbd></button>`;
   el.hidden=false;const g=G.get(n.id),r=stage.getBoundingClientRect();let x,y;if(at){x=at.x;y=at.y}else{x=r.left+(g?(g.x+g.w)*V.k+V.x+8:40);y=r.top+(g?g.y*V.k+V.y:40)}
   x=clamp(x,8,innerWidth-el.offsetWidth-8);y=clamp(y,8,innerHeight-el.offsetHeight-8);el.style.left=x+"px";el.style.top=y+"px";
@@ -3226,7 +3230,7 @@ function topicPrompt(kind,n,o){const path=pathOf(n).map(x=>x.text||"(empty)").jo
   const items=o.items.map((x,i)=>`${i}\t${"  ".repeat(DEPTH.get(x.id)-DEPTH.get(n.id))}${x.text.replace(/\s+/g," ")}`).join("\n");
   if(kind==="translate")return `Translate these mind-map labels into ${o.lang}. Keep them short and natural.${instr}\nReply with ONLY lines of the form: index<TAB>translated label, one per line, for every label.\n\nLabels (index, tab, label; indentation shows the hierarchy):\n${items}`;
   return `Rephrase these mind-map labels: clearer, shorter (1-6 words), parallel with their siblings, same meaning, same language.${instr}\nOnly include labels you actually change. Reply with ONLY lines of the form: index<TAB>new label.\n\nLabels (index, tab, label):\n${items}`}
-async function runTopicAI(kind,o={}){const n=primary();if(!M||!n){toast("Select a topic first.");return}if(!aiOK||!sample){toast("Claude isn't available here. Open the app in Claude to use AI.");return}
+async function runTopicAI(kind,o={}){const n=primary();if(!M||!n){toast("Select a topic first.");return}if(!aiOK||!sample){toast(noClaude("Claude isn't available here. Open the app in Claude to use AI."));return}
   if(AI.busy||GEN){toast("AI is still working. Wait for it to finish or press Stop.");return}if(GH)ghostDiscard();if(editing)finishEdit();closePop();
   const textKind=kind==="rephrase"||kind==="translate";const items=[];if(textKind){if(kind==="rephrase"){items.push(n);n.children.forEach(c=>{if(items.length<60)items.push(c)})}else walk(n,x=>{if(items.length<220&&x.text)items.push(x)})}
   const noteKind=kind==="summary"||kind==="explain";
@@ -3238,7 +3242,7 @@ async function runTopicAI(kind,o={}){const n=primary();if(!M||!n){toast("Select 
   AI.busy=false;if(GH!==my)return;my.busy=false;
   ghostApply(err?(err.text||my.raw||""):(res?.text||""),!err&&!res?.truncated);
   const have=my.noteKind?!!my.text.trim():my.textKind?my.chg.size>0:my.roots.length>0;
-  if(err&&err.code!=="cancelled"){my.err=AIERR[err.code]||tz("Something went wrong. Try again.","出了点问题，请重试。");if(err.code==="not_granted"||err.code==="sampling_disabled"){aiOK=false;applyAIVisibility()}}
+  if(err&&err.code!=="cancelled"){my.err=errOf(err.code)||tz("Something went wrong. Try again.","出了点问题，请重试。");if(err.code==="not_granted"||err.code==="sampling_disabled"){aiOK=false;applyAIVisibility()}}
   my.status=err?.code==="cancelled"?(have?tz("Stopped. Review what arrived.","已停止，可以查看已生成的内容。"):tz("Stopped.","已停止。")):my.err?my.err:res?.truncated?tz("The answer was cut short; the last line was left out.","回答被截断，最后一行没有采用。"):!have?(my.textKind&&kind==="rephrase"?tz("Nothing to rephrase: the labels already read well.","没有需要改写的标签。"):tz("Claude's answer came back in the wrong shape. Try again.","Claude 返回的格式不对，请重试。")):"";
   renderGhostBar()}
 function ghostApply(text,complete){const g=GH;if(!g||!M||M.id!==g.mapId)return;g.raw=String(text||"");const n=BY.get(g.anchor);if(!n)return;
@@ -3440,8 +3444,8 @@ function showGantt(){if(!M)return;const rows=[];const w=(n,path)=>{const p=taskP
   ${rows.length?`<div class="small" style="margin-bottom:8px"><b>${done} / ${rows.length}</b> <span>done</span></div><div class="gantt">${rows.map(r=>`<div class="grow3" data-gt="${r.n.id}"><span class="gtn"><span data-no-i18n>${esc(r.n.text||"")}</span><span class="small muted" data-no-i18n>${esc(r.path.slice(1).join(" › "))}</span></span><span class="gbar"><i style="width:${r.p}%"></i></span><span class="gpct">${Math.round(r.p)}%</span></div>`).join("")}</div>`:`<p class="muted">No to-dos in this map yet. Add them with Insert › To-Do.</p>`}`;
   $("sheet").hidden=false;$("sheetx").onclick=closeSheet;$("sheetin").querySelectorAll("[data-gt]").forEach(el=>el.onclick=()=>{closeSheet();if(view!=="map")setView("map");setSel(el.dataset.gt);ensureVisible(el.dataset.gt)})}
 /* a control the original has, carried out by AI: one prepared request through the same tools (one undo step, verified chip) */
-function aiControl(req){if(!M)return;if(!aiOK){toast(tz("This control is done by AI, and Claude isn't available here. Open the app in Claude to use it.","这个功能由 AI 完成，这里用不了 Claude。请在 Claude 里打开这个 app。"));return}askClaude(req)}
-function aiOnDemand(kind){const n=primary();if(!n)return;if(!aiOK){toast("Claude isn't available here. Open the app in Claude to use AI.");return}aiTopicMenu(n);const i=$("aimin");if(i){i.placeholder=kind==="grow"?tz("What ideas do you want? e.g. “risks and costs”","想要什么方向的想法？例如“风险和成本”"):tz("How should the work be broken down? e.g. “by week”","想怎么拆分工作？例如“按周”");i.onkeydown=e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==="Enter"){e.preventDefault();const v=i.value.trim();closeAiMenu();runTopicAI(kind,v?{instr:v}:{})}else if(e.key==="Escape"){e.preventDefault();closeAiMenu();stage.focus()}}}}
+function aiControl(req){if(!M)return;if(!aiOK){toast(noClaude(tz("This control is done by AI, and Claude isn't available here. Open the app in Claude to use it.","这个功能由 AI 完成，这里用不了 Claude。请在 Claude 里打开这个 app。")));return}askClaude(req)}
+function aiOnDemand(kind){const n=primary();if(!n)return;if(!aiOK){toast(noClaude("Claude isn't available here. Open the app in Claude to use AI."));return}aiTopicMenu(n);const i=$("aimin");if(i){i.placeholder=kind==="grow"?tz("What ideas do you want? e.g. “risks and costs”","想要什么方向的想法？例如“风险和成本”"):tz("How should the work be broken down? e.g. “by week”","想怎么拆分工作？例如“按周”");i.onkeydown=e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==="Enter"){e.preventDefault();const v=i.value.trim();closeAiMenu();runTopicAI(kind,v?{instr:v}:{})}else if(e.key==="Escape"){e.preventDefault();closeAiMenu();stage.focus()}}}}
 function resetPos(n){commit(()=>{delete n.off;if(isFloat(n)){const k=M.floats.indexOf(n);n.fx=BBOX.x+BBOX.w/2-80+(k%3)*40;n.fy=BBOX.y+BBOX.h+60}delete n.side})}
 function insertTaskAI(){aiControl(tz("Turn the selected topic into a task: add a to-do marker and labels for start date, due date and owner placeholders. ","把选中的主题变成任务：加上待办标记，并用标签写上开始日期、截止日期和负责人占位。")+calText())}
 function createZoneSel(){const f=[...sel].map(i=>BY.get(i)).filter(n=>n&&isFloat(n));if(f.length)addZone();else toast(tz("Select floating topics first, then Create Zone groups them.","请先选中自由主题，再用“创建专区”把它们编成一组。"))}
@@ -3518,7 +3522,7 @@ addEventListener("keydown",e=>{if(e.isComposing||e.keyCode===229)return;if(paint
   if(k==="Insert"&&!m)return go(addChild);
 },true);
 /* the top-bar AI: a chat beside the map that knows the map and the selection (Shift+Cmd/Ctrl+Y) */
-function toggleChat(){if(!aiOK){toast("Claude isn't available here. Open the app in Claude to use AI.");return}if(!inspHidden()&&insTab==="ai")toggleInsp(false);else{openInsp("ai");setTimeout(()=>$("askin")?.focus(),30)}}
+function toggleChat(){if(!aiOK){toast(noClaude("Claude isn't available here. Open the app in Claude to use AI."));return}if(!inspHidden()&&insTab==="ai")toggleInsp(false);else{openInsp("ai");setTimeout(()=>$("askin")?.focus(),30)}}
 /* a small text / password dialog (window.prompt is not available in every Claude window) */
 function askDialog({title,text="",fields,ok}){return new Promise(res=>{const prev=document.activeElement;$("sheetin").innerHTML=`<div class="sethead"><h2>${esc(title)}</h2><button class="ib" id="sheetx" title="Close">${ic("x")}</button></div>${text?`<p class="small muted" style="margin:0 0 10px">${esc(text)}</p>`:""}${fields.map((f,i)=>`<label class="dlgf"><span>${esc(f.label)}</span><input id="dlg${i}" type="${f.type||"text"}" autocomplete="${f.type==="password"?"new-password":"off"}" placeholder="${esc(f.ph||"")}" value="${esc(f.value||"")}"></label>`).join("")}<p class="small" id="dlgerr" style="color:var(--danger);margin:4px 0 0"></p><div class="rowb" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="dlgno">Cancel</button><button class="btn pri" id="dlgok">${esc(ok||"OK")}</button></div>`;
   $("sheet").hidden=false;const done=v=>{$("sheet").hidden=true;res(v);try{prev?.focus?.()}catch{}};$("sheetx").onclick=$("dlgno").onclick=()=>done(null);
@@ -3650,20 +3654,19 @@ function welcomeMap(){const mac=/mac|iphone|ipad|ipod/i.test((navigator.userAgen
 </script>
 <script>
 /*INSTALL_PROMPT*/
-/* When this artifact is open in Claude Desktop: not installed yet => invite the person to install it;
-   already installed => tell them to open the installed app (the platform has no call to launch it). Shows once per session; the install itself is Claude's own dialog, started from
-   the person's click (install.request() needs a click). Silent in browsers, on mobile and inside the
-   installed app. */
+/* When this artifact is open in Claude Desktop:
+   - it is someone else's shared artifact (Claude is switched off for it: claude.use("sample") is null)
+     => tell the person to make their own copy first (Share > Create a copy); only a copy can use Claude;
+   - not installed yet => invite the person to install it;
+   - already installed => tell them to open the installed app.
+   Shows once per session; the install itself is Claude's own dialog, started from the person's click.
+   Silent in browsers, on mobile and inside the installed app.
+   window.AppStoreCopyPrompt.show() opens the "make a copy" dialog on demand: apps call it when the
+   person uses a Claude feature and Claude is unavailable in a Claude window (any time, any surface). */
 (async()=>{
   if(!window.claude||!claude.use)return;
-  try{if(sessionStorage.getItem("appstore.installAsked"))return}catch{}
-  const d=await claude.use("desktop").catch(()=>null);
-  if(!d||d.fs||!d.install)return;                       // d.fs exists only inside the installed app
-  const st=await d.install.state().catch(()=>"unavailable");
-  if(st!=="available"&&st!=="installed")return;
-  const inst=st==="installed";                          // already installed: invite the person to use the app instead
-  await new Promise(r=>setTimeout(r,900));
-  if(document.querySelector(".aspi"))return;
+  let d=null,copy=false,inst=false;
+  const build=()=>{
   const zh=window.__ZH??/^zh/i.test(navigator.language||"");
   const T=(en,c)=>zh?c:en;
   const name=(document.title||"").trim()||T("this app","这个 app");
@@ -3681,9 +3684,9 @@ function welcomeMap(){const mac=/mac|iphone|ipad|ipod/i.test((navigator.userAgen
 .aspi .y{background:var(--ac);color:var(--on)}.aspi .n{background:var(--pill);color:var(--fg)}`;
   const m=document.createElement("div");m.className="aspi";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("data-no-i18n","");
   m.innerHTML=`<div class="b"><div class="ic">${icon}</div>
-    <h3>${esc(inst?T(`${name} is installed on this computer`,`「${name}」已经安装在这台电脑上`):T(`Install ${name} as an app?`,`把「${name}」安装为 app？`))}</h3>
-    <p>${esc(inst?T("Open it from your Dock, Launchpad or Start menu to use it in its own window. You can also keep going here.","从 Dock、启动台或开始菜单打开它，就能在独立窗口里使用。也可以继续在这里用。"):T("It gets its own window and Dock icon, opens like any other app, and keeps working on your Claude plan.","装好后有自己的窗口和 Dock 图标，像普通 app 一样打开，继续用你的 Claude 套餐。"))}</p>
-    <div class="row">${inst?`<button class="n" autofocus>${esc(T("Got it","知道了"))}</button>`:`<button class="y">${esc(T("Install","安装"))}</button><button class="n">${esc(T("Not now","以后再说"))}</button>`}</div></div>`;
+    <h3>${esc(copy?T("Make your own copy first","先创建一份自己的副本"):inst?T(`${name} is installed on this computer`,`「${name}」已经安装在这台电脑上`):T(`Install ${name} as an app?`,`把「${name}」安装为 app？`))}</h3>
+    <p>${esc(copy?T(`This is a shared copy of ${name}, and Claude is switched off in it. Click Share at the top right, then Create a copy. Ask Claude works in your copy, and you can install that copy as an app.`,`这是别人分享的「${name}」，里面的 Claude 是关着的。点右上角的「分享」，再选「创建副本」。在你自己的副本里就能用 Ask Claude，也可以把副本安装为 app。`):inst?T("Open it from your Dock, Launchpad or Start menu to use it in its own window. You can also keep going here.","从 Dock、启动台或开始菜单打开它，就能在独立窗口里使用。也可以继续在这里用。"):T("It gets its own window and Dock icon, opens like any other app, and keeps working on your Claude plan.","装好后有自己的窗口和 Dock 图标，像普通 app 一样打开，继续用你的 Claude 套餐。"))}</p>
+    <div class="row">${copy||inst?`<button class="n" autofocus>${esc(T("Got it","知道了"))}</button>`:`<button class="y">${esc(T("Install","安装"))}</button><button class="n">${esc(T("Not now","以后再说"))}</button>`}</div></div>`;
   const close=()=>{m.remove();st2.remove();try{sessionStorage.setItem("appstore.installAsked","1")}catch{}};
   m.addEventListener("click",async e=>{
     if(e.target===m||e.target.closest(".n"))return close();
@@ -3693,6 +3696,18 @@ function welcomeMap(){const mac=/mac|iphone|ipad|ipod/i.test((navigator.userAgen
   document.addEventListener("keydown",function k(e){if(e.key==="Escape"&&m.isConnected){close();document.removeEventListener("keydown",k)}});
   document.head?document.head.appendChild(st2):document.body.appendChild(st2);document.body.appendChild(m);
   (m.querySelector(".y")||m.querySelector(".n")).focus();
+  };
+  window.AppStoreCopyPrompt={show(){if(document.querySelector(".aspi"))return;copy=true;inst=false;build()}};
+  try{if(sessionStorage.getItem("appstore.installAsked"))return}catch{}
+  d=await claude.use("desktop").catch(()=>null);
+  if(!d||d.fs||!d.install)return;                       // d.fs exists only inside the installed app
+  const st=await d.install.state().catch(()=>"unavailable");
+  if(st!=="available"&&st!=="installed")return;
+  copy=!(await claude.use("sample").catch(()=>null));   // null: someone else's artifact, Claude is off here
+  inst=!copy&&st==="installed";                         // already installed: invite the person to use the app instead
+  await new Promise(r=>setTimeout(r,900));
+  if(document.querySelector(".aspi"))return;
+  build();
 })();
 /*END_INSTALL_PROMPT*/
 </script>
