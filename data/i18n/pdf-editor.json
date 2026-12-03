@@ -618,6 +618,7 @@
   "This deletes recovery copies, recent files, saved signature and settings stored by this app on this computer. It cannot be undone.": "这会删除本应用在本机保存的恢复副本、最近文件、已保存的签名和设置。此操作无法撤销。",
   "Local data erased.": "本地数据已清除。",
   "Settings": "设置",
+  "Claude is switched off in this shared copy. Click Share at the top right, then Create a copy. Ask Claude works in your own copy.": "这是别人分享的副本，里面的 Claude 是关着的。点右上角的「分享」，再选「创建副本」，在你自己的副本里就能用 Ask Claude。",
   "Claude is not available for this app (it was not allowed or is turned off for your account). Everything else keeps working.": "Claude 在本应用中不可用（未获允许或你的账户已关闭）。其他功能照常可用。",
   "You have reached your Claude usage limit. Try again later.": "你已达到 Claude 使用上限，请稍后再试。",
   "Claude is busy right now. Wait a moment and try again.": "Claude 现在很忙，请稍等再试。",

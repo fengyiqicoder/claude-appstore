@@ -857,7 +857,8 @@
   "Attach files": "添加文件",
   "Attached files": "已添加的文件",
   "Drop files for Claude to read": "松开，把文件交给 Claude 读",
-  "Summarize the attached files.": "总结一下附件里的文件。"
+  "Summarize the attached files.": "总结一下附件里的文件。",
+  "Claude is switched off in this shared copy. Click Share at the top right, then Create a copy. Ask Claude works in your own copy.": "这是别人分享的副本，里面的 Claude 是关着的。点右上角的「分享」，再选「创建副本」，在你自己的副本里就能用 Ask Claude。"
  },
  "patterns": [],
  "skip": ".ln, .pn, .pname, #ted, .msg, .nm, #fileName, .ctxchip, #varsView td, #layers, #pages"

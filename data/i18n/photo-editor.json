@@ -522,6 +522,7 @@
   "Images can't be sent to Claude here.": "此处无法向 Claude 发送图片。",
   "Claude can't run the app's tools here.": "此处 Claude 无法调用应用工具。",
   "Claude couldn't be reached (offline or a temporary problem). Try again.": "无法连接 Claude（离线或临时故障）。请重试。",
+  "Claude is switched off in this shared copy. Click Share at the top right, then Create a copy. Ask Claude works in your own copy.": "这是别人分享的副本，里面的 Claude 是关着的。点右上角的「分享」，再选「创建副本」，在你自己的副本里就能用 Ask Claude。",
   "No operations given.": "未提供操作。",
   "Auto-enhance": "自动增强",
   "Write alt text": "撰写替代文字",

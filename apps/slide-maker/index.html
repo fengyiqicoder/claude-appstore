@@ -1690,19 +1690,22 @@ $("modal").addEventListener("mousedown",e=>{if(e.target===$("modal"))$("mClose")
 
 /* ---------- capabilities ---------- */
 let sample=null,downloads=null,desktop=null;
+/* shared copy: inside a Claude window, Claude unavailable means someone else's shared artifact => offer "Make your own copy" */
+function COPY_OFF(){return window.__ZH?"这是别人分享的副本，里面的 Claude 是关着的。点右上角的「分享」，再选「创建副本」，在你自己的副本里就能用 Ask Claude。":"Claude is switched off in this shared copy. Click Share at the top right, then Create a copy. Ask Claude works in your own copy.";}
+function claudeOff(msg){if(!(window.claude&&window.claude.use))return msg;try{window.AppStoreCopyPrompt&&window.AppStoreCopyPrompt.show();}catch{}return COPY_OFF();}
 const ERR={rate_limited:"Claude is busy or you reached your usage limit. Try again in a little while.",not_granted:"Claude isn't allowed for this app, so AI features are off.",sampling_disabled:"Claude isn't available on this account.",refused:"Claude declined this request. Try rewording it.",session_expired:"Your Claude session expired. Sign in again, then retry.",prompt_too_large:"That's too much text for one request. Use a shorter source or fewer slides.",invalid_json:"Claude's answer came back in an unexpected shape. Try again.",empty_completion:"Claude returned nothing. Try again or ask for less.",upstream_error:"Claude had a connection problem. Try again.",queue_overflow:"Too many requests at once. Wait a moment and retry."};
 let aiCtl=null,aiModal=false;
 function aiBar(msg){$("aiMsg").textContent=msg;$("aibar").hidden=false;document.body.classList.add("aiwork")}
 function aiDone(){$("aibar").hidden=true;document.body.classList.remove("aiwork")}
 $("aiStop").onclick=()=>aiCtl?.abort();
 async function withAI(label,fn){
-  if(!sample){toast("Claude features need the Claude app. Open PowerPoint AI Alt in Claude to use them.");return null}
+  if(!sample){toast(claudeOff("Claude features need the Claude app. Open PowerPoint AI Alt in Claude to use them."));return null}
   if(aiCtl){toast("Claude is still working on the last request. Stop it first.");return null}
   aiCtl=new AbortController();const my=aiCtl;aiBar(label);
   try{return await fn(my.signal,m=>{if(aiCtl===my)$("aiMsg").textContent=m})}
   catch(e){
     if(e?.code==="cancelled"||e?.name==="AbortError"||my.signal.aborted)toast("Stopped. Nothing else was changed.");
-    else{toast(ERR[e?.code]||"Claude couldn't finish that. Try again.");if(e?.code==="not_granted"||e?.code==="sampling_disabled"){sample=null;updAI()}}
+    else{toast(e?.code==="not_granted"&&(window.claude&&window.claude.use)?claudeOff(""):ERR[e?.code]||"Claude couldn't finish that. Try again.");if(e?.code==="not_granted"||e?.code==="sampling_disabled"){sample=null;updAI()}}
     return null}
   finally{if(aiCtl===my)aiCtl=null;aiDone()}
 }
@@ -2194,7 +2197,7 @@ const SLIDE_ACTIONS=[
   ["notes","Write speaker notes","Write speaker notes for this slide in the notes field: 3-5 natural sentences the presenter can say that add context beyond the slide text. Keep every other field exactly as is.",true,"notes"],
 ];
 $("slideAiBtn").onclick=()=>openPop($("slideAiBtn"),p=>{
-  if(!sample){const d=document.createElement("div");d.className="hint";d.style.padding="10px";d.textContent="AI editing needs the Claude app. Open PowerPoint AI Alt in Claude.";p.append(d);return}
+  if(!sample){const d=document.createElement("div");d.className="hint";d.style.padding="10px";d.textContent=claudeOff("AI editing needs the Claude app. Open PowerPoint AI Alt in Claude.");p.append(d);return}
   mlab(p,"Tell AI what to change");const w=document.createElement("div");w.className="pin";w.innerHTML='<input placeholder="e.g. Turn this into 3 cards about benefits">';p.append(w);const inp=w.querySelector("input");inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim()){closePop();aiSlide(null,inp.value.trim())}};
   msep(p);for(const a of SLIDE_ACTIONS)mi(p,a[1],()=>aiSlide(a),{icon:a[4]});
   msep(p);mi(p,"Translate this slide…",()=>langPick($("slideAiBtn"),l=>aiSlide(null,`Translate all text, including speaker notes, into ${l}. Keep the layout and structure.`,true)),{icon:"globe",stay:true});
@@ -2243,7 +2246,7 @@ Reply with only one slide JSON object.`,signal));
 }
 /* deck AI */
 $("deckAiBtn").onclick=()=>openPop($("deckAiBtn"),p=>{
-  if(!sample){const d=document.createElement("div");d.className="hint";d.style.padding="10px";d.textContent="AI needs the Claude app. Open PowerPoint AI Alt in Claude.";p.append(d);return}
+  if(!sample){const d=document.createElement("div");d.className="hint";d.style.padding="10px";d.textContent=claudeOff("AI needs the Claude app. Open PowerPoint AI Alt in Claude.");p.append(d);return}
   mlab(p,"Ask AI to edit the whole deck");const w=document.createElement("div");w.className="pin";w.innerHTML='<input placeholder="e.g. Make it suitable for investors">';p.append(w);const inp=w.querySelector("input");inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim()){closePop();aiDeck(inp.value.trim(),{full:true,label:"Editing the deck"})}};
   msep(p);
   mi(p,"Translate deck…",()=>langPick($("deckAiBtn"),l=>aiDeck(`Translate every text value, including speaker notes, chart labels and series names, into ${l}.`,{label:__t(`Translating into ${l}`,`正在翻译为${__tr(l)}`)})),{icon:"globe",stay:true});
@@ -5130,7 +5133,7 @@ function askTools(log,onStep){return [
 /* ---------- pane ---------- */
 function askEl(cls,text){const d=document.createElement("div");d.className=cls;d.dataset.noI18n="";if(text!=null)d.textContent=text;$("askLog").append(d);$("askLog").scrollTop=1e9;return d}
 function askIntro(){const log=$("askLog");log.replaceChildren();const d=document.createElement("div");d.className="aintro";
-  d.innerHTML=sample?`<b>What should change?</b><span>Say it in plain words. Claude edits the presentation itself, each request is one step you can undo, and the card under each answer lists exactly what changed.</span>`:`<b>Ask Claude is off</b><span>Claude features need the Claude app. Open PowerPoint AI Alt in Claude to use them. Everything else here keeps working: the ribbon, shortcuts, opening and saving .pptx files, presenting.</span>`;log.append(d);
+  d.innerHTML=sample?`<b>What should change?</b><span>Say it in plain words. Claude edits the presentation itself, each request is one step you can undo, and the card under each answer lists exactly what changed.</span>`:((window.claude&&window.claude.use)?`<b>Ask Claude is off</b><span>${COPY_OFF()}</span>`:`<b>Ask Claude is off</b><span>Claude features need the Claude app. Open PowerPoint AI Alt in Claude to use them. Everything else here keeps working: the ribbon, shortcuts, opening and saving .pptx files, presenting.</span>`);log.append(d);
   const sug=$("askSug");sug.replaceChildren();if(!sample)return;
   const S=[["Make every title dark blue and bold",null],["Add slide numbers and a footer with today’s date",null],["Add a summary slide at the end",null],["Rewrite this slide",()=>CMD.rewriteAI.run()],["Speaker notes for every slide",()=>CMD.notesAllAI.run()],["Redesign this slide",()=>CMD.designer.run()],["Summarize this deck",()=>CMD.summarize.run()]];
   for(const [t,fn] of S){const b=document.createElement("button");b.textContent=t;b.onclick=()=>{if(fn)fn();else askSend(T(t))};sug.append(b)}}
@@ -5154,7 +5157,7 @@ function askCard(log,snap,note){const applied=log.filter(r=>r.ok&&!r.nav),failed
 async function askSend(text,ao){text=String(text??$("askIn").value).trim();const AX=window.ASKX||null;let att=ao&&ao.att||null;if(!text&&!att&&!(AX&&AX.count()))return; /* ASK_ATTACH: files in the composer go with this question */
   if(ASK.busy){toast(T("Claude is still working. Press Stop first."));return}
   if(WEB.mode==="view"){openAsk();const b=askEl("am a err",T("You're in Viewing mode, so Claude can't change the presentation. Switch to Editing first."));b.removeAttribute("data-no-i18n");return}
-  if(!sample){if($("ask").hidden)openAsk();askIntro();toast(T("Claude features need the Claude app. Open PowerPoint AI Alt in Claude to use them."));return}
+  if(!sample){if($("ask").hidden)openAsk();askIntro();toast(claudeOff(T("Claude features need the Claude app. Open PowerPoint AI Alt in Claude to use them.")));return}
   if(aiCtl){toast("Claude is still working on the last request. Stop it first.");return}
   if(masterMode)exitMaster();if($("ask").hidden)openAsk();
   const ae=document.activeElement;if(ae&&ae.isContentEditable)ae.blur();
@@ -5196,7 +5199,7 @@ ${text}`;
   bubble.classList.remove("wait");
   const cancelled=err&&(err.code==="cancelled"||err.name==="AbortError"||ctl.signal.aborted);
   if(err){bubble.classList.toggle("err",!cancelled);
-    const msg=cancelled?T(applied.length?"Stopped. The changes already made are listed below; Undo takes them back.":"Stopped. Nothing was changed."):T(ERR[err.code]||"Claude couldn't finish that. Try again.")+(applied.length?" "+T("The changes already made are listed below; Undo takes them back."):"");
+    const msg=cancelled?T(applied.length?"Stopped. The changes already made are listed below; Undo takes them back.":"Stopped. Nothing was changed."):(err.code==="not_granted"&&(window.claude&&window.claude.use)?claudeOff(""):T(ERR[err.code]||"Claude couldn't finish that. Try again."))+(applied.length?" "+T("The changes already made are listed below; Undo takes them back."):"");
     bubble.textContent=(reply&&!cancelled?reply+"\n\n":"")+msg;
     if(err.code==="images_unavailable"||err.code==="image_rejected")window.ASKX?.refresh();
     if(err.code==="not_granted"||err.code==="sampling_disabled"){sample=null;updAI()}
@@ -7278,7 +7281,7 @@ var ASKX=null;
     zh:()=>!!window.__ZH,
     limits:async()=>(typeof sample!=="undefined"&&sample&&sample.limits)?await sample.limits():null,
     enabled:()=>typeof sample!=="undefined"&&!!sample,
-    disabled:()=>toast(T("Claude features need the Claude app. Open PowerPoint AI Alt in Claude to use them.")),
+    disabled:()=>toast(claudeOff(T("Claude features need the Claude app. Open PowerPoint AI Alt in Claude to use them."))),
     rules:"These files are NOT the open presentation: an attached .pptx is someone's reference deck, and the deck you change with apply_ops is only the CURRENT PRESENTATION above. Use the files as source material when the person asks (e.g. turn a report into slides, take figures from a spreadsheet). You cannot place an attached image or file on a slide with your tools: if asked, say so in one sentence and tell the person to use Insert › Pictures; you can still describe the image or use what it shows."});
   Object.assign(ERR,{images_unavailable:"Claude can't see images in this view. Remove the images and ask again.",image_rejected:"Claude couldn't take one of the attached images. Remove it and ask again."});
   const ar=typeof altReady==="function"?altReady:null;
@@ -7324,20 +7327,19 @@ try{askEntryInit()}catch(e){console.error("askEntryInit",e)}
 </script>
 <script>
 /*INSTALL_PROMPT*/
-/* When this artifact is open in Claude Desktop: not installed yet => invite the person to install it;
-   already installed => tell them to open the installed app (the platform has no call to launch it). Shows once per session; the install itself is Claude's own dialog, started from
-   the person's click (install.request() needs a click). Silent in browsers, on mobile and inside the
-   installed app. */
+/* When this artifact is open in Claude Desktop:
+   - it is someone else's shared artifact (Claude is switched off for it: claude.use("sample") is null)
+     => tell the person to make their own copy first (Share > Create a copy); only a copy can use Claude;
+   - not installed yet => invite the person to install it;
+   - already installed => tell them to open the installed app.
+   Shows once per session; the install itself is Claude's own dialog, started from the person's click.
+   Silent in browsers, on mobile and inside the installed app.
+   window.AppStoreCopyPrompt.show() opens the "make a copy" dialog on demand: apps call it when the
+   person uses a Claude feature and Claude is unavailable in a Claude window (any time, any surface). */
 (async()=>{
   if(!window.claude||!claude.use)return;
-  try{if(sessionStorage.getItem("appstore.installAsked"))return}catch{}
-  const d=await claude.use("desktop").catch(()=>null);
-  if(!d||d.fs||!d.install)return;                       // d.fs exists only inside the installed app
-  const st=await d.install.state().catch(()=>"unavailable");
-  if(st!=="available"&&st!=="installed")return;
-  const inst=st==="installed";                          // already installed: invite the person to use the app instead
-  await new Promise(r=>setTimeout(r,900));
-  if(document.querySelector(".aspi"))return;
+  let d=null,copy=false,inst=false;
+  const build=()=>{
   const zh=window.__ZH??/^zh/i.test(navigator.language||"");
   const T=(en,c)=>zh?c:en;
   const name=(document.title||"").trim()||T("this app","这个 app");
@@ -7355,9 +7357,9 @@ try{askEntryInit()}catch(e){console.error("askEntryInit",e)}
 .aspi .y{background:var(--ac);color:var(--on)}.aspi .n{background:var(--pill);color:var(--fg)}`;
   const m=document.createElement("div");m.className="aspi";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("data-no-i18n","");
   m.innerHTML=`<div class="b"><div class="ic">${icon}</div>
-    <h3>${esc(inst?T(`${name} is installed on this computer`,`「${name}」已经安装在这台电脑上`):T(`Install ${name} as an app?`,`把「${name}」安装为 app？`))}</h3>
-    <p>${esc(inst?T("Open it from your Dock, Launchpad or Start menu to use it in its own window. You can also keep going here.","从 Dock、启动台或开始菜单打开它，就能在独立窗口里使用。也可以继续在这里用。"):T("It gets its own window and Dock icon, opens like any other app, and keeps working on your Claude plan.","装好后有自己的窗口和 Dock 图标，像普通 app 一样打开，继续用你的 Claude 套餐。"))}</p>
-    <div class="row">${inst?`<button class="n" autofocus>${esc(T("Got it","知道了"))}</button>`:`<button class="y">${esc(T("Install","安装"))}</button><button class="n">${esc(T("Not now","以后再说"))}</button>`}</div></div>`;
+    <h3>${esc(copy?T("Make your own copy first","先创建一份自己的副本"):inst?T(`${name} is installed on this computer`,`「${name}」已经安装在这台电脑上`):T(`Install ${name} as an app?`,`把「${name}」安装为 app？`))}</h3>
+    <p>${esc(copy?T(`This is a shared copy of ${name}, and Claude is switched off in it. Click Share at the top right, then Create a copy. Ask Claude works in your copy, and you can install that copy as an app.`,`这是别人分享的「${name}」，里面的 Claude 是关着的。点右上角的「分享」，再选「创建副本」。在你自己的副本里就能用 Ask Claude，也可以把副本安装为 app。`):inst?T("Open it from your Dock, Launchpad or Start menu to use it in its own window. You can also keep going here.","从 Dock、启动台或开始菜单打开它，就能在独立窗口里使用。也可以继续在这里用。"):T("It gets its own window and Dock icon, opens like any other app, and keeps working on your Claude plan.","装好后有自己的窗口和 Dock 图标，像普通 app 一样打开，继续用你的 Claude 套餐。"))}</p>
+    <div class="row">${copy||inst?`<button class="n" autofocus>${esc(T("Got it","知道了"))}</button>`:`<button class="y">${esc(T("Install","安装"))}</button><button class="n">${esc(T("Not now","以后再说"))}</button>`}</div></div>`;
   const close=()=>{m.remove();st2.remove();try{sessionStorage.setItem("appstore.installAsked","1")}catch{}};
   m.addEventListener("click",async e=>{
     if(e.target===m||e.target.closest(".n"))return close();
@@ -7367,6 +7369,18 @@ try{askEntryInit()}catch(e){console.error("askEntryInit",e)}
   document.addEventListener("keydown",function k(e){if(e.key==="Escape"&&m.isConnected){close();document.removeEventListener("keydown",k)}});
   document.head?document.head.appendChild(st2):document.body.appendChild(st2);document.body.appendChild(m);
   (m.querySelector(".y")||m.querySelector(".n")).focus();
+  };
+  window.AppStoreCopyPrompt={show(){if(document.querySelector(".aspi"))return;copy=true;inst=false;build()}};
+  try{if(sessionStorage.getItem("appstore.installAsked"))return}catch{}
+  d=await claude.use("desktop").catch(()=>null);
+  if(!d||d.fs||!d.install)return;                       // d.fs exists only inside the installed app
+  const st=await d.install.state().catch(()=>"unavailable");
+  if(st!=="available"&&st!=="installed")return;
+  copy=!(await claude.use("sample").catch(()=>null));   // null: someone else's artifact, Claude is off here
+  inst=!copy&&st==="installed";                         // already installed: invite the person to use the app instead
+  await new Promise(r=>setTimeout(r,900));
+  if(document.querySelector(".aspi"))return;
+  build();
 })();
 /*END_INSTALL_PROMPT*/
 </script>
