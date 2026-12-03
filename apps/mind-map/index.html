@@ -2631,7 +2631,7 @@ ${existing.length?`It already has these subtopics, do not repeat them: ${existin
 ${instr?`What they want: ${instr}`:deep?"Brainstorm broadly: cover different angles (causes, options, risks, people, examples, next steps) that fit this topic.":"Suggest the most useful next-level subtopics."}
 Give ${deep?"4-6 new subtopics, each with 2-4 children":"5-8 new subtopics"}. Labels are short (1-6 words), ${tz("in the same language as the map.","in Simplified Chinese (about 2-12 characters each) unless the map is clearly written in another language; then use the map's language.")}
 Reply with only a JSON array like: [{"title":"Idea","children":[{"title":"Detail","children":[]}]}]`;
-  try{let arr=await sample.json(prompt,{signal:my.signal,modelTier:deep?"default":"quick",cache:false});if(aiCtl!==my)return;if(arr&&!Array.isArray(arr))arr=arr.children||arr.ideas||[];
+  try{let arr=await sample.json(prompt,{signal:my.signal,modelTier:"default",cache:false});if(aiCtl!==my)return;if(arr&&!Array.isArray(arr))arr=arr.children||arr.ideas||[];
     const nodes=(arr||[]).map(x=>jsonToNodes(x)).filter(x=>x&&x.text);if(!nodes.length)throw {code:"invalid_json"};
     if(!BY.get(n.id))return aiDone(my,"The topic was removed before Claude finished.");
     commit(()=>{delete n.collapsed;nodes.forEach(c=>insertChild(n,c,n.children.length))});sel=new Set(nodes.map(c=>c.id));selId=nodes[0].id;draw();ensureVisible(nodes[nodes.length-1].id);
@@ -2642,7 +2642,7 @@ async function aiSummarize(){const n=primary()||LROOT;if(!aiOK)return;const my=a
 
 Branch:
 ${branchText(n)}`;
-  try{const {text,truncated}=await sample(prompt,{signal:my.signal,modelTier:"quick",cache:false,onText:stream(my)});AI.out=text;aiDone(my,truncated?"Cut short. Try a smaller branch.":`Summary of “${n.text||tz("Topic","主题")}”`)}catch(e){aiFail(my,e)}}
+  try{const {text,truncated}=await sample(prompt,{signal:my.signal,modelTier:"default",cache:false,onText:stream(my)});AI.out=text;aiDone(my,truncated?"Cut short. Try a smaller branch.":`Summary of “${n.text||tz("Topic","主题")}”`)}catch(e){aiFail(my,e)}}
 async function aiRewrite(instr=""){const n=primary()||LROOT;if(!aiOK)return;const nodes=[];walk(n,x=>{if(nodes.length<220&&x.text)nodes.push(x)});if(!nodes.length)return;const my=aiStart("rewrite");if(insTab!=="ai")openInsp("ai");
   const list=nodes.map((x,i)=>`${i}\t${"  ".repeat(DEPTH.get(x.id)-DEPTH.get(n.id))}${x.text.replace(/\s+/g," ")}`).join("\n");
   const prompt=`Rewrite the labels of this mind-map branch. ${instr||"Make each label short (1-6 words), clear and parallel in form with its siblings. Fix spelling. Keep the meaning and the language."}
@@ -3158,7 +3158,7 @@ async function runTopicAI(kind,o={}){const n=primary();if(!M||!n){toast("Select 
   if(n.collapsed&&!noteKind&&!textKind){delete n.collapsed}
   const my=GH;renderGhostBar();AI.busy=true;
   const onText=({text})=>{if(GH!==my)return;ghostApply(text,false)};
-  let res=null,err=null;try{res=await sample(topicPrompt(kind,n,{...o,items}),{signal:my.ctl.signal,modelTier:kind==="grow"||kind==="todo"?"quick":"default",cache:false,onText})}catch(e){err=e&&typeof e==="object"?e:{code:"error"}}
+  let res=null,err=null;try{res=await sample(topicPrompt(kind,n,{...o,items}),{signal:my.ctl.signal,modelTier:"default",cache:false,onText})}catch(e){err=e&&typeof e==="object"?e:{code:"error"}}
   AI.busy=false;if(GH!==my)return;my.busy=false;
   ghostApply(err?(err.text||my.raw||""):(res?.text||""),!err&&!res?.truncated);
   const have=my.noteKind?!!my.text.trim():my.textKind?my.chg.size>0:my.roots.length>0;

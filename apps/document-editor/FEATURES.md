@@ -1335,7 +1335,7 @@ Quadrants: MF 81 · MO 306 · FF 0 · FO 532.
 
 | # | name (en) | name (zh) | kind | users | freq | evidence | quadrant | implementation | detail / AI tool operations |
 |---|---|---|---|---|---|---|---|---|---|
-| 655 | Spelling | 拼写 | submenu ▸ | many | frequent | D, T, n/doc | MF | **AI** | Spelling ▸ suggestions come from Claude (quick tier) for the word under the pointer; no local dictionary exists in the browser, so this many+frequent row cannot be code. Shift+right-click shows the browser's own spelling menu as a fallback |
+| 655 | Spelling | 拼写 | submenu ▸ | many | frequent | D, T, n/doc | MF | **AI** | Spelling ▸ suggestions come from Claude for the word under the pointer; no local dictionary exists in the browser, so this many+frequent row cannot be code. Shift+right-click shows the browser's own spelling menu as a fallback |
 | 656 | Open Suggestion | 打开建议 | menu item | few | occasional | right-click menu, rarely chosen | FO | **AI** | Open Suggestion (Alt+Down): opens the Editor card for the word, suggestion from Claude |
 | 657 | Cut | 剪切 | menu item | many | frequent | D; on the typical write-format-share path; used many times per document; disabled in the blank test doc | MF | **CODE** |  |
 | 658 | Copy | 复制 | menu item | many | frequent | D; on the typical write-format-share path; used many times per document; disabled in the blank test doc | MF | **CODE** |  |

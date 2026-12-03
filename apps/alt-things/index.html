@@ -2378,7 +2378,7 @@ function importText(text,name){const t=String(text).trim();
 const CSV_FIELDS={title:/^(title|name|task|to-?do|content|subject|标题|名称|任务|待办)/i,notes:/^(notes?|description|details|body|备注|描述)/i,when:/^(when|start|scheduled|date|do date|开始|日期|时间)/i,deadline:/^(deadline|due|due date|截止)/i,tags:/^(tags?|labels?|标签)/i,project:/^(project|list|folder|项目|列表)/i,area:/^(area|category|区域|分类)/i,status:/^(status|done|completed|state|状态|完成)/i,type:/^(type|kind|类型)$/i,heading:/^(heading|section|小标题)$/i,checklist:/^(checklist|subtasks?|检查列表)/i};
 function guessCSVMap(head){const m={};head.forEach((h,i)=>{for(const [k,re] of Object.entries(CSV_FIELDS))if(m[k]==null&&re.test(String(h).trim())){m[k]=i;break}});return m}
 async function fromGenericCSV(text){const rows=parseCSV(text).filter(r=>r.some(c=>String(c).trim()));const head=rows[0];let map=guessCSVMap(head);
-  if(map.title==null&&AI.ok&&CAP.sample){try{const r=await CAP.sample.json(`Map the columns of this CSV to to-do fields. Header: ${JSON.stringify(head.slice(0,40))}\nSample rows: ${JSON.stringify(rows.slice(1,3).map(r=>r.slice(0,40).map(c=>String(c).slice(0,80))))}\nFields: title, notes, when, deadline, tags, project, area, status. Reply with only JSON: {"title":columnIndex,"notes":columnIndex|null,...} using 0-based indexes, null when absent.`,{modelTier:"quick",cache:false});
+  if(map.title==null&&AI.ok&&CAP.sample){try{const r=await CAP.sample.json(`Map the columns of this CSV to to-do fields. Header: ${JSON.stringify(head.slice(0,40))}\nSample rows: ${JSON.stringify(rows.slice(1,3).map(r=>r.slice(0,40).map(c=>String(c).slice(0,80))))}\nFields: title, notes, when, deadline, tags, project, area, status. Reply with only JSON: {"title":columnIndex,"notes":columnIndex|null,...} using 0-based indexes, null when absent.`,{modelTier:"default",cache:false});
       if(r&&typeof r==="object")for(const k of Object.keys(CSV_FIELDS)){const v=r[k];if(Number.isInteger(v)&&v>=0&&v<head.length)map[k]=v}}catch{}}
   if(map.title==null)map.title=0;
   const out={tasks:{},areas:{},tags:{}};const projByName={},areaByName={},tagByName={};
@@ -2594,9 +2594,9 @@ async function askClaude(text){
   const hist=AI.turns.slice(-6);const turns=hist.length?[{role:"user",content:askRules()+"\n\nFirst request:\n"+hist[0].content},...hist.slice(1),{role:"user",content:text}]:[{role:"user",content:askRules()+"\n\nRequest:\n"+text}];
   let result=null,err=null;
   try{
-    if(AI.tools){result=await CAP.sample(turns,{tools:aiTools(run),signal:ctl.signal,onText:({text:t2})=>{run.text=t2;b.innerHTML=`<div class="uc md" data-no-i18n>${mdRender(t2)}</div>`;$("askLog").scrollTop=1e9}})}
+    if(AI.tools){result=await CAP.sample(turns,{tools:aiTools(run),signal:ctl.signal,modelTier:"default",onText:({text:t2})=>{run.text=t2;b.innerHTML=`<div class="uc md" data-no-i18n>${mdRender(t2)}</div>`;$("askLog").scrollTop=1e9}})}
     else{const list=allTasks().filter(t=>t.type!=="heading"&&isOpen(t)&&!t.logged).slice(0,400).map(brief);
-      const data=await CAP.sample.json([{role:"user",content:askRules()+"\n\nYou cannot call tools here. The open items are:\n"+JSON.stringify(list).slice(0,150000)+'\n\nReply with only JSON: {"reply":"one or two sentences","operations":[…]} (operations may be empty).\n\nRequest:\n'+text}],{signal:ctl.signal,cache:false});
+      const data=await CAP.sample.json([{role:"user",content:askRules()+"\n\nYou cannot call tools here. The open items are:\n"+JSON.stringify(list).slice(0,150000)+'\n\nReply with only JSON: {"reply":"one or two sentences","operations":[…]} (operations may be empty).\n\nRequest:\n'+text}],{signal:ctl.signal,modelTier:"default",cache:false});
       if(!data||typeof data!=="object"||Array.isArray(data))throw{code:"invalid_json"};const ops=Array.isArray(data.operations)?data.operations:[];
       if(ops.length){const pre=snap();txDepth++;let res;try{res=run.engine.apply(ops)}finally{txDepth--}aiTrack(run,pre);run.ops+=ops.length;run.failed.push(...res.filter(r=>!r.ok).map(r=>r.error))}
       result={text:str(data.reply,4000)||T("Done."),truncated:false}}
@@ -2967,7 +2967,7 @@ async function aiTextFix(kind){const ta=noteField();if(!ta){toast(T("Open a to-d
   if(!AI.ok||!CAP.sample){toast(T("Claude isn't available here, so this can't run."));return}
   const src=ta.value;if(!src.trim())return;const what={spelling:"Fix spelling mistakes only.",grammar:"Fix spelling and grammar; keep meaning, tone and Markdown.",quotes:"Replace straight quotes with typographic (smart) quotes; change nothing else.",dashes:"Replace -- and spaced hyphens used as dashes with en/em dashes; change nothing else."}[kind];
   toast(T("Claude is checking the notes…"));
-  try{const r=await CAP.sample.json(`${what}\nText (keep its language):\n<<<\n${src.slice(0,60000)}\n>>>\nReply with only JSON: {"text":"the corrected text","changes":number}`,{modelTier:"quick",cache:false});
+  try{const r=await CAP.sample.json(`${what}\nText (keep its language):\n<<<\n${src.slice(0,60000)}\n>>>\nReply with only JSON: {"text":"the corrected text","changes":number}`,{modelTier:"default",cache:false});
     if(!r||typeof r.text!=="string")throw{code:"invalid_json"};if(r.text===src){toast(T("No changes needed."));return}
     const id=UI.open;commitCard();const before=snap();ta.value=r.text.slice(0,100000);ta.dispatchEvent(new Event("input"));
     /* QA r1: the correction is its own undo step (it used to fall outside every snapshot, so ⌘Z skipped it) */
@@ -3039,7 +3039,7 @@ function ensureTagDraft(title){let g=tagByTitle(title);if(!g){mutate(T("New Tag"
 async function claudeCapture(text,draft,status){const loc=localCapture(text);applyCapture(draft,loc);
   if(!AI.ok||!CAP.sample){status&&(status.textContent=T("Read on this computer (Claude isn't available here)."));return{local:true}}
   status&&(status.textContent=T("Claude is reading it…"));
-  try{const r=await CAP.sample.json(`Today is ${today()} (${WD_EN[dow(today())]}). Turn this quick note into one to-do for a Things-like app. Keep the person's language.\nNote: ${JSON.stringify(String(text).slice(0,4000))}\nKnown projects: ${JSON.stringify(openProjects().filter(p=>p.status==="open").slice(0,80).map(p=>p.title))}\nReply with only JSON: {"title":string,"when":"today|evening|tomorrow|someday|YYYY-MM-DD"|null,"time":"HH:MM"|null,"deadline":"YYYY-MM-DD"|null,"tags":[string],"notes":string,"checklist":[string],"project":string|null}`,{modelTier:"quick",cache:false});
+  try{const r=await CAP.sample.json(`Today is ${today()} (${WD_EN[dow(today())]}). Turn this quick note into one to-do for a Things-like app. Keep the person's language.\nNote: ${JSON.stringify(String(text).slice(0,4000))}\nKnown projects: ${JSON.stringify(openProjects().filter(p=>p.status==="open").slice(0,80).map(p=>p.title))}\nReply with only JSON: {"title":string,"when":"today|evening|tomorrow|someday|YYYY-MM-DD"|null,"time":"HH:MM"|null,"deadline":"YYYY-MM-DD"|null,"tags":[string],"notes":string,"checklist":[string],"project":string|null}`,{modelTier:"default",cache:false});
     if(!r||typeof r!=="object"||Array.isArray(r)||typeof r.title!=="string"||!r.title.trim())throw{code:"invalid_json"};
     const c={title:str(r.title,4000).trim(),notes:typeof r.notes==="string"?str(r.notes,100000):"",tags:Array.isArray(r.tags)?r.tags:[],checklist:Array.isArray(r.checklist)?r.checklist:[],time:okTime(r.time)?r.time:null,deadline:okDate(r.deadline)?r.deadline:null,project:typeof r.project==="string"?r.project:null,
       when:r.when==="today"?{kind:"today"}:r.when==="evening"?{kind:"evening"}:r.when==="someday"?{kind:"someday"}:r.when==="tomorrow"?{kind:"date",date:addDays(today(),1)}:okDate(r.when)?{kind:r.when<=today()?"today":"date",date:r.when}:null};

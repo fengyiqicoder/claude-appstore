@@ -2237,11 +2237,11 @@ const LANGS=["English","Chinese (Simplified)","Chinese (Traditional)","Spanish",
 const TONES=["Professional","Casual","Friendly","Confident","Direct","Persuasive","Academic","Empathetic"];
 const ACTIONS={
   improve:{t:"Improve writing",g:"✦",p:"Rewrite it so it reads clearly and fluently. Keep the meaning, facts and roughly the same length.",tier:"default"},
-  grammar:{t:"Fix spelling & grammar",g:"✓",p:"Fix spelling, grammar and punctuation only. Change as little as possible; keep wording and style.",tier:"quick"},
-  shorten:{t:"Make shorter",g:"−",p:"Make it about half as long. Keep every key point, number and name.",tier:"quick"},
+  grammar:{t:"Fix spelling & grammar",g:"✓",p:"Fix spelling, grammar and punctuation only. Change as little as possible; keep wording and style.",tier:"default"},
+  shorten:{t:"Make shorter",g:"−",p:"Make it about half as long. Keep every key point, number and name.",tier:"default"},
   expand:{t:"Make longer",g:"+",p:"Expand it with more explanation, examples and detail, about 1.5–2× as long. Do not invent facts, figures, quotes or names.",tier:"default"},
-  simplify:{t:"Simplify language",g:"◌",p:"Rewrite it in plain, simple words anyone could follow. Short sentences.",tier:"quick"},
-  bullets:{t:"Turn into bullet points",g:"•",p:"Turn it into a concise bulleted list. Each bullet on its own line starting with \"- \".",tier:"quick",md:true},
+  simplify:{t:"Simplify language",g:"◌",p:"Rewrite it in plain, simple words anyone could follow. Short sentences.",tier:"default"},
+  bullets:{t:"Turn into bullet points",g:"•",p:"Turn it into a concise bulleted list. Each bullet on its own line starting with \"- \".",tier:"default",md:true},
 };
 function docTitleCtx(){return`Document title: ${cur.title}`;}
 // Inline markdown for a leaf (keeps bold/italic/links when translating)
@@ -2445,7 +2445,7 @@ async function translateDoc(lang){
   }finally{endAi();}
   if(!done)return;
   await saveNow();
-  let title=cur.title;try{const t=await sample(`Translate this document title into ${lang}. Output only the title: ${cur.title}`,{modelTier:"quick"});title=t.text.trim().split("\n")[0].replace(/^["“]|["”]$/g,"");}catch{}
+  let title=cur.title;try{const t=await sample(`Translate this document title into ${lang}. Output only the title: ${cur.title}`,{modelTier:"default"});title=t.text.trim().split("\n")[0].replace(/^["“]|["”]$/g,"");}catch{}
   loadDoc({id:uid(),title:`${title} (${trUI(lang)})`,html:clone.innerHTML,css:cur.css,hf:cur.hf,pkg:cur.pkg,source:cur.source});dirty=true;await saveNow();
   toast(failed?`Translated copy created, but ${failed} part${failed>1?"s":""} failed — those stay in the original language.`:`Translated copy created. The original is in Recent.`,null,null,6000);
 }
@@ -4999,7 +4999,7 @@ W4.transPane=function(tab){W4.pane("trans","Translator","⇄",c=>{const to=store
       <div class="foot"><button class="btn" id="trGo">${escH(ZZ("Translate","翻译"))}</button><button class="btn pri" id="trIns">${escH(ZZ("Insert","插入"))}</button></div>`;
     $("trSrc").value=st;$("trSwap").onclick=()=>{const f=$("trFrom").value;if(f==="auto")return;$("trFrom").value=$("trTo").value;$("trTo").value=f;const o=$("trOut").textContent;if(o){$("trSrc").value=o;$("trOut").textContent="";}};
     const run=async()=>{const src=$("trSrc").value.trim();if(!src)return;if(!sample){toast(ZZ("Translation is done by Claude. Open this app in Claude to use it.","翻译由 Claude 完成。请在 Claude 里打开这个 app。"));return;}const ctl=beginAi(ZZ("Translating…","正在翻译…"));if(!ctl)return;$("trOut").textContent="…";
-      try{const r=await sample([{role:"user",content:`Translate the text between the markers ${$("trFrom").value==="auto"?"":"from "+$("trFrom").value+" "}into ${$("trTo").value}. Reply with only the translation, keeping line breaks.\n<<<\n${src.slice(0,20000)}\n>>>`}],{signal:ctl.signal,modelTier:"quick",onText:({text})=>{if($("trOut"))$("trOut").textContent=text;}});if($("trOut"))$("trOut").textContent=(r.text||"").trim();}
+      try{const r=await sample([{role:"user",content:`Translate the text between the markers ${$("trFrom").value==="auto"?"":"from "+$("trFrom").value+" "}into ${$("trTo").value}. Reply with only the translation, keeping line breaks.\n<<<\n${src.slice(0,20000)}\n>>>`}],{signal:ctl.signal,modelTier:"default",onText:({text})=>{if($("trOut"))$("trOut").textContent=text;}});if($("trOut"))$("trOut").textContent=(r.text||"").trim();}
       catch(e){if($("trOut"))$("trOut").textContent="";aiFail(e);}finally{endAi();}};
     $("trGo").onclick=run;$("trIns").onclick=async()=>{if(!$("trOut").textContent.trim()||$("trOut").textContent==="…")await run();const out=$("trOut")?.textContent.trim();if(!out||out==="…")return;if(docMode==="viewing"){viewBlock();return;}page.focus();const s2=getSelection();if(W4.trRange){s2.removeAllRanges();s2.addRange(W4.trRange);}else if(lastRange){s2.removeAllRanges();s2.addRange(lastRange);}cp();document.execCommand("insertText",false,out);afterChange();};
     if(st&&store.get("w4trAuto",true)!==false&&sample)run();};
@@ -5189,7 +5189,7 @@ function wordAt(x,y){let r=null;try{if(document.caretRangeFromPoint)r=document.c
 async function spellSuggest(w){const ig=(store.get("w4dict",[])||[]);if(ig.includes(w.word))return[{t:ZZ("In your personal dictionary","在个人字典中"),fn:()=>{}}];
   const base=[{sep:1},{t:"Ignore All",fn:()=>{const a=store.get("w4dict",[])||[];a.push(w.word);store.set("w4dict",a.slice(-500));toast(ZZ(`“${w.word}” will not be flagged again.`,`“${w.word}”不会再被标记。`));}},{t:"Add to Dictionary",fn:()=>{const a=store.get("w4dict",[])||[];a.push(w.word);store.set("w4dict",a.slice(-500));}}];
   if(!sample)return[{t:ZZ("Suggestions come from Claude. Shift+right-click shows the browser's own spelling menu.","拼写建议由 Claude 提供。按住 Shift 右键可显示浏览器自带的拼写菜单。"),fn:()=>{}},...base];
-  try{const ctl=new AbortController();W4.spCtl=ctl;const res=await sample.json(`Is the word "${w.word.slice(0,60)}" misspelled in this context: "${(w.range.startContainer.data||"").slice(0,300)}"? Reply with only JSON {"misspelled":true|false,"suggestions":["..."]} with up to 4 suggestions, best first.`,{signal:ctl.signal,modelTier:"quick",cache:true});
+  try{const ctl=new AbortController();W4.spCtl=ctl;const res=await sample.json(`Is the word "${w.word.slice(0,60)}" misspelled in this context: "${(w.range.startContainer.data||"").slice(0,300)}"? Reply with only JSON {"misspelled":true|false,"suggestions":["..."]} with up to 4 suggestions, best first.`,{signal:ctl.signal,modelTier:"default",cache:true});
     const sug=res&&Array.isArray(res.suggestions)?res.suggestions.filter(s=>typeof s==="string"&&s&&s!==w.word).slice(0,4):[];
     if(!sug.length||res.misspelled===false)return[{t:ZZ("No spelling suggestions","没有拼写建议"),fn:()=>{}},...base];
     return[...sug.map(s=>({t:s,noI18n:true,cls:"sug",fn:()=>{if(docMode==="viewing"){viewBlock();return;}const s2=getSelection();s2.removeAllRanges();s2.addRange(w.range);cp();document.execCommand("insertText",false,s);afterChange();}})),...base];}
@@ -5521,7 +5521,7 @@ EXTRA_CMDS.w4spell=()=>W4.pane("spell","Spelling & Grammar","abc",c=>{
   if(!sample){$("spCard").innerHTML=`<p class="sub2">${escH(ZZ("Spelling and grammar suggestions come from Claude. Open this app in Claude to check the document; the red underlines from the browser still work.","拼写和语法建议由 Claude 提供。请在 Claude 里打开这个 app 来检查文档；浏览器的红色下划线仍然可用。"))}</p>`;return;}
   const text=leaves().map(l=>ownText(l)).join("\n").slice(0,20000);if(!text.trim()){$("spCard").innerHTML=`<p class="sub2">${escH(ZZ("There is no text to check.","没有可检查的文字。"))}</p>`;return;}
   const ctl=beginAi(ZZ("Checking spelling and grammar…","正在检查拼写和语法…"));if(!ctl)return;
-  sample.json(`Check spelling and grammar in this document text. Reply with only JSON {"issues":[{"text":"<the exact wrong word or short phrase as it appears>","kind":"spelling|grammar","suggestions":["..."],"why":"<under 8 words${window.__ZH?", in Simplified Chinese":""}>"}]} in reading order, at most 40. Do not report style or names.\n\n${text}`,{signal:ctl.signal,modelTier:"quick",cache:false})
+  sample.json(`Check spelling and grammar in this document text. Reply with only JSON {"issues":[{"text":"<the exact wrong word or short phrase as it appears>","kind":"spelling|grammar","suggestions":["..."],"why":"<under 8 words${window.__ZH?", in Simplified Chinese":""}>"}]} in reading order, at most 40. Do not report style or names.\n\n${text}`,{signal:ctl.signal,modelTier:"default",cache:false})
    .then(res=>{const ign=new Set(store.get("w4dict",[])||[]);W4.sp={i:0,list:(res&&Array.isArray(res.issues)?res.issues:[]).filter(x=>x&&typeof x.text==="string"&&x.text&&!ign.has(x.text)).slice(0,40).map(x=>({text:x.text.slice(0,120),kind:x.kind==="grammar"?"grammar":"spelling",sug:(Array.isArray(x.suggestions)?x.suggestions:[]).filter(t=>typeof t==="string").slice(0,4),why:(typeof x.why==="string"?x.why:"").slice(0,80)}))};spDraw();})
    .catch(e=>{if($("spCard"))$("spCard").innerHTML=`<p class="sub2"></p>`;$("spCard")?.querySelector("p")&&($("spCard").querySelector("p").textContent=trUI(errText(e)));})
    .finally(()=>endAi());});

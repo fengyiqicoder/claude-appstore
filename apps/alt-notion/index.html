@@ -3067,8 +3067,8 @@ async function askClaude(q,shown){q=String(q||"").trim();if(!q)return;if(aiBusy)
   const upd=()=>{const box=$("#aimsgs");if(!box)return;const last=box.lastElementChild;const n=msgEl(me);if(last&&last.classList.contains("a"))last.replaceWith(n);else box.append(n);box.scrollTop=box.scrollHeight};
   try{let r;const prompt=agentPrompt(q,hist);
     if(toolsOK){const tools=aiTools(log,refs,label).map(t=>({...t,execute:(i,c)=>{if(ctrl.signal.aborted)throw new Error("stopped");if(t.name==="apply")me.acted=true;const out=t.execute(i,c);upd();return out}}));
-      try{r=await sample(prompt,{tools,signal:ctrl.signal,onText:({text})=>{me.text=text;upd()}})}catch(e){if(e&&e.code==="tools_unavailable"){toolsOK=false}else throw e}}
-    if(!r){const j=await sample.json(prompt+"\n\n## Output\nTools are not available in this window, so you cannot search or read other pages; work from the outline and the open page only. Reply with ONE JSON object and nothing else: {\"reply\": string (your short message to the user), \"ops\": array of operations to apply (may be empty)}.",{signal:ctrl.signal,cache:false});
+      try{r=await sample(prompt,{tools,signal:ctrl.signal,modelTier:"default",onText:({text})=>{me.text=text;upd()}})}catch(e){if(e&&e.code==="tools_unavailable"){toolsOK=false}else throw e}}
+    if(!r){const j=await sample.json(prompt+"\n\n## Output\nTools are not available in this window, so you cannot search or read other pages; work from the outline and the open page only. Reply with ONE JSON object and nothing else: {\"reply\": string (your short message to the user), \"ops\": array of operations to apply (may be empty)}.",{signal:ctrl.signal,modelTier:"default",cache:false});
       if(!j||typeof j!=="object"||Array.isArray(j)||typeof j.reply!=="string"&&!Array.isArray(j.ops))throw {code:"invalid_json"};
       if(Array.isArray(j.ops)&&j.ops.length){me.acted=true;const {res,step}=applyOps(j.ops,refs,label);if(step)log.steps.push(step);me.ops.push(...res);refresh(true)}r={text:typeof j.reply==="string"?j.reply:"",truncated:false}}
     me.text=String(r.text||"").replace(/\{#[A-Za-z0-9_-]{1,64}\}\s?/g,"");me.truncated=!!r.truncated;
@@ -3163,8 +3163,8 @@ function openAIBar(blockId,preset,ids,useSel){closeAIBar();closeIpop();hideFmt()
       if(mode==="gen"&&free&&toolsOK){
         const prompt=agentPrompt(instr,[])+"\n\n## How to answer here\nThe user typed this into the inline AI bar on an empty line of the open page (block "+blockId+"). If they want text written at that spot, reply with ONLY that text in Markdown (no preamble) and do not call apply; the app inserts it there for review. If the request needs changes to existing blocks, other pages, properties or views, use apply, then reply with one short sentence.";
         const tools=aiTools(log,refs,"Ask AI").map(t=>({...t,execute:(i,c)=>{if(st.ctrl.signal.aborted)throw new Error("stopped");if(t.name==="apply"&&!st.toolMode){st.toolMode=true;st.result="";paintDraft();paint()}return t.execute(i,c)}}));
-        try{r=await sample(prompt,{tools,signal:st.ctrl.signal,onText})}catch(e){if(e&&e.code==="tools_unavailable"){toolsOK=false;r=null}else throw e}}
-      if(!r)r=await sample(textPrompt,{signal:st.ctrl.signal,cache:false,onText});
+        try{r=await sample(prompt,{tools,signal:st.ctrl.signal,modelTier:"default",onText})}catch(e){if(e&&e.code==="tools_unavailable"){toolsOK=false;r=null}else throw e}}
+      if(!r)r=await sample(textPrompt,{signal:st.ctrl.signal,modelTier:"default",cache:false,onText});
       if(st.toolMode){st.msg=clean(r.text)}else st.result=clean(r.text);st.trunc=!!r.truncated}
     catch(e){if(e&&e.code==="cancelled"){st.stopped=true;if(e.text&&!st.toolMode)st.result=clean(e.text);else st.result=clean(st.result)}
       else{if(e&&e.text&&e.code!=="refused"&&!st.toolMode)st.result=clean(e.text);else if(!st.toolMode)st.result="";st.err=e&&e.code?aiErr(e):L("Something went wrong. Nothing was changed.");if(!(e&&e.code))console.warn(e)}}
@@ -3207,8 +3207,8 @@ async function translatePage(id,lang){const p=P.get(id);if(!p||p.kind==="db")ret
   const chunks=[];let cur0=[],len=0;for(const b of p.blocks){const md=blocksMd([b],{rich:true});if(len+md.length>6000&&cur0.length){chunks.push(cur0.join("\n\n"));cur0=[];len=0}cur0.push(md);len+=md.length}if(cur0.length)chunks.push(cur0.join("\n\n"));
   const ctrl=new AbortController();aiBusy=ctrl;const prog=progressDlg("Translating…");const stopBtn=h("button.btn",{style:{marginTop:"10px"},onclick:()=>ctrl.abort()},L("Stop"));prog.set(0,"");const mm=MODALS[MODALS.length-1];mm.body.append(stopBtn);
   try{const head="Translate the following into "+lang+". It is Markdown from a notes app: keep every Markdown mark, link target, (page:…) reference, HTML tag, emoji and line structure exactly; translate only the human-readable text. Output only the translation.\n\n";
-    const tr=await sample(head+"<text>\n"+titleOf(p)+"\n</text>",{signal:ctrl.signal,modelTier:"quick"});const title=String(tr.text||"").trim().split("\n")[0].slice(0,300);const parts=[];
-    for(let i=0;i<chunks.length;i++){prog.set((i+.2)/Math.max(1,chunks.length),Lf("Part {i} of {n}",{i:i+1,n:chunks.length}));const r=await sample(head+"<text>\n"+chunks[i]+"\n</text>",{signal:ctrl.signal});if(r.truncated)throw {code:"truncated"};parts.push(String(r.text||"").replace(/^<text>\n?|\n?<\/text>$/g,""))}
+    const tr=await sample(head+"<text>\n"+titleOf(p)+"\n</text>",{signal:ctrl.signal,modelTier:"default"});const title=String(tr.text||"").trim().split("\n")[0].slice(0,300);const parts=[];
+    for(let i=0;i<chunks.length;i++){prog.set((i+.2)/Math.max(1,chunks.length),Lf("Part {i} of {n}",{i:i+1,n:chunks.length}));const r=await sample(head+"<text>\n"+chunks[i]+"\n</text>",{signal:ctrl.signal,modelTier:"default"});if(r.truncated)throw {code:"truncated"};parts.push(String(r.text||"").replace(/^<text>\n?|\n?<\/text>$/g,""))}
     let np;tx("Translate page",()=>{np=mkPage({parent:p.parent,title:title||titleOf(p)+" ("+lang+")",icon:p.icon,cover:p.cover,blocks:aiBlocks(parts.join("\n\n")).filter(b=>b.type!=="page"&&b.type!=="db")});np.order=p.order+.5;const par=p.parent&&P.get(p.parent);if(par&&par.kind==="db"){np.props=JSON.parse(JSON.stringify(p.props||{}))}addPage(np);if(par&&par.kind==="page")M(par.id).blocks.push(mkBlock("page",{page:np.id}))});
     prog.close();go(np.id);toast(L("Translation saved as a new page"),L("Undo"),undo)}
   catch(e){prog.close();toast(e&&e.code==="truncated"?L("The translation was cut off, so no page was created. Try a shorter page."):(e&&e.code==="cancelled"?L("Stopped. No page was created."):aiErr(e)))}
@@ -3227,7 +3227,7 @@ function aiFill(db,def,view,preset){if(!sample){toast(NOAI());return}const ta=h(
           "\nValue format: "+({number:"a number",checkbox:"true or false",date:'"YYYY-MM-DD"',multi_select:"an array of option names",select:"an option name",status:"an option name"}[df.type]||"a short string")+
           "\nInstruction: "+ta.value.trim()+(ZH?"\nWrite text values in the language of the row's own content.":"")+"\n\nRows:\n"+JSON.stringify(batch.map(r=>{const ob={id:r.id,title:r.title};for(const x of d.schema)if(x.id!==df.id&&x.type!=="title"){const t=propText(d,r,x,true);if(t)ob[x.name]=t.slice(0,200)}const c=pageText(r,700).trim();if(c)ob.content=c;return ob}))+
           "\n\nReply with ONE JSON object mapping each row id to its value, for example {\"<row id>\": <value>}. Use null when you cannot tell. No other text.";
-        const j=await sample.json(prompt,{signal:ctrl.signal,cache:false});if(!j||typeof j!=="object"||Array.isArray(j))throw {code:"invalid_json"};
+        const j=await sample.json(prompt,{signal:ctrl.signal,modelTier:"default",cache:false});if(!j||typeof j!=="object"||Array.isArray(j))throw {code:"invalid_json"};
         for(const r of batch){if(!(r.id in j)||j[r.id]==null)continue;got.set(r.id,j[r.id])}}}
     catch(e){err=e&&e.code?aiErr(e):L("Something went wrong.");if(!(e&&e.code))console.warn(e)}
     let n=0;if(got.size){tx("AI autofill",()=>{const dd=M(db.id);const dfx=dd.schema.find(x=>x.id===def.id);const strict=hasOpts(dfx.type)&&dfx.options.length>0;for(const [rid,val] of got){if(!P.has(rid))continue;
