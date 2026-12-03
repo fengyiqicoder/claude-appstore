@@ -849,7 +849,15 @@
   "The shape library could not load (offline?), so this boolean shows the shapes combined until it can load.": "形状库未能加载（离线？），在能加载之前布尔运算只显示合并后的形状。",
   "Flow 1": "流程 1",
   "Opening Figma files is not available in this version. Use SVG or images.": "此版本暂不支持打开 Figma 文件。请使用 SVG 或图片。",
-  "No files yet. Create a design file or import a .json, SVG or image file.": "还没有文件。新建设计文件，或导入 .json、SVG 或图片文件。"
+  "No files yet. Create a design file or import a .json, SVG or image file.": "还没有文件。新建设计文件，或导入 .json、SVG 或图片文件。",
+  "Claude couldn't take one of the attached images. Try a PNG or JPEG under 20 MB.": "Claude 收不了其中一张附加的图片。请换成 20 MB 以内的 PNG 或 JPEG。",
+  "Claude can't see images in this window. Remove the images and send again.": "这个窗口里 Claude 看不了图片。请移除图片后再发送。",
+  "None of the attached files can be read. Remove them or attach other files.": "附加的文件都读不了。请移除后换别的文件。",
+  "None of the attached files could be read, so nothing was sent.": "附加的文件都没能读取，所以没有发送。",
+  "Attach files": "添加文件",
+  "Attached files": "已添加的文件",
+  "Drop files for Claude to read": "松开，把文件交给 Claude 读",
+  "Summarize the attached files.": "总结一下附件里的文件。"
  },
  "patterns": [],
  "skip": ".ln, .pn, .pname, #ted, .msg, .nm, #fileName, .ctxchip, #varsView td, #layers, #pages"
