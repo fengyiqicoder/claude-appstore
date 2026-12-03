@@ -47,6 +47,13 @@ for a in reversed(page_data["apps"]):
         a["ashots"] = a.get("ashots", a["shots"]) - 1; total -= 1
 art_files = {f"shots/{a['id']}/{i}.webp": f"docs/shots/{a['id']}/{i}.webp"
              for a in page_data["apps"] for i in range(1, a.get("ashots", a["shots"]) + 1)}
+# Pictures for the "How to install" steps (docs/shots/guide): 2.webp and 2-zh.webp (the store), 3, 4, 5 (from the
+# owner's screen recording). The page asks for these exact names.
+GUIDE = ["2", "2-zh", "3", "4", "5"]
+for n in GUIDE:
+    if not (ROOT / f"docs/shots/guide/{n}.webp").exists():
+        raise SystemExit(f"missing docs/shots/guide/{n}.webp")
+    art_files[f"shots/guide/{n}.webp"] = f"docs/shots/guide/{n}.webp"
 
 tpl = (ROOT / "site/template.html").read_text()
 start, end = tpl.index("/*APPS_DATA*/"), tpl.index("/*END*/") + len("/*END*/")
@@ -148,4 +155,4 @@ From the [help center guide](https://support.claude.com/en/articles/18516354-ins
 art = (ROOT / "data/artifact_url.txt")
 readme = readme.replace("ARTIFACT_URL", art.read_text().strip() if art.exists() else STORE)
 (ROOT / "README.md").write_text(readme)
-print(f"built: {len(page_data['apps'])} apps on the page and in README ({len(data['apps'])} kept in apps.json), {today}, {len(art_files)} artifact screenshot files")
+print(f"built: {len(page_data['apps'])} apps on the page and in README ({len(data['apps'])} kept in apps.json), {today}, {len(art_files)} artifact image files")
