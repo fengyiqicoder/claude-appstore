@@ -956,11 +956,11 @@ body.pwhomev #top :is(button,span,input){color:#fff}
 /* QA r2: a collapsed group opened in a very narrow window never runs past the window edge (galleries wrap) */
 .pwm.pwgroupop{max-width:calc(100vw - 20px)}.pwm.pwgroupop .rgb{flex-wrap:wrap}.pwm.pwgroupop .pwgal{flex-wrap:wrap;max-width:calc(100vw - 40px);height:auto}
 
-/* AskAttach v1 (attach files to Ask Claude). Tokens: --aa-* override, else the app's --accent/--line/--fg/--muted/--bg/--panel/--danger. */
-.aa-panel{--aa-acc:var(--aa-accent,var(--accent,#2563eb));--aa-soft:var(--aa-accent-soft,var(--accent-soft,rgba(37,99,235,.1)));--aa-ln:var(--aa-line,var(--line,#d9d9de));--aa-fg:var(--aa-text,var(--fg,#1d1d1f));--aa-mu:var(--aa-muted,var(--muted,#6e6e73));--aa-bg:var(--aa-chip-bg,var(--bg,#f5f5f7));--aa-pn:var(--aa-panel,var(--panel,#fff));--aa-bad:var(--aa-danger,var(--danger,#d93025))}
+/* AskAttach v1 (attach files to Ask Claude). Ask Claude's own colours are clay (apps/ASK_ATTACH.md; --ask-clay-* from ask-entry.css); --aa-* override; neutrals from the app's --line/--fg/--muted/--bg/--panel/--danger. */
+.aa-panel{--aa-acc:var(--aa-accent,var(--ask-clay-fg,#C2603F));--aa-soft:var(--aa-accent-soft,rgba(217,119,87,.10));--aa-solid:var(--ask-clay-solid,#D97757);--aa-ln:var(--aa-line,var(--line,#d9d9de));--aa-fg:var(--aa-text,var(--fg,#1d1d1f));--aa-mu:var(--aa-muted,var(--muted,#6e6e73));--aa-bg:var(--aa-chip-bg,var(--bg,#f5f5f7));--aa-pn:var(--aa-panel,var(--panel,#fff));--aa-bad:var(--aa-danger,var(--danger,#d93025))}
 .aa-clip{flex:none;align-self:flex-end;width:34px;height:34px;display:inline-grid;place-items:center;border:1px solid transparent;background:transparent;color:var(--aa-mu);border-radius:8px;cursor:pointer;padding:0}
 .aa-clip:hover{background:var(--hover,rgba(0,0,0,.05));color:var(--aa-fg)}
-.aa-clip:focus-visible{outline:2px solid var(--aa-acc);outline-offset:1px}
+.aa-clip:focus-visible{outline:2px solid var(--aa-solid);outline-offset:1px}
 .aa-clip svg,.aa-chip svg,.aa-schip svg,.aa-dropin svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .aa-clip svg{width:18px;height:18px}
 .aa-tray{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 0;border-top:1px solid var(--aa-ln);max-height:min(38vh,260px);overflow:auto;min-width:0}
@@ -973,7 +973,7 @@ body.pwhomev #top :is(button,span,input){color:#fff}
 .aa-x{width:22px;height:22px;display:grid;place-items:center;border:0;background:transparent;color:var(--aa-mu);border-radius:6px;cursor:pointer;padding:0}
 .aa-x svg{width:13px;height:13px;stroke-width:2}
 .aa-x:hover{background:var(--hover,rgba(0,0,0,.06));color:var(--aa-fg)}
-.aa-x:focus-visible{outline:2px solid var(--aa-acc);outline-offset:0}
+.aa-x:focus-visible{outline:2px solid var(--aa-solid);outline-offset:0}
 .aa-chip.err{border-color:color-mix(in srgb,var(--aa-bad) 45%,var(--aa-ln));width:100%}
 .aa-chip.err .aa-ic,.aa-chip.err .aa-st{color:var(--aa-bad)}
 .aa-chip.err .aa-nm{max-width:none}
@@ -982,17 +982,21 @@ body.pwhomev #top :is(button,span,input){color:#fff}
 @keyframes aa-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.aa-spin{animation-duration:3s}}
 .aa-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.aa-drop{position:absolute;inset:6px;z-index:30;display:grid;place-items:center;border:2px dashed var(--aa-acc);border-radius:12px;background:color-mix(in srgb,var(--aa-pn) 86%,var(--aa-acc));pointer-events:none}
+.aa-drop{position:absolute;inset:6px;z-index:30;display:grid;place-items:center;border:2px dashed var(--aa-solid);border-radius:12px;background:linear-gradient(var(--aa-soft),var(--aa-soft)),var(--aa-pn);pointer-events:none}
 .aa-dropin{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:16px;color:var(--aa-fg);max-width:260px}
 .aa-dropin svg{width:30px;height:30px;color:var(--aa-acc)}
 .aa-dropin b{font-size:14px}
 .aa-dropin span{font-size:12px;color:var(--aa-mu)}
 .aa-sent{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .aa-sent:first-child{margin-top:0}
-.aa-schip{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 7px 2px 5px;border-radius:6px;background:color-mix(in srgb,var(--aa-pn) 70%,transparent);border:1px solid color-mix(in srgb,var(--aa-acc) 25%,transparent);font-size:11.5px;line-height:1.4;color:var(--aa-fg)}
+.aa-schip{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 7px 2px 5px;border-radius:6px;background:color-mix(in srgb,var(--aa-pn) 70%,transparent);border:1px solid rgba(217,119,87,.35);font-size:11.5px;line-height:1.4;color:var(--aa-fg)}
 .aa-schip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .aa-schip svg{width:13px;height:13px;flex:none;color:var(--aa-acc)}
 @media (max-width:520px){.aa-nm,.aa-st{max-width:140px}}
+/* the person's message tint and composer focus, for apps that let the module style them: add .aa-me to the bubble */
+.aa-panel{--aa-me:rgba(217,119,87,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .aa-panel{--aa-me:rgba(217,119,87,.20)}}
+:root[data-theme="dark"] .aa-panel{--aa-me:rgba(217,119,87,.20)}
 
 /* AskEntry v1: the one Ask Claude entry (top-right, last control of the top bar), clay colours. Use these values unchanged. */
 :root{--ask-clay-fg:#C2603F;--ask-clay-bg:rgba(217,119,87,.14);--ask-clay-hover:rgba(217,119,87,.22);--ask-clay-solid:#D97757}
@@ -1019,6 +1023,12 @@ svg.i-spark,svg.i-designer{color:var(--ask-clay-fg)}
 .rb.ai svg.i-designer,.rb.ai svg.i-spark{stroke:none}
 .aa-clip.ask-clay-icon:hover{background:var(--ask-clay-bg)}
 .ask-clay-send:hover{filter:brightness(1.06)}
+/* inside the Ask Claude pane everything that is Ask Claude's own is clay (owner 2026-12-03): title + icon, the person's bubble, focus ring, links */
+#ask .askt{color:var(--ask-clay-fg)}
+#ask .askt .ask-entry-ic{stroke:none;fill:currentColor}
+#ask .am.u{background:var(--aa-me,rgba(217,119,87,.12))}
+#ask .askin textarea:focus{border-color:var(--ask-clay-solid);box-shadow:0 0 0 2px rgba(217,119,87,.22)}
+#askLog a{color:var(--ask-clay-fg)}
 
 </style>
 
@@ -7108,17 +7118,19 @@ function mount(o){
   (o.sendButton&&o.sendButton.parentNode===composer?composer.insertBefore(btn,o.sendButton):composer.appendChild(btn));composer.appendChild(pick);
   composer.parentNode.insertBefore(tray,composer);composer.parentNode.insertBefore(live,composer);panel.appendChild(over);
   composer.classList.add("aa-composer");panel.classList.add("aa-panel");if(getComputedStyle(panel).position==="static")panel.style.position="relative";
-  function texts(){const l=T("attach");btn.title=l;btn.setAttribute("aria-label",l);over.innerHTML=`<div class="aa-dropin">${svg("clip")}<b>${esc(T("drop"))}</b><span>${esc(T("dropSub"))}</span></div>`}
+  function texts(){const l=T("attach");btn.title=l;btn.setAttribute("aria-label",l)}
+  /* the drop state is filled only while shown, so its words never sit hidden in the page text */
+  const showOver=()=>{if(over.hidden){over.innerHTML=`<div class="aa-dropin">${svg("clip")}<b>${esc(T("drop"))}</b><span>${esc(T("dropSub"))}</span></div>`;over.hidden=false}};const hideOver=()=>{over.hidden=true;over.textContent=""};
   texts();
   btn.addEventListener("click",()=>{pick.value="";pick.click()});
   pick.addEventListener("change",()=>{add([...pick.files]);pick.value="";input.focus()});
   /* drop on the panel: ours; never reaches the app's own window drop */
   const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes("Files");
-  panel.addEventListener("dragenter",e=>{if(!hasFiles(e))return;e.preventDefault();e.stopPropagation();dragDepth++;over.hidden=false});
-  panel.addEventListener("dragover",e=>{if(!hasFiles(e))return;e.preventDefault();e.stopPropagation();e.dataTransfer.dropEffect="copy";over.hidden=false});
-  panel.addEventListener("dragleave",e=>{if(!hasFiles(e))return;e.stopPropagation();dragDepth=Math.max(0,dragDepth-1);if(!dragDepth||!panel.contains(e.relatedTarget))over.hidden=true,dragDepth=0});
-  panel.addEventListener("drop",e=>{if(!hasFiles(e))return;e.preventDefault();e.stopPropagation();dragDepth=0;over.hidden=true;add([...e.dataTransfer.files]);input.focus()});
-  addEventListener("dragend",()=>{dragDepth=0;over.hidden=true});addEventListener("drop",()=>{dragDepth=0;over.hidden=true},true);
+  panel.addEventListener("dragenter",e=>{if(!hasFiles(e))return;e.preventDefault();e.stopPropagation();dragDepth++;showOver()});
+  panel.addEventListener("dragover",e=>{if(!hasFiles(e))return;e.preventDefault();e.stopPropagation();e.dataTransfer.dropEffect="copy";showOver()});
+  panel.addEventListener("dragleave",e=>{if(!hasFiles(e))return;e.stopPropagation();dragDepth=Math.max(0,dragDepth-1);if(!dragDepth||!panel.contains(e.relatedTarget)){hideOver();dragDepth=0}});
+  panel.addEventListener("drop",e=>{if(!hasFiles(e))return;e.preventDefault();e.stopPropagation();dragDepth=0;hideOver();add([...e.dataTransfer.files]);input.focus()});
+  addEventListener("dragend",()=>{dragDepth=0;hideOver()});addEventListener("drop",()=>{dragDepth=0;hideOver()},true);
   /* paste files / images into the composer */
   input.addEventListener("paste",e=>{const fl=[...(e.clipboardData?.files||[])];const it=[...(e.clipboardData?.items||[])].filter(x=>x.kind==="file").map(x=>x.getAsFile()).filter(Boolean);const got=fl.length?fl:it;
     if(!got.length)return;e.preventDefault();e.stopPropagation();add(got.map((f,i)=>f.name&&f.name!=="image.png"?f:new File([f],pasteName(f,i),{type:f.type})))});
@@ -7131,7 +7143,8 @@ function mount(o){
   btn.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.stopPropagation()}});
 
   function limits(){if(!limitsP)limitsP=Promise.resolve().then(()=>o.limits?o.limits():null).catch(()=>null);return limitsP}
-  async function imageCap(){const l=await limits();const im=l&&l.images;capVal=im?Math.max(0,Math.min(C.maxImages,im.maxCount||C.maxImages)):0;return capVal}
+  async function imageCap(){const l=await limits();const im=l&&l.images;const rsv=o.reserveImages?Math.max(0,+o.reserveImages()||0):0; /* images the app itself sends with each request (e.g. the open photo) */
+    capVal=im?Math.max(0,Math.min(C.maxImages,(im.maxCount||C.maxImages)-rsv)):0;return capVal}
   /* final guard, in file order: never more images than the cap */
   function enforce(){if(capVal==null)return;let n=0;for(const f of files){if(f.state!=="ready"||!f.images)continue;const left=capVal-n;
       if(f.kind==="image"){if(left<1)fail(f,T("imgMax",{n:capVal}),"imgMax");else n++}
@@ -7220,7 +7233,7 @@ function mount(o){
     async compose(turn,opt={}){if(turn)await turn.ready;const B=opt.budget||C.budget;const nn=nonce();
       const cur=turn?turn.files.filter(f=>f.state==="ready"):[];const curT=cur.filter(f=>f.doc&&f.doc.groups);
       const P=plans(curT,B);let used=P.reduce((a,x)=>a+x.p.groups.reduce((s,y)=>s+bytes(y.k?y.g.units.slice(0,y.k).join(y.g.sep||"\n"):(y.partial||"")),0),0);
-      const images=[];const imgNames=[];for(const f of cur)if(f.images&&f.images.length){for(const b of f.images){images.push(b)}imgNames.push(f.doc.scanned?`${f.name} (pages 1–${f.doc.meta.imgPages} of ${f.doc.meta.pages} as images)`:f.name)}
+      const capNow=cur.some(f=>f.images&&f.images.length)?await imageCap():0;const images=[];const imgNames=[];for(const f of cur)if(f.images&&f.images.length&&images.length+f.images.length<=capNow){for(const b of f.images){images.push(b)}imgNames.push(f.doc.scanned?`${f.name} (pages 1–${f.doc.meta.imgPages} of ${f.doc.meta.pages} as images)`:f.name)}
       const failed=turn?turn.files.filter(f=>f.state==="error"):[];
       const sections=[];let i=0;const total=cur.length;
       for(const f of cur){i++;if(f.doc.groups){const p=P.find(x=>x.f===f).p;sections.push(`<<<FILE ${i} of ${total} [${nn}] "${f.name}" | ${kindLabel(f)} | ${noteFor(f,p)}>>>\n${bodyFor(f,p)}\n<<<END FILE ${i} [${nn}]>>>`)}
