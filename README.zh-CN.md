@@ -86,6 +86,8 @@ Claude 的 Mac 和 Windows 桌面端可以把工件变成真正的 app，有自�
 2. 在[商店](https://claudeappstore.000ooo.ooo/zh/)里挑一个 app，点**获取**。
 3. 浏览器问要不要打开 Claude，选允许。
 4. app 在 Claude 里打开后，点右上角的**分享**，再选**创建副本**。
+
+   <img src="docs/shots/guide/copy.webp" width="520" alt="Claude 里点开分享菜单，里面有创建副本按钮">
 5. 在你的副本里点**安装为 app** 并确认。
 6. 在 Mac 的程序坞或启动台、Windows 的开始菜单里打开它。
 

@@ -86,6 +86,8 @@ Claude for Mac and Windows can turn an artifact into a real app with its own win
 2. In [the store](https://claudeappstore.000ooo.ooo), pick an app and click **Get**.
 3. Your browser asks to open Claude: allow it.
 4. The app opens in Claude. Click **Share** at the top right, then **Create a copy**.
+
+   <img src="docs/shots/guide/copy.webp" width="520" alt="The Share menu in Claude with a Create a copy button (shown in Chinese)">
 5. In your copy, click **Install as app** and confirm.
 6. Open it from the Dock or Launchpad on a Mac, or the Start menu on Windows.
 

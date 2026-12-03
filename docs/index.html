@@ -307,7 +307,7 @@ function li(x,sec){return `<a class="li" href="${esc(x.url)}" target="_blank" re
 function gallery(a){const n=shotCount(a);if(!n)return "";
   return `<section class="gal" aria-label="${t("Screenshots","截图")}"><div class="gtrack">${Array.from({length:n},(_,i)=>`<button type="button" class="shot" data-lb="${i}" aria-label="${esc(t(`Enlarge screenshot ${i+1}`,`放大截图 ${i+1}`))}"><img src="${shotSrc(a,i+1)}" alt="${esc(shotAlt(a,i+1))}" ${i?'loading="lazy" ':''}decoding="async" width="1280" height="800"></button>`).join("")}</div>${n>1?`<button type="button" class="gnav prev" aria-label="${t("Previous screenshot","上一张")}" disabled>‹</button><button type="button" class="gnav next" aria-label="${t("Next screenshot","下一张")}">›</button>`:""}</section>`}
 function guides(){
-  const GH={2:800,"2-zh":800,3:525,4:648,5:788}; // picture heights at 1280 wide
+  const GH={2:800,"2-zh":800,3:525,4:648,5:788,copy:628}; // picture heights at 1280 wide
   const img=(n,alt)=>`<button type="button" class="shot" data-gl aria-label="${esc(t("Enlarge picture","放大图片"))}"><img src="${SITE?"/":""}shots/guide/${n}.webp" alt="${esc(alt)}" loading="lazy" decoding="async" width="1280" height="${GH[n]}"></button>`;
   const steps=[
     [t("Get Claude for Mac or Windows and sign in.","下载 Claude for Mac 或 Windows，并登录。"),
@@ -321,7 +321,7 @@ function guides(){
      img(3,t("Step 3: Chrome asks “Open Claude?” with Cancel and Open Claude","第 3 步：Chrome 弹出“Open Claude?”，有 Cancel 和 Open Claude 两个按钮"))],
     [t("The app opens in Claude. Make your own copy first.","app 在 Claude 里打开后，先创建一份自己的副本。"),
      t("Click Share at the top right, then create a copy. Ask Claude only works in a copy that belongs to you; in the shared original it is switched off.","点右上角的「分享」，再选「创建副本」。只有属于你自己的副本才能用 Ask Claude，在别人分享的原件里它是关着的。"),
-     `<div class="gplat" aria-hidden="true"><span>${t("Share","分享")}</span><span>${t("Create a copy","创建副本")}</span></div>`],
+     img("copy",t("Step 4: the Share menu in Claude, open, with a Create a copy button (shown in Chinese)","第 4 步：Claude 里点开「分享」菜单，里面有「创建副本」按钮"))],
     [t("In your copy, click Install as app, then confirm.","在你的副本里点「安装为 app」并确认。"),
      t("Use Install as app at the top right, or Install in the prompt that appears.","可以用右上角的「Install as app」，也可以点弹出提示里的「Install」。"),
      img(4,t("Step 5: Claude asks to install the app, with Install and Not now","第 5 步：Claude 询问是否安装为 app，有 Install 和 Not now"))],

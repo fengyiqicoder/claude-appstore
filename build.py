@@ -49,7 +49,7 @@ art_files = {f"shots/{a['id']}/{i}.webp": f"docs/shots/{a['id']}/{i}.webp"
              for a in page_data["apps"] for i in range(1, a.get("ashots", a["shots"]) + 1)}
 # Pictures for the "How to install" steps (docs/shots/guide): 2.webp and 2-zh.webp (the store), 3, 4, 5 (from the
 # owner's screen recording). The page asks for these exact names.
-GUIDE = ["2", "2-zh", "3", "4", "5"]
+GUIDE = ["2", "2-zh", "3", "4", "5", "copy"]
 for n in GUIDE:
     if not (ROOT / f"docs/shots/guide/{n}.webp").exists():
         raise SystemExit(f"missing docs/shots/guide/{n}.webp")
@@ -157,6 +157,8 @@ Claude for Mac and Windows can turn an artifact into a real app with its own win
 2. In [the store]({STORE}), pick an app and click **Get**.
 3. Your browser asks to open Claude: allow it.
 4. The app opens in Claude. Click **Share** at the top right, then **Create a copy**.
+
+   <img src="docs/shots/guide/copy.webp" width="520" alt="The Share menu in Claude with a Create a copy button (shown in Chinese)">
 5. In your copy, click **Install as app** and confirm.
 6. Open it from the Dock or Launchpad on a Mac, or the Start menu on Windows.
 
@@ -232,6 +234,8 @@ Claude 的 Mac 和 Windows 桌面端可以把工件变成真正的 app，有自�
 2. 在[商店]({STORE}/zh/)里挑一个 app，点**获取**。
 3. 浏览器问要不要打开 Claude，选允许。
 4. app 在 Claude 里打开后，点右上角的**分享**，再选**创建副本**。
+
+   <img src="docs/shots/guide/copy.webp" width="520" alt="Claude 里点开分享菜单，里面有创建副本按钮">
 5. 在你的副本里点**安装为 app** 并确认。
 6. 在 Mac 的程序坞或启动台、Windows 的开始菜单里打开它。
 
