@@ -287,7 +287,7 @@ function cell(a){
 }
 function grid(list){return list.length?`<div class="results">${list.map(cell).join("")}</div>`:`<p class="empty">${t("Nothing here yet.","这里还没有 app。")}</p>`}
 function discover(){
-  return `<div><h1>${t("The free app store that runs on Claude.","跑在 Claude 上的免费应用商店。")}</h1><p class="lede">${t(`Free AI alternatives to the apps you pay for. They run on your own Claude plan and install on your Mac or Windows: open one in Claude Desktop, then choose <b>Install as app</b>.`,`你正在付费的那些软件的免费 AI 替代。它们跑在你自己的 Claude 套餐上，能装到 Mac 或 Windows：在 Claude 桌面端打开，然后选<b>安装为 app</b>。`)}</p></div>
+  return `<div><h1>${t("The free app store that runs on Claude.","一个建在 Claude 上的免费应用商店")}</h1><p class="lede">${t(`Free AI alternatives to the apps you pay for. They run on your own Claude plan and install on your Mac or Windows: open one in Claude Desktop, then choose <b>Install as app</b>.`,`你正在付费的那些软件的免费 AI 替代。它们跑在你自己的 Claude 套餐上，能装到 Mac 或 Windows：在 Claude 桌面端打开，然后选<b>安装为 app</b>。`)}</p></div>
   ${grid(DATA.apps)}`;
 }
 function li(x,sec){return `<a class="li" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(LX(sec,x,"title"))}</b><span>${esc(LX(sec,x,"note"))}</span></a>`}
