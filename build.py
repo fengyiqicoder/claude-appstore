@@ -99,11 +99,147 @@ def site_head(lang):
 <style>:root{{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);height:100%}}[hidden]{{display:none!important}}</style>
 </head><body>
 """
+# Alternative pages (generated further down) live at /free-<slug>-alternative/ and /zh/free-<slug>-alternative/.
+# The home pages get a plain list of links to them below the store, outside the JS app, so crawlers find them.
+ALT_SLUGS = {"alt-notion": "notion", "document-editor": "word", "spreadsheet": "excel", "slide-maker": "powerpoint",
+             "pdf-editor": "acrobat", "alt-things": "things", "alt-figma": "figma", "photo-editor": None,
+             "whiteboard": "miro", "mind-map": "xmind"}  # None: no single product, page is /free-photo-editor/
+import html as _html
+esc = lambda s: _html.escape(str(s), quote=True)
+def alt_path(a, zh):
+    s = ALT_SLUGS[a["id"]]
+    return ("/zh/" if zh else "/") + (f"free-{s}-alternative/" if s else "free-photo-editor/")
+def alt_label(a, zh):
+    s, t = ALT_SLUGS[a["id"]], a["target"]
+    if zh: return f"免费的 {t} 替代品" if s else "免费修图工具"
+    return f"Free {t} alternative" if s else "Free photo editor"
+def alt_nav(zh):
+    items = "".join(f'<li><a href="{alt_path(a, zh)}">{esc(alt_label(a, zh))}</a></li>' for a in page_data["apps"])
+    return (f'<nav class="altnav" aria-label="{"免费替代品" if zh else "Alternatives"}"><b>{"免费替代品" if zh else "Alternatives"}</b><ul>{items}</ul></nav>'
+            '<style>.altnav{padding:18px 24px 28px;font:12.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;'
+            'color:var(--muted,#6B6A64);border-top:1px solid var(--line,#E3DFD3);background:var(--bg,#FAF9F5)}'
+            '.altnav b{font-weight:600;margin-right:8px}.altnav ul{display:inline;list-style:none;margin:0;padding:0}'
+            '.altnav li{display:inline;margin-right:14px}.altnav a{color:inherit}</style>')
+
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs/zh").mkdir(exist_ok=True)
-(ROOT / "docs/index.html").write_text(site_head("en") + site_page.replace("/*LANG*/null", '"en"') + "\n</body></html>\n")
-(ROOT / "docs/zh/index.html").write_text(site_head("zh") + site_page.replace("/*LANG*/null", '"zh"') + "\n</body></html>\n")
+(ROOT / "docs/index.html").write_text(site_head("en") + site_page.replace("/*LANG*/null", '"en"') + "\n" + alt_nav(False) + "\n</body></html>\n")
+(ROOT / "docs/zh/index.html").write_text(site_head("zh") + site_page.replace("/*LANG*/null", '"zh"') + "\n" + alt_nav(True) + "\n</body></html>\n")
 (ROOT / "docs/CNAME").write_text("claudeappstore.000ooo.ooo\n")
+
+# ---------------------------------------------------------------------------------------------------------------
+# Alternative pages: one static SEO page per store app, English and Chinese, plus sitemap.xml and robots.txt.
+# Plain HTML + inline CSS, no JS, no external requests.
+# ---------------------------------------------------------------------------------------------------------------
+try:
+    from PIL import Image
+    def img_size(p):
+        with Image.open(p) as im: return im.size
+except ImportError:
+    img_size = lambda p: None
+ALT_CSS = """:root{--bg:#FAF9F5;--fg:#141413;--muted:#6B6A64;--line:#E3DFD3;--accent:#B9532F;--card:#F4F1EA;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#262624;--fg:#FAF9F5;--muted:#A6A39A;--line:#3A3935;--accent:#E08A6A;--card:#2E2D2A}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif}
+main,header,footer{max-width:820px;margin:0 auto;padding:0 22px}header{padding-top:22px;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+a{color:var(--accent)}header a{color:var(--muted);text-decoration:none}header a:hover{color:var(--fg)}
+h1,h2{font-family:"Source Serif 4","Iowan Old Style","Charter",Georgia,"Songti SC","Noto Serif SC",serif;font-weight:600;line-height:1.2}
+h1{font-size:clamp(30px,5vw,42px);margin:56px 0 18px}h2{font-size:24px;margin:56px 0 14px}
+.sub{color:var(--muted);margin:0 0 6px}.cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin:28px 0 40px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:11px 22px;border-radius:999px}
+@media (prefers-color-scheme:dark){.btn{color:#141413}}
+.shots img{display:block;width:100%;height:auto;margin:0 0 20px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+ol,ul{padding-left:22px}li{margin:6px 0}.others{columns:2;column-gap:28px}@media (max-width:560px){.others{columns:1}}
+footer{margin-top:64px;padding-top:22px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}"""
+ALT_TEXT = {
+    False: dict(h1="Free {t} alternative that runs in Claude", h1n="Free photo editor that runs in Claude",
+                open="Open in Claude", src="Source on GitHub", store="Claude AppStore", lang="中文",
+                shot="Screenshot {i} of {n}, {name} running in Claude",
+                how="How to install", steps=["Open the link in Claude for Mac or Windows.",
+                     "Click Share at the top right and create a copy. Ask Claude only works in your own copy.",
+                     "In your copy, choose Install as app."],
+                cost="What it costs", costs=["Free and open source.", "The AI runs on the Claude plan you already have.",
+                     "No extra subscription, no new account and no API key."],
+                other="Other free alternatives",
+                disc="An independent project. Not affiliated with, endorsed by or connected to Anthropic, Microsoft, Adobe, Notion, Cultured Code, Figma, Miro, Xmind or any other company named here. Product names are used only to say what each app is an alternative to. No original logos or artwork are used.",
+                back="All apps in Claude AppStore"),
+    True: dict(h1="免费的 {t} 替代品，在 Claude 里运行", h1n="免费修图工具，在 Claude 里运行",
+               open="在 Claude 里打开", src="GitHub 上的源码", store="Claude AppStore", lang="English",
+               shot="{name} 在 Claude 里运行的截图（第 {i} 张，共 {n} 张）",
+               how="怎么安装", steps=["在 Claude 的 Mac 或 Windows 桌面端打开链接。",
+                    "点右上角的分享，再选创建副本。Ask Claude 只在你自己的副本里能用。",
+                    "在你的副本里选安装为 app。"],
+               cost="要花多少钱", costs=["免费，开源。", "AI 用的是你已有的 Claude 套餐。", "不用额外订阅，不用新注册账号，不用 API key。"],
+               other="其他免费替代品",
+               disc="这是一个独立项目，与 Anthropic、Microsoft、Adobe、Notion、Cultured Code、Figma、Miro、Xmind 以及文中提到的其他公司都没有关联，也没有得到它们的认可。提到产品名只是为了说明每个 app 替代的是什么。没有使用任何原厂 logo 或图片。",
+               back="Claude AppStore 里的全部 app")}
+ALT_CATEGORY = {"alt-figma": "DesignApplication", "photo-editor": "MultimediaApplication", "whiteboard": "DesignApplication"}
+def clip(s, n=155):
+    if len(s) <= n: return s
+    cut = s[:n - 1]; sp = max(cut.rfind(c) for c in " ，、；。")
+    return (cut[:sp] if sp > n * 0.6 else cut).rstrip(" ,.;:，。；：") + "…"
+def alt_page(a, zh):
+    T, z = ALT_TEXT[zh], ZH["apps"].get(a["id"], {}) if zh else {}
+    name, sub, desc = z.get("name", a["name"]), z.get("subtitle", a["subtitle"]), z.get("desc", a["desc"])
+    h1 = T["h1"].format(t=a["target"]) if ALT_SLUGS[a["id"]] else T["h1n"]
+    url, other_url = STORE + alt_path(a, zh), STORE + alt_path(a, not zh)
+    en_url, zh_url = (other_url, url) if zh else (url, other_url)
+    title = f"{h1} | Claude AppStore"
+    meta = clip(f"{sub}{'。' if zh else '. '}{desc}")
+    og_img = f"{STORE}/shots/{a['id']}/1.webp"
+    shots = []
+    for i in range(1, a["shots"] + 1):
+        sz = img_size(ROOT / f"docs/shots/{a['id']}/{i}.webp")
+        wh = f' width="{sz[0]}" height="{sz[1]}"' if sz else ""
+        shots.append(f'<img src="/shots/{a["id"]}/{i}.webp"{wh} alt="{esc(T["shot"].format(i=i, n=a["shots"], name=name))}"'
+                     + ('' if i == 1 else ' loading="lazy"') + ' decoding="async">')
+    others = "".join(f'<li><a href="{alt_path(o, zh)}">{esc(alt_label(o, zh))}</a></li>'
+                     for o in page_data["apps"] if o["id"] != a["id"])
+    ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name, "description": desc,
+          "url": url, "image": og_img, "applicationCategory": ALT_CATEGORY.get(a["id"], "BusinessApplication"),
+          "operatingSystem": "macOS, Windows", "isAccessibleForFree": True,
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+    ld = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+    li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
+    return f"""<!doctype html>
+<html lang="{'zh-CN' if zh else 'en'}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(meta)}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><link rel="alternate" hreflang="x-default" href="{en_url}">
+<meta property="og:type" content="website"><meta property="og:url" content="{url}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}"><meta property="og:image" content="{og_img}">
+<link rel="icon" href="{FAVICON}">
+<script type="application/ld+json">{ld}</script>
+<style>{ALT_CSS}</style>
+</head><body>
+<header><a href="{'/zh/' if zh else '/'}">{T['store']}</a><a href="{alt_path(a, not zh)}" hreflang="{'en' if zh else 'zh-CN'}">{T['lang']}</a></header>
+<main>
+<h1>{esc(h1)}</h1>
+<p class="sub">{esc(name)} · {esc(sub)}</p>
+<p>{esc(desc)}</p>
+<div class="cta"><a class="btn" href="{esc(a['artifact'])}">{T['open']}</a><a href="{esc(a['post'])}">{T['src']}</a></div>
+<div class="shots">{''.join(shots)}</div>
+<h2>{T['how']}</h2>
+<ol>{li(T['steps'])}</ol>
+<h2>{T['cost']}</h2>
+<ul>{li(T['costs'])}</ul>
+<h2>{T['other']}</h2>
+<ul class="others">{others}</ul>
+</main>
+<footer><p>{esc(T['disc'])}</p><p><a href="{'/zh/' if zh else '/'}">{T['back']}</a></p></footer>
+</body></html>
+"""
+sitemap_urls = [f"{STORE}/", f"{STORE}/zh/"]
+for a in page_data["apps"]:
+    for zh in (False, True):
+        out = ROOT / "docs" / alt_path(a, zh).strip("/") / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(alt_page(a, zh))
+        sitemap_urls.append(STORE + alt_path(a, zh))
+(ROOT / "docs/sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                        + "".join(f"<url><loc>{esc(u)}</loc></url>\n" for u in sitemap_urls) + "</urlset>\n")
+(ROOT / "docs/robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {STORE}/sitemap.xml\n")
 
 # README (English) and README.zh-CN.md: the same ten apps as the page, in the same order, with pictures
 ISSUE = "https://github.com/fengyiqicoder/claude-appstore/issues/new"
